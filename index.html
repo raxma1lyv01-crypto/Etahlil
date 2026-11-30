@@ -21,9 +21,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Supabase & SheetJS (XLSX) -->
+    <!-- Supabase & html2canvas (Rasmga olish uchun) -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -84,7 +84,7 @@
     <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
     <!-- ===================================================================== -->
-    <!-- 1. LOGIN SCREEN (23-MAKTAB PIN-KOD ORQALI KIRISH)                     -->
+    <!-- 1. LOGIN SCREEN (ISM-FAMILYA + FAN + PIN-KOD ORQALI KIRISH)         -->
     <!-- ===================================================================== -->
     <div id="auth-screen" class="min-h-screen flex flex-col lg:flex-row bg-slate-100">
         <!-- Left Official Banner -->
@@ -93,7 +93,7 @@
 
             <div class="relative z-10">
                 <div class="flex items-center gap-3 mb-8">
-                    <div class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center text-2xl shadow-lg">
+                    <div id="auth-logo-box" class="w-12 h-12 rounded-xl bg-white/15 backdrop-blur border border-white/25 flex items-center justify-center text-2xl shadow-lg overflow-hidden">
                         <i class="fa-solid fa-graduation-cap text-amber-300"></i>
                     </div>
                     <div>
@@ -106,29 +106,29 @@
                     23-Maktab BSB va CHSB Natijalarini Raqamli Tahlil Qilish Tizimi
                 </h2>
                 <p class="text-blue-100 text-sm leading-relaxed mb-8">
-                    Maktab fan o'qituvchilari va ma'muriyati uchun yagona rasmiy baholash, o'zlashtirish foizlarini avtomatik hisoblash va Excel (.xlsx) hisobotlarini shakllantirish platformasi.
+                    Maktab fan o'qituvchilari va ma'muriyati uchun yagona rasmiy baholash, o'zlashtirish foizlarini avtomatik hisoblash va rasm (.PNG) hisobotlarini shakllantirish platformasi.
                 </p>
 
                 <div class="space-y-3 text-sm">
                     <div class="flex items-center gap-3 bg-white/10 rounded-lg p-3 border border-white/10">
                         <i class="fa-solid fa-cloud text-emerald-400 text-lg"></i>
                         <div>
-                            <div class="font-semibold">Real Vaqtda Bulutli Sinxronizatsiya</div>
-                            <div class="text-xs text-blue-200">O'qituvchi kiritgan natija maktab adminiga darhol ko'rinadi</div>
+                            <div class="font-semibold">Shaxsiy Sinf va Bulutli Sinxronizatsiya</div>
+                            <div class="text-xs text-blue-200">O'qituvchi sinfi o'zida saqlanadi, hisobot adminga boradi</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-3 bg-white/10 rounded-lg p-3 border border-white/10">
-                        <i class="fa-solid fa-mobile-screen-button text-amber-300 text-lg"></i>
+                        <i class="fa-solid fa-image text-amber-300 text-lg"></i>
                         <div>
-                            <div class="font-semibold">Ilova Shaklida O'rnatish (PWA)</div>
-                            <div class="text-xs text-blue-200">Telefon va kompyuterga alohida ilova kabi yuklab olish mumkin</div>
+                            <div class="font-semibold">Rasm (.PNG) Formatda Yuklab Olish</div>
+                            <div class="text-xs text-blue-200">Jadval va statistika kartochkalari chiroyli rasm holida saqlanadi</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-3 bg-white/10 rounded-lg p-3 border border-white/10">
-                        <i class="fa-solid fa-file-excel text-emerald-400 text-lg"></i>
+                        <i class="fa-solid fa-shield-halved text-emerald-400 text-lg"></i>
                         <div>
-                            <div class="font-semibold">Avtomatik Excel (.xlsx) Eksport</div>
-                            <div class="text-xs text-blue-200">Har bir savol kesimida tahlil va sinf foizi bir zumda</div>
+                            <div class="font-semibold">Admin Nazorati</div>
+                            <div class="text-xs text-blue-200">O'qituvchi akkauntlari, logo va hisobotlar markazlashgan</div>
                         </div>
                     </div>
                 </div>
@@ -136,23 +136,54 @@
 
             <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
                 <span><i class="fa-solid fa-school mr-1"></i> 23-Maktab Ichki Tizimi</span>
-                <span>v3.0 PWA</span>
+                <span>v4.0 Supabase</span>
             </div>
         </div>
 
-        <!-- Right PIN Login Form -->
+        <!-- Right Login Form (Ism-familiya + Fan + PIN) -->
         <div class="lg:w-7/12 flex items-center justify-center p-6 sm:p-10">
-            <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 text-center">
-                <div class="w-16 h-16 bg-blue-50 text-navy-900 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl border border-blue-100">
-                    <i class="fa-solid fa-key"></i>
+            <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <div id="login-card-logo" class="w-16 h-16 bg-blue-50 text-navy-900 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl border border-blue-100 overflow-hidden">
+                        <i class="fa-solid fa-user-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900">Tizimga kirish</h3>
+                    <p class="text-sm text-slate-500 mt-1">Ism-familiya, fan va 4 xonali PIN-kodni kiriting</p>
                 </div>
-                <h3 class="text-2xl font-bold text-slate-900">Tizimga kirish</h3>
-                <p class="text-sm text-slate-500 mt-1 mb-6">Admin yoki o'qituvchi uchun berilgan 4 xonali PIN-kodni tering</p>
 
-                <div class="space-y-4">
-                    <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
-                        onkeydown="if(event.key==='Enter') handlePinLogin()"
-                        class="w-full text-center text-3xl tracking-[0.7em] font-extrabold py-4 px-4 rounded-xl bg-slate-50 border-2 border-slate-300 focus:bg-white focus:border-navy-900 focus:outline-none transition">
+                <div class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ism-familiya *</label>
+                        <input id="login-fullname-input" list="registered-users-datalist" type="text" placeholder="Masalan: Karimov Jasur yoki Admin"
+                            class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:bg-white focus:border-navy-900 focus:outline-none">
+                        <datalist id="registered-users-datalist"></datalist>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Qaysi fan o'qituvchisiz? *</label>
+                        <select id="login-subject-select"
+                            class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:border-navy-900 focus:outline-none">
+                            <option value="">Fan tanlang...</option>
+                            <option value="Ma'muriyat / Admin">Ma'muriyat / Admin</option>
+                            <option value="Matematika">Matematika</option>
+                            <option value="Ona tili va adabiyot">Ona tili va adabiyot</option>
+                            <option value="Ingliz tili">Ingliz tili</option>
+                            <option value="Fizika">Fizika</option>
+                            <option value="Kimyo">Kimyo</option>
+                            <option value="Biologiya">Biologiya</option>
+                            <option value="Tarix">Tarix</option>
+                            <option value="Informatika">Informatika</option>
+                            <option value="Geografiya">Geografiya</option>
+                            <option value="Rus tili">Rus tili</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1 text-center">4 xonali PIN-kod *</label>
+                        <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+                            onkeydown="if(event.key==='Enter') handlePinLogin()"
+                            class="w-full text-center text-2xl tracking-[0.65em] font-extrabold py-3 px-4 rounded-xl bg-slate-50 border-2 border-slate-300 focus:bg-white focus:border-navy-900 focus:outline-none transition">
+                    </div>
 
                     <button id="login-submit-btn" onclick="handlePinLogin()"
                         class="w-full py-3.5 px-4 bg-navy-900 hover:bg-navy-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm">
@@ -167,7 +198,7 @@
                     <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 py-2.5 px-3 rounded-xl"></p>
                 </div>
 
-                <div class="mt-6 pt-5 border-t border-slate-100 text-xs text-slate-400">
+                <div class="mt-6 pt-5 border-t border-slate-100 text-xs text-center text-slate-400">
                     23-sonli umumta'lim maktabi • BSB & CHSB Monitoring
                 </div>
             </div>
@@ -186,13 +217,13 @@
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-navy-950 text-white flex flex-col transition-transform duration-300 -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 shadow-xl">
             <!-- Brand Header -->
             <div class="h-16 px-6 flex items-center justify-between border-b border-white/10 bg-navy-900/50">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="sidebar-logo-box" class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow shrink-0 overflow-hidden">
                         <i class="fa-solid fa-chart-line"></i>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <span class="font-bold text-base tracking-tight block leading-none">e-Tahlil</span>
-                        <span class="text-[11px] text-blue-300 font-medium">23-Maktab Tizimi</span>
+                        <span class="text-[11px] text-blue-300 font-medium truncate block">23-Maktab Tizimi</span>
                     </div>
                 </div>
                 <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-slate-400 hover:text-white p-1">
@@ -208,7 +239,7 @@
                     </div>
                     <div class="min-w-0 flex-1">
                         <p id="sidebar-user-name" class="text-sm font-semibold truncate">Foydalanuvchi</p>
-                        <span id="sidebar-user-role" class="inline-block text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/30 font-medium mt-0.5">
+                        <span id="sidebar-user-role" class="inline-block text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/30 font-medium mt-0.5 truncate max-w-full">
                             O'qituvchi
                         </span>
                     </div>
@@ -223,8 +254,8 @@
                 <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Asosiy Bo'limlar</p>
 
                 <button onclick="navigateTo('dashboard')" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
-                    <i class="fa-solid fa-newspaper w-5 text-center"></i>
-                    <span>Bosh ekran (Yangiliklar)</span>
+                    <i class="fa-solid fa-house w-5 text-center"></i>
+                    <span>Bosh ekran</span>
                 </button>
 
                 <button onclick="navigateTo('classes')" data-nav="classes" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
@@ -238,11 +269,15 @@
                 </button>
 
                 <!-- Admin only section -->
-                <div id="admin-nav-section" class="hidden pt-4">
+                <div id="admin-nav-section" class="hidden pt-4 space-y-1.5">
                     <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Maktab Boshqaruvi</p>
                     <button onclick="navigateTo('teachers')" data-nav="teachers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
                         <i class="fa-solid fa-chalkboard-user w-5 text-center"></i>
-                        <span>O'qituvchilar (PIN-kodlar)</span>
+                        <span>O'qituvchilar va Logo</span>
+                    </button>
+                    <button onclick="navigateTo('reports')" data-nav="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
+                        <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
+                        <span>Saqlangan Hisobotlar</span>
                     </button>
                 </div>
             </nav>
@@ -264,6 +299,9 @@
                     <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
+                    <div id="header-logo-box" class="w-8 h-8 rounded-lg bg-blue-50 text-navy-900 flex items-center justify-center shrink-0 overflow-hidden border border-blue-100">
+                        <i class="fa-solid fa-school text-sm"></i>
+                    </div>
                     <div class="min-w-0">
                         <h1 class="text-sm sm:text-base font-bold text-navy-900 truncate">e-Tahlil | 23-Maktab BSB va CHSB Monitoringi</h1>
                         <p class="text-xs text-slate-500 truncate">23-sonli umumta'lim maktabi • 2026-2027 o'quv yili</p>
@@ -275,7 +313,7 @@
                         <i class="fa-solid fa-download"></i> <span>Ilovani o'rnatish</span>
                     </button>
                     <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Bulutli baza faol
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Supabase faol
                     </span>
                 </div>
             </header>
@@ -284,7 +322,7 @@
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
 
                 <!-- ========================================================= -->
-                <!-- VIEW 1: BOSH EKRAN (YANGILIKLAR VA MAKTAB STATISTIKASI)   -->
+                <!-- VIEW 1: BOSH EKRAN (STATISTIKA, TEZKOR AMALLAR, YANGILIKLAR) -->
                 <!-- ========================================================= -->
                 <section id="view-dashboard" class="space-y-6">
                     <!-- Top Stats Cards -->
@@ -302,9 +340,9 @@
 
                         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
                             <div>
-                                <p class="text-xs font-semibold text-slate-500 uppercase">Jami Sinflar</p>
+                                <p id="stat-classes-label" class="text-xs font-semibold text-slate-500 uppercase">Sinflarim</p>
                                 <h3 id="stat-classes-count" class="text-2xl font-extrabold text-slate-900 mt-1">0 ta</h3>
-                                <span class="text-xs text-slate-500 font-medium">Tizimga kiritilgan sinflar</span>
+                                <span id="stat-classes-sub" class="text-xs text-slate-500 font-medium">Shaxsiy sinflar</span>
                             </div>
                             <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-xl">
                                 <i class="fa-solid fa-chalkboard"></i>
@@ -313,7 +351,7 @@
 
                         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
                             <div>
-                                <p class="text-xs font-semibold text-slate-500 uppercase">Jami O'quvchilar</p>
+                                <p class="text-xs font-semibold text-slate-500 uppercase">O'quvchilar</p>
                                 <h3 id="stat-students-count" class="text-2xl font-extrabold text-slate-900 mt-1">0 nafar</h3>
                                 <span class="text-xs text-blue-600 font-medium">BSB/CHSB bazasida faol</span>
                             </div>
@@ -324,12 +362,46 @@
 
                         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
                             <div>
-                                <p class="text-xs font-semibold text-slate-500 uppercase">O'qituvchilar</p>
-                                <h3 id="stat-teachers-count" class="text-2xl font-extrabold text-emerald-700 mt-1">0 nafar</h3>
-                                <span class="text-xs text-slate-500 font-medium">Faol fan o'qituvchilari</span>
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Saqlangan Tahlillar</p>
+                                <h3 id="stat-assessments-count" class="text-2xl font-extrabold text-amber-600 mt-1">0 ta</h3>
+                                <span class="text-xs text-slate-500 font-medium">BSB va CHSB natijalari</span>
                             </div>
                             <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-chalkboard-user"></i>
+                                <i class="fa-solid fa-file-circle-check"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions + Recent Assessments -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-5 bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-3">
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-amber-500"></i> Tezkor amallar
+                            </h3>
+                            <p class="text-xs text-slate-500">Asosiy bo'limlarga tez o'tish</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                                <button onclick="navigateTo('classes')" class="p-3.5 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-blue-50/50 text-left transition">
+                                    <div class="text-navy-900 font-bold text-sm"><i class="fa-solid fa-folder-plus mr-1.5"></i> Sinf qo'shish</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Raqam va harfdan tanlash</div>
+                                </button>
+                                <button onclick="navigateTo('analysis')" class="p-3.5 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-blue-50/50 text-left transition">
+                                    <div class="text-navy-900 font-bold text-sm"><i class="fa-solid fa-table-cells mr-1.5"></i> BSB / CHSB</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Ball kiritish va PNG yuklash</div>
+                                </button>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+                                <strong class="text-navy-900">Eslatma:</strong> Siz qo'shgan sinflar faqat sizning profilingizda ko'rinadi va saqlanadi. Kiritilgan BSB/CHSB hisobotlari saqlanganda maktab adminiga yetib boradi.
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-clock-rotate-left text-navy-900"></i> Oxirgi saqlangan BSB / CHSB natijalari
+                                </h3>
+                            </div>
+                            <div id="dashboard-recent-assessments" class="divide-y divide-slate-100 text-sm">
+                                <p class="text-xs text-slate-400 py-4 text-center">Hozircha saqlangan natijalar yo'q</p>
                             </div>
                         </div>
                     </div>
@@ -384,40 +456,97 @@
                     <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-users-rectangle text-navy-900"></i> 23-Maktab Sinflari va O'quvchilar Bazasi
+                                <i class="fa-solid fa-users-rectangle text-navy-900"></i> Sinflar va O'quvchilar Bazasi
                             </h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Sinf yarating va o'quvchilar ro'yxatini kiriting — barcha o'qituvchilarda avtomatik ko'rinadi</p>
+                            <p id="classes-privacy-note" class="text-xs text-slate-500 mt-0.5">Siz qo'shgan sinflar faqat sizda ko'rinadi va saqlanadi; hisobotlar adminga yuboriladi</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <!-- Left Column: Add Class & Class List -->
+                        <!-- Left Column: Add Class (Raqam + Harf) & Class List -->
                         <div class="lg:col-span-5 space-y-5">
                             <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs space-y-4">
                                 <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-100 pb-2.5">
-                                    <i class="fa-solid fa-folder-plus text-navy-900 mr-1.5"></i> Yangi sinf qo'shish
+                                    <i class="fa-solid fa-folder-plus text-navy-900 mr-1.5"></i> Sinf tanlab qo'shish
                                 </h3>
+
                                 <div class="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sinf nomi *</label>
-                                        <input type="text" id="new-class-name" placeholder='Masalan: 9-"A"' class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sinf raqami *</label>
+                                        <select id="new-class-number" onchange="updateClassPreview()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-navy-900 focus:bg-white focus:outline-none">
+                                            <option value="1">1-sinf</option>
+                                            <option value="2">2-sinf</option>
+                                            <option value="3">3-sinf</option>
+                                            <option value="4">4-sinf</option>
+                                            <option value="5">5-sinf</option>
+                                            <option value="6">6-sinf</option>
+                                            <option value="7">7-sinf</option>
+                                            <option value="8">8-sinf</option>
+                                            <option value="9" selected>9-sinf</option>
+                                            <option value="10">10-sinf</option>
+                                            <option value="11">11-sinf</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sinf harfi *</label>
+                                        <select id="new-class-letter" onchange="updateClassPreview()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-navy-900 focus:bg-white focus:outline-none">
+                                            <option value="A">A</option>
+                                            <option value="B">B</option>
+                                            <option value="D">D</option>
+                                            <option value="E">E</option>
+                                            <option value="F">F</option>
+                                            <option value="G">G</option>
+                                            <option value="H">H</option>
+                                            <option value="I">I</option>
+                                            <option value="J">J</option>
+                                            <option value="K">K</option>
+                                            <option value="L">L</option>
+                                            <option value="M">M</option>
+                                            <option value="N">N</option>
+                                            <option value="O">O</option>
+                                            <option value="P">P</option>
+                                            <option value="Q">Q</option>
+                                            <option value="R">R</option>
+                                            <option value="S">S</option>
+                                            <option value="T">T</option>
+                                            <option value="U">U</option>
+                                            <option value="V">V</option>
+                                            <option value="X">X</option>
+                                            <option value="Y">Y</option>
+                                            <option value="Z">Z</option>
+                                            <option value="O'">O'</option>
+                                            <option value="G'">G'</option>
+                                            <option value="Sh">Sh</option>
+                                            <option value="Ch">Ch</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanlangan sinf</label>
+                                        <div id="class-name-preview" class="w-full rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-2 text-sm font-extrabold text-navy-900">
+                                            9-"A"
+                                        </div>
                                     </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-700 mb-1">O'quv yili</label>
                                         <input type="text" id="new-class-year" value="2026-2027" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-slate-50 focus:border-navy-900 focus:outline-none">
                                     </div>
                                 </div>
+
                                 <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sinf rahbari F.I.SH. *</label>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sinf rahbari F.I.SH. (ixtiyoriy)</label>
                                     <input type="text" id="new-class-teacher" placeholder="Masalan: Rahmonova Dilnoza" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
                                 </div>
+
                                 <button onclick="addNewClass()" class="w-full py-2.5 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold rounded-xl shadow-xs transition">
-                                    <i class="fa-solid fa-plus mr-1"></i> Sinfni saqlash
+                                    <i class="fa-solid fa-plus mr-1"></i> Qo'shish va saqlash
                                 </button>
                             </div>
 
                             <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-                                <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-3">Mavjud sinflar ro'yxati</h3>
+                                <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider mb-3">Sinflar ro'yxati</h3>
                                 <div id="classes-list-container" class="space-y-2.5"></div>
                             </div>
                         </div>
@@ -436,7 +565,9 @@
                                 <!-- Add Student Input Row -->
                                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                                     <div class="sm:col-span-6">
-                                        <input type="text" id="new-student-name" placeholder="O'quvchi F.I.SH. (Masalan: Aliyev Vali)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
+                                        <input type="text" id="new-student-name" placeholder="O'quvchi F.I.SH. (Masalan: Aliyev Vali)"
+                                            onkeydown="if(event.key==='Enter') addStudentToClass()"
+                                            class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
                                     </div>
                                     <div class="sm:col-span-3">
                                         <input type="text" id="new-student-id" placeholder="ID (ixtiyoriy)" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
@@ -478,14 +609,14 @@
                                 <h2 class="text-lg font-bold text-navy-900 flex items-center gap-2">
                                     <i class="fa-solid fa-square-poll-vertical"></i> BSB va CHSB Rasmiy Tahlil Jadvali
                                 </h2>
-                                <p class="text-xs text-slate-500">Baholash turi, tartib raqami, fan va sinfni tanlang — ballar kiritilgach "Saqlash" ni bosing</p>
+                                <p class="text-xs text-slate-500">Baholash turi, tartib raqami, fan va sinfni tanlang — natija saqlanganda adminga yuboriladi</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button onclick="saveCurrentAssessment()" class="px-4 py-2.5 bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
                                     <i class="fa-solid fa-floppy-disk"></i> Natijalarni saqlash
                                 </button>
-                                <button onclick="exportAssessmentToExcel()" class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
-                                    <i class="fa-solid fa-file-excel"></i> Excel (.xlsx) yuklab olish
+                                <button id="btn-download-png" onclick="exportAssessmentToImage()" class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
+                                    <i class="fa-solid fa-image"></i> Rasm (.PNG) yuklab olish
                                 </button>
                             </div>
                         </div>
@@ -513,19 +644,11 @@
                             </div>
 
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Fan nomi</label>
-                                <select id="filter-subject" onchange="onFilterChange()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-navy-900 focus:bg-white focus:outline-none">
-                                    <option value="Matematika">Matematika</option>
-                                    <option value="Ona tili va adabiyot">Ona tili va adabiyot</option>
-                                    <option value="Ingliz tili">Ingliz tili</option>
-                                    <option value="Fizika">Fizika</option>
-                                    <option value="Kimyo">Kimyo</option>
-                                    <option value="Biologiya">Biologiya</option>
-                                    <option value="Tarix">Tarix</option>
-                                    <option value="Informatika">Informatika</option>
-                                    <option value="Geografiya">Geografiya</option>
-                                    <option value="Rus tili">Rus tili</option>
-                                </select>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="block text-[11px] font-bold text-slate-600 uppercase">Fan nomi</label>
+                                    <button type="button" onclick="toggleAddSubjectBox()" class="text-[11px] font-bold text-navy-900 hover:underline">+ Fan qo'shish</button>
+                                </div>
+                                <select id="filter-subject" onchange="onFilterChange()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-navy-900 focus:bg-white focus:outline-none"></select>
                             </div>
 
                             <div>
@@ -535,13 +658,26 @@
 
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Savollar soni</label>
-                                <input type="number" id="filter-q-count" min="1" max="15" value="5" onchange="updateQuestionStructure()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-navy-900 focus:outline-none">
+                                <input type="number" id="filter-q-count" min="1" max="20" value="5" onchange="updateAssessmentLimits()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-navy-900 focus:outline-none">
                             </div>
 
                             <div>
-                                <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Har bir savol max bali</label>
-                                <input type="number" id="filter-q-max" min="1" max="50" value="10" onchange="updateQuestionStructure()" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-navy-900 focus:outline-none">
+                                <label id="exam-max-score-label" class="block text-[11px] font-bold text-navy-900 uppercase mb-1">BSB maksimal bali *</label>
+                                <input type="number" id="filter-exam-max" min="1" max="500" step="0.5" value="50" onchange="updateAssessmentLimits()" class="w-full rounded-lg border-2 border-navy-900/30 bg-blue-50/40 px-3 py-2 text-sm font-extrabold text-navy-900 focus:border-navy-900 focus:bg-white focus:outline-none">
                             </div>
+                        </div>
+
+                        <!-- Inline Add Subject Box -->
+                        <div id="add-subject-box" class="hidden bg-blue-50/60 border border-blue-200 rounded-xl p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                            <input type="text" id="new-subject-name" placeholder="Yangi fan nomini kiriting (Masalan: Tarbiya / Chizmachilik)"
+                                onkeydown="if(event.key==='Enter') addNewSubject()"
+                                class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
+                            <button type="button" onclick="addNewSubject()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
+                                Fanni saqlash
+                            </button>
+                            <button type="button" onclick="toggleAddSubjectBox()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-600 text-xs font-semibold">
+                                Yopish
+                            </button>
                         </div>
 
                         <!-- Active Assessment Summary Strip -->
@@ -549,73 +685,122 @@
                             <div class="flex flex-wrap items-center gap-3">
                                 <span class="font-bold text-navy-900" id="active-assessment-badge">Matematika • 1-BSB</span>
                                 <span class="text-slate-500">|</span>
-                                <span class="text-slate-600">Maksimal jami ball: <strong id="total-max-points-display" class="text-slate-900">50 ball</strong></span>
+                                <span class="text-slate-600">BSB/CHSB maksimal bali: <strong id="total-max-points-display" class="text-slate-900">50 ball</strong></span>
                                 <span class="text-slate-500">|</span>
-                                <span class="text-slate-600">Mas'ul: <strong id="assessment-teacher-display" class="text-slate-900">-</strong></span>
+                                <span class="text-slate-600">O'qituvchi: <strong id="assessment-teacher-display" class="text-slate-900">-</strong></span>
                             </div>
                             <span id="assessment-saved-status" class="text-emerald-700 font-semibold">
-                                <i class="fa-solid fa-cloud-check"></i> Bulutli bazaga ulangan
+                                <i class="fa-solid fa-cloud-check"></i> Supabase bazasiga ulangan
                             </span>
                         </div>
                     </div>
 
-                    <!-- DYNAMIC MATRIX TABLE CARD -->
-                    <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table id="bsb-matrix-table" class="w-full text-left border-collapse text-sm">
-                                <thead id="matrix-thead"></thead>
-                                <tbody id="matrix-tbody" class="divide-y divide-slate-200"></tbody>
-                                <tfoot id="matrix-tfoot" class="bg-slate-100 border-t-2 border-slate-300 font-semibold"></tfoot>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- OVERALL CLASS RESULT SUMMARY CARD -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-navy-900 text-white rounded-xl p-5 shadow-sm flex items-center justify-between">
-                            <div>
-                                <span class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Butun Sinfning Umumiy Foizi</span>
-                                <div id="overall-class-percent" class="text-3xl font-extrabold mt-1 text-amber-300">0.0%</div>
-                                <p id="overall-class-grade-text" class="text-xs text-blue-200 mt-1">O'zlashtirish darajasi: -</p>
+                    <!-- CAPTURABLE EXPORT AREA (RASMGA OLISH UCHUN MAXSUS BLOK) -->
+                    <div id="export-capture-area" class="space-y-4 bg-slate-100 p-2 sm:p-3 rounded-2xl">
+                        <!-- Capture Header Banner -->
+                        <div class="bg-white rounded-xl border border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div id="capture-logo-box" class="w-10 h-10 rounded-lg bg-blue-50 text-navy-900 flex items-center justify-center border border-blue-100 overflow-hidden shrink-0">
+                                    <i class="fa-solid fa-school"></i>
+                                </div>
+                                <div>
+                                    <h3 id="capture-title" class="text-sm sm:text-base font-extrabold text-navy-900">23-MAKTAB • 1-BSB TAHLIL NATIJALARI</h3>
+                                    <p id="capture-subtitle" class="text-xs text-slate-500">Fan: Matematika • Sinf: - • Maksimal ball: 50</p>
+                                </div>
                             </div>
-                            <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-amber-300">
-                                <i class="fa-solid fa-award"></i>
+                            <div class="text-right text-xs text-slate-500">
+                                <div id="capture-teacher" class="font-semibold text-slate-700">-</div>
+                                <div id="capture-date">-</div>
                             </div>
                         </div>
 
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
-                            <div>
-                                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Sinf O'rtacha Balli</span>
-                                <div id="overall-class-avg-score" class="text-2xl font-extrabold text-slate-900 mt-1">0.0 / 50</div>
-                                <p class="text-xs text-slate-500 mt-1">Har bir o'quvchi o'rtacha ko'rsatkichi</p>
-                            </div>
-                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-900 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-scale-balanced"></i>
+                        <!-- DYNAMIC MATRIX TABLE CARD -->
+                        <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table id="bsb-matrix-table" class="w-full text-left border-collapse text-sm">
+                                    <thead id="matrix-thead"></thead>
+                                    <tbody id="matrix-tbody" class="divide-y divide-slate-200"></tbody>
+                                    <tfoot id="matrix-tfoot" class="bg-slate-100 border-t-2 border-slate-300 font-semibold"></tfoot>
+                                </table>
                             </div>
                         </div>
 
-                        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
-                            <div>
-                                <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Sifat Ko'rsatkichi (71%+)</span>
-                                <div id="overall-quality-percent" class="text-2xl font-extrabold text-emerald-700 mt-1">0%</div>
-                                <p id="overall-quality-count" class="text-xs text-slate-500 mt-1">0 nafar o'quvchi 4 va 5 bahoga topshirdi</p>
+                        <!-- OVERALL CLASS RESULT SUMMARY CARD (STYLE SAQLANADI) -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-navy-900 text-white rounded-xl p-5 shadow-sm flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Butun Sinfning Umumiy Foizi</span>
+                                    <div id="overall-class-percent" class="text-3xl font-extrabold mt-1 text-amber-300">0.0%</div>
+                                    <p id="overall-class-grade-text" class="text-xs text-blue-200 mt-1">O'zlashtirish darajasi: -</p>
+                                </div>
+                                <div class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-amber-300">
+                                    <i class="fa-solid fa-award"></i>
+                                </div>
                             </div>
-                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-chart-line"></i>
+
+                            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Sinf O'rtacha Balli</span>
+                                    <div id="overall-class-avg-score" class="text-2xl font-extrabold text-slate-900 mt-1">0.0 / 50</div>
+                                    <p class="text-xs text-slate-500 mt-1">Har bir o'quvchi o'rtacha ko'rsatkichi</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-900 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Sifat Ko'rsatkichi (71%+)</span>
+                                    <div id="overall-quality-percent" class="text-2xl font-extrabold text-emerald-700 mt-1">0.0%</div>
+                                    <p id="overall-quality-count" class="text-xs text-slate-500 mt-1">0 nafar o'quvchi 71%+ natija ko'rsatdi</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- ========================================================= -->
-                <!-- VIEW 4: ADMIN — O'QITUVCHILAR VA PIN-KODLAR BOSHQARUVI    -->
+                <!-- VIEW 4: ADMIN — O'QITUVCHILAR, PIN-KODLAR VA MAKTAB LOGOSI   -->
                 <!-- ========================================================= -->
                 <section id="view-teachers" class="hidden space-y-6">
+                    <!-- School Logo Settings Card -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
+                        <div class="border-b border-slate-200 pb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold uppercase">Maktab Identifikatsiyasi</span>
+                            <h2 class="text-lg font-bold text-slate-900 mt-1">23-Maktab Logotipini O'rnatish</h2>
+                            <p class="text-xs text-slate-500">Rasm havolasini kiriting yoki qurilmadan rasm tanlang — tizim va PNG hisobotlarda ko'rinadi</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            <div id="admin-logo-preview" class="w-20 h-20 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center text-2xl text-slate-400 overflow-hidden shrink-0">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <div class="flex-1 w-full space-y-2.5">
+                                <input type="text" id="school-logo-url-input" placeholder="Logo rasm havolasi (https://...) yoki fayl tanlang"
+                                    class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-navy-900 focus:outline-none">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="cursor-pointer px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700">
+                                        <i class="fa-solid fa-upload mr-1"></i> Qurilmadan rasm tanlash
+                                        <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden">
+                                    </label>
+                                    <button onclick="saveSchoolLogo()" class="px-4 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
+                                        <i class="fa-solid fa-check mr-1"></i> Logotipni saqlash
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Teachers Management Card -->
                     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
                         <div class="border-b border-slate-200 pb-4">
                             <span class="px-2.5 py-0.5 rounded bg-blue-100 text-navy-900 text-xs font-bold uppercase">23-Maktab Admin Paneli</span>
-                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar va Kirish PIN-kodlari</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Yangi o'qituvchi qo'shsangiz, bazaga avtomatik saqlanadi va o'qituvchi o'z PIN-kodi bilan kira oladi</p>
+                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Akkauntlari va PIN-kodlari</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">O'qituvchi akkauntlarini faqat admin ochadi; har bir o'qituvchi o'z sinfini yuritadi</p>
                         </div>
 
                         <!-- Add Teacher Form -->
@@ -658,26 +843,97 @@
                     </div>
                 </section>
 
+                <!-- ========================================================= -->
+                <!-- VIEW 5: ADMIN — SAQLANGAN HISOBOTLAR (O'QITUVCHILARDAN)      -->
+                <!-- ========================================================= -->
+                <section id="view-reports" class="hidden space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Admin Hisobotlari</span>
+                                <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Saqlagan BSB va CHSB Natijalari</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">Natijalar saqlanganda shu yerda ko'rinadi; "Ochish" bosilsa tahlil jadvalida ko'rib chiqish mumkin</p>
+                            </div>
+                            <button onclick="loadAssessments()" class="px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 self-start sm:self-auto">
+                                <i class="fa-solid fa-rotate mr-1"></i> Yangilash
+                            </button>
+                        </div>
+
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-3 px-4">№</th>
+                                        <th class="py-3 px-4">O'qituvchi</th>
+                                        <th class="py-3 px-4">Fan</th>
+                                        <th class="py-3 px-4">Sinf</th>
+                                        <th class="py-3 px-4">Baholash</th>
+                                        <th class="py-3 px-4">Max ball</th>
+                                        <th class="py-3 px-4">O'rtacha %</th>
+                                        <th class="py-3 px-4">Sana</th>
+                                        <th class="py-3 px-4 text-right">Amal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-reports-tbody" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
             </main>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT SUPABASE & PWA APPLICATION LOGIC                          -->
+    <!-- JAVASCRIPT SUPABASE & APPLICATION LOGIC                             -->
     <!-- ===================================================================== -->
     <script>
-        // 1. SUPABASE SOZLAMALARI (O'ZINGIZNING KALITLARINGIZNI QO'YING)
+        // 1. SUPABASE SOZLAMALARI
         const SUPABASE_URL = 'https://pdrzajtiohaopmpkbisv.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_qvJRZlYqSOqxqjskQ94XyQ_ML7K3qEP';
         const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        const DEFAULT_SUBJECTS = [
+            "Matematika",
+            "Ona tili va adabiyot",
+            "Ingliz tili",
+            "Fizika",
+            "Kimyo",
+            "Biologiya",
+            "Tarix",
+            "Informatika",
+            "Geografiya",
+            "Rus tili"
+        ];
 
         let currentUser = null;
         let allUsers = [];
         let allNews = [];
         let allClasses = [];
+        let allAssessments = [];
+        let subjectsList = [...DEFAULT_SUBJECTS];
+        let schoolLogoUrl = '';
         let selectedClassId = null;
-        let currentAssessmentData = { qCount: 5, qMax: 10, scores: {} };
+        let currentAssessmentData = { qCount: 5, examMax: 50, scores: {} };
         let deferredInstallPrompt = null;
+
+        // Dastlabki yuklash (Login oynasi uchun ro'yxat va logo)
+        window.addEventListener('DOMContentLoaded', async () => {
+            updateClassPreview();
+            await loadPublicLoginData();
+        });
+
+        async function loadPublicLoginData() {
+            await loadSchoolLogo();
+            await loadSubjects();
+            try {
+                const { data } = await db.from('maktab_users').select('id, full_name, subject, role').order('created_at', { ascending: true });
+                if (Array.isArray(data)) {
+                    const dl = document.getElementById('registered-users-datalist');
+                    dl.innerHTML = data.map(u => `<option value="${u.full_name}">${u.subject || u.role}</option>`).join('');
+                }
+            } catch (_) {}
+        }
 
         // 2. PWA SERVICE WORKER & INSTALL PROMPT
         if ('serviceWorker' in navigator) {
@@ -710,11 +966,6 @@
             document.getElementById('header-install-pwa-btn').classList.add('hidden');
         }
 
-        window.addEventListener('appinstalled', () => {
-            deferredInstallPrompt = null;
-            showToast("Ilova muvaffaqiyatli o'rnatildi!", "success");
-        });
-
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
@@ -730,13 +981,148 @@
             setTimeout(() => toast.remove(), 3500);
         }
 
-        // 3. PIN-KOD ORQALI KIRISH
+        // 3. MAKTAB LOGOTIPI
+        async function loadSchoolLogo() {
+            try {
+                const { data } = await db.from('maktab_settings').select('logo_url').eq('id', 'school_23').limit(1);
+                if (data && data.length > 0 && data[0].logo_url) {
+                    schoolLogoUrl = data[0].logo_url;
+                }
+            } catch (_) {}
+            if (!schoolLogoUrl) {
+                schoolLogoUrl = localStorage.getItem('maktab23_logo_url') || '';
+            }
+            applySchoolLogoUI();
+        }
+
+        function applySchoolLogoUI() {
+            const boxes = ['auth-logo-box', 'login-card-logo', 'sidebar-logo-box', 'header-logo-box', 'capture-logo-box', 'admin-logo-preview'];
+            boxes.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (schoolLogoUrl) {
+                    el.innerHTML = `<img src="${schoolLogoUrl}" alt="23-Maktab Logosi" class="w-full h-full object-cover">`;
+                } else {
+                    el.innerHTML = `<i class="fa-solid fa-school"></i>`;
+                }
+            });
+            const urlInput = document.getElementById('school-logo-url-input');
+            if (urlInput && schoolLogoUrl && !schoolLogoUrl.startsWith('data:')) {
+                urlInput.value = schoolLogoUrl;
+            }
+        }
+
+        function handleLogoFileUpload(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                schoolLogoUrl = reader.result;
+                applySchoolLogoUI();
+                showToast("Logo rasm tanlandi. 'Logotipni saqlash'ni bosing.", "info");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveSchoolLogo() {
+            const inputVal = document.getElementById('school-logo-url-input').value.trim();
+            if (inputVal) schoolLogoUrl = inputVal;
+            localStorage.setItem('maktab23_logo_url', schoolLogoUrl || '');
+
+            try {
+                await db.from('maktab_settings').upsert({
+                    id: 'school_23',
+                    logo_url: schoolLogoUrl || '',
+                    updated_at: new Date().toISOString()
+                });
+            } catch (_) {}
+
+            applySchoolLogoUI();
+            showToast("23-Maktab logotipi saqlandi!", "success");
+        }
+
+        // 4. FANLAR RO'YXATI
+        async function loadSubjects() {
+            try {
+                const { data } = await db.from('maktab_subjects').select('name').order('id', { ascending: true });
+                if (Array.isArray(data) && data.length > 0) {
+                    const merged = new Set([...DEFAULT_SUBJECTS, ...data.map(d => d.name)]);
+                    subjectsList = Array.from(merged);
+                }
+            } catch (_) {}
+
+            const localSubs = JSON.parse(localStorage.getItem('maktab23_subjects') || '[]');
+            if (Array.isArray(localSubs) && localSubs.length > 0) {
+                subjectsList = Array.from(new Set([...subjectsList, ...localSubs]));
+            }
+            populateSubjectSelects();
+        }
+
+        function populateSubjectSelects() {
+            const analysisSel = document.getElementById('filter-subject');
+            if (analysisSel) {
+                const prev = analysisSel.value;
+                analysisSel.innerHTML = subjectsList.map(s => `<option value="${s}">${s}</option>`).join('');
+                if (prev && subjectsList.includes(prev)) analysisSel.value = prev;
+            }
+
+            const loginSel = document.getElementById('login-subject-select');
+            if (loginSel) {
+                const prevLogin = loginSel.value;
+                const baseLogin = ["", "Ma'muriyat / Admin", ...subjectsList];
+                loginSel.innerHTML = baseLogin.map(s => s === ""
+                    ? `<option value="">Fan tanlang...</option>`
+                    : `<option value="${s}">${s}</option>`
+                ).join('');
+                if (prevLogin) loginSel.value = prevLogin;
+            }
+        }
+
+        function toggleAddSubjectBox() {
+            document.getElementById('add-subject-box').classList.toggle('hidden');
+            document.getElementById('new-subject-name').focus();
+        }
+
+        async function addNewSubject() {
+            const input = document.getElementById('new-subject-name');
+            const name = input.value.trim();
+            if (!name) return showToast("Fan nomini kiriting!", "warning");
+
+            if (!subjectsList.includes(name)) {
+                subjectsList.push(name);
+                localStorage.setItem('maktab23_subjects', JSON.stringify(subjectsList));
+                try {
+                    await db.from('maktab_subjects').insert([{ name }]);
+                } catch (_) {}
+            }
+
+            populateSubjectSelects();
+            document.getElementById('filter-subject').value = name;
+            input.value = '';
+            document.getElementById('add-subject-box').classList.add('hidden');
+            await onFilterChange();
+            showToast(`"${name}" fani qo'shildi!`, "success");
+        }
+
+        // 5. KIRISH (ISM-FAMILYA + FAN + PIN)
         async function handlePinLogin() {
+            const enteredName = document.getElementById('login-fullname-input').value.trim();
+            const enteredSubject = document.getElementById('login-subject-select').value.trim();
             const pin = document.getElementById('pin-input').value.trim();
             const errEl = document.getElementById('login-error');
             const btn = document.getElementById('login-submit-btn');
             errEl.classList.add('hidden');
 
+            if (!enteredName) {
+                errEl.textContent = "Ism-familiyangizni kiriting yoki tanlang!";
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!enteredSubject) {
+                errEl.textContent = "Qaysi fan o'qituvchisiligini belgilang!";
+                errEl.classList.remove('hidden');
+                return;
+            }
             if (pin.length !== 4) {
                 errEl.textContent = "4 xonali PIN-kodni to'liq kiriting!";
                 errEl.classList.remove('hidden');
@@ -762,18 +1148,37 @@
             }
 
             if (!data || data.length === 0) {
-                errEl.textContent = "PIN-kod noto'g'ri! 23-maktab adminidan PIN-kodingizni tekshiring.";
+                errEl.textContent = "PIN-kod noto'g'ri! Admin bilan bog'laning.";
                 errEl.classList.remove('hidden');
                 return;
             }
 
-            currentUser = data[0];
+            const dbUser = data[0];
+            const nameMatches = dbUser.full_name.trim().toLowerCase() === enteredName.toLowerCase();
+            if (!nameMatches) {
+                errEl.textContent = `Ushbu PIN-kod "${dbUser.full_name}" profiliga tegishli. Ism-familiyani to'g'ri kiriting!`;
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (dbUser.role !== 'admin' && dbUser.subject && dbUser.subject.trim().toLowerCase() !== enteredSubject.toLowerCase()) {
+                errEl.textContent = `Sizning profilingiz "${dbUser.subject}" fani bo'yicha biriktirilgan. Shu fanni tanlang!`;
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            currentUser = {
+                ...dbUser,
+                active_subject: dbUser.role === 'admin' ? enteredSubject : (dbUser.subject || enteredSubject)
+            };
+
             await initAppAfterLogin();
             showToast(`Xush kelibsiz, ${currentUser.full_name}!`, 'success');
         }
 
         function logoutUser() {
             currentUser = null;
+            selectedClassId = null;
             document.getElementById('pin-input').value = '';
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('auth-screen').classList.remove('hidden');
@@ -786,19 +1191,27 @@
             const initials = currentUser.full_name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
             document.getElementById('sidebar-avatar').textContent = initials || '23';
             document.getElementById('sidebar-user-name').textContent = currentUser.full_name;
-            document.getElementById('sidebar-user-role').textContent = currentUser.role === 'admin' ? "23-Maktab Admini" : (currentUser.subject || "Fan o'qituvchisi");
+            document.getElementById('sidebar-user-role').textContent = currentUser.role === 'admin'
+                ? "23-Maktab Admini"
+                : `${currentUser.active_subject} o'qituvchisi`;
+
+            if (currentUser.role !== 'admin' && currentUser.active_subject && subjectsList.includes(currentUser.active_subject)) {
+                document.getElementById('filter-subject').value = currentUser.active_subject;
+            }
 
             const isAdmin = currentUser.role === 'admin';
             document.getElementById('btn-open-news-modal').classList.toggle('hidden', !isAdmin);
             document.getElementById('admin-nav-section').classList.toggle('hidden', !isAdmin);
 
-            await Promise.all([loadNews(), loadClasses(), loadTeachers()]);
+            applySchoolLogoUI();
+            await Promise.all([loadNews(), loadClasses(), loadTeachers(), loadAssessments()]);
             navigateTo('dashboard');
         }
 
         function navigateTo(viewName) {
-            ['dashboard', 'classes', 'analysis', 'teachers'].forEach(v => {
-                document.getElementById(`view-${v}`).classList.add('hidden');
+            ['dashboard', 'classes', 'analysis', 'teachers', 'reports'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if (el) el.classList.add('hidden');
             });
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
 
@@ -812,6 +1225,8 @@
 
             if (viewName === 'analysis') {
                 onFilterChange();
+            } else if (viewName === 'reports') {
+                renderAdminReportsTable();
             }
             toggleMobileSidebar(false);
         }
@@ -823,7 +1238,7 @@
             backdrop.classList.toggle('hidden', !open);
         }
 
-        // 4. YANGILIKLAR (SUPABASE)
+        // 6. YANGILIKLAR
         async function loadNews() {
             const { data } = await db.from('maktab_news').select('*').order('created_at', { ascending: false });
             allNews = data || [];
@@ -898,12 +1313,29 @@
             `).join('');
         }
 
-        // 5. SINFLAR VA O'QUVCHILAR (SUPABASE)
+        // 7. SINFLAR (RAQAM + HARF TANLASH VA O'QITUVCHIGA SHAXSIY KO'RINISH)
+        function updateClassPreview() {
+            const num = document.getElementById('new-class-number')?.value || '9';
+            const letter = document.getElementById('new-class-letter')?.value || 'A';
+            const preview = document.getElementById('class-name-preview');
+            if (preview) preview.textContent = `${num}-"${letter}"`;
+        }
+
+        function getVisibleClassesForCurrentUser() {
+            if (!currentUser) return [];
+            if (currentUser.role === 'admin') return allClasses;
+            return allClasses.filter(c =>
+                c.owner_id === String(currentUser.id) ||
+                (!c.owner_id && c.created_by_name === currentUser.full_name)
+            );
+        }
+
         async function loadClasses() {
             const { data } = await db.from('maktab_classes').select('*').order('created_at', { ascending: true });
             allClasses = data || [];
-            if (!selectedClassId && allClasses.length > 0) {
-                selectedClassId = allClasses[0].id;
+            const visible = getVisibleClassesForCurrentUser();
+            if (!visible.some(c => c.id === selectedClassId)) {
+                selectedClassId = visible.length > 0 ? visible[0].id : null;
             }
             updateDashboardStats();
             renderClassesView();
@@ -911,34 +1343,46 @@
         }
 
         function updateDashboardStats() {
-            document.getElementById('stat-classes-count').textContent = `${allClasses.length} ta`;
-            const totalSt = allClasses.reduce((sum, c) => sum + (Array.isArray(c.students) ? c.students.length : 0), 0);
+            const isAdmin = currentUser?.role === 'admin';
+            const visible = getVisibleClassesForCurrentUser();
+            document.getElementById('stat-classes-label').textContent = isAdmin ? "Jami Sinflar" : "Mening Sinflarim";
+            document.getElementById('stat-classes-sub').textContent = isAdmin ? "Barcha o'qituvchilar sinfi" : "Faqat sizga ko'rinadigan sinflar";
+            document.getElementById('stat-classes-count').textContent = `${visible.length} ta`;
+            const totalSt = visible.reduce((sum, c) => sum + (Array.isArray(c.students) ? c.students.length : 0), 0);
             document.getElementById('stat-students-count').textContent = `${totalSt} nafar`;
         }
 
         async function addNewClass() {
-            const name = document.getElementById('new-class-name').value.trim();
-            const teacher = document.getElementById('new-class-teacher').value.trim();
+            const num = document.getElementById('new-class-number').value;
+            const letter = document.getElementById('new-class-letter').value;
+            const name = `${num}-"${letter}"`;
+            const teacher = document.getElementById('new-class-teacher').value.trim() || currentUser.full_name;
             const year = document.getElementById('new-class-year').value.trim() || '2026-2027';
 
-            if (!name || !teacher) return showToast("Sinf nomi va sinf rahbarini kiriting!", "warning");
-
-            const newId = 'cls-' + Date.now();
-            const { error } = await db.from('maktab_classes').insert([{
+            const newId = `cls-${currentUser.id}-${Date.now()}`;
+            const payload = {
                 id: newId,
                 name,
                 year,
                 teacher,
+                owner_id: String(currentUser.id),
                 students: []
-            }]);
+            };
+
+            let { error } = await db.from('maktab_classes').insert([payload]);
+            if (error && String(error.message).includes('owner_id')) {
+                delete payload.owner_id;
+                payload.id = `cls__u${currentUser.id}__${Date.now()}`;
+                const retry = await db.from('maktab_classes').insert([payload]);
+                error = retry.error;
+            }
 
             if (error) return showToast("Xato: " + error.message, "error");
 
-            document.getElementById('new-class-name').value = '';
             document.getElementById('new-class-teacher').value = '';
-            selectedClassId = newId;
+            selectedClassId = payload.id;
             await loadClasses();
-            showToast(`${name} sinfi saqlandi!`, "success");
+            showToast(`${name} sinfi qo'shildi va saqlandi!`, "success");
         }
 
         async function deleteClass(classId, className) {
@@ -951,15 +1395,17 @@
 
         function renderClassesView() {
             const container = document.getElementById('classes-list-container');
-            const isAdmin = currentUser && currentUser.role === 'admin';
+            const visible = getVisibleClassesForCurrentUser();
 
-            if (allClasses.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Hozircha sinflar qo'shilmagan</p>`;
+            if (visible.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">Hozircha sinf qo'shilmagan. Yuqoridan raqam va harfni tanlab qo'shing.</p>`;
                 document.getElementById('students-table-body').innerHTML = '';
+                document.getElementById('selected-class-title').textContent = "Sinf tanlanmagan";
+                document.getElementById('selected-class-meta').textContent = "Chap tomondan sinfni tanlang yoki yangisini qo'shing";
                 return;
             }
 
-            container.innerHTML = allClasses.map(cls => {
+            container.innerHTML = visible.map(cls => {
                 const isSel = cls.id === selectedClassId;
                 const stCount = Array.isArray(cls.students) ? cls.students.length : 0;
                 return `
@@ -971,7 +1417,9 @@
                             </div>
                             <p class="text-xs text-slate-500 mt-0.5">Rahbar: ${cls.teacher}</p>
                         </div>
-                        ${isAdmin ? `<button onclick="event.stopPropagation(); deleteClass('${cls.id}', '${cls.name}')" class="text-red-500 hover:bg-red-50 p-2 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+                        <button onclick="event.stopPropagation(); deleteClass('${cls.id}', '${cls.name}')" class="text-red-500 hover:bg-red-50 p-2 rounded-lg text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
                     </div>
                 `;
             }).join('');
@@ -980,13 +1428,15 @@
         }
 
         function renderSelectedClassStudents() {
-            const cls = allClasses.find(c => c.id === selectedClassId);
+            const visible = getVisibleClassesForCurrentUser();
+            const cls = visible.find(c => c.id === selectedClassId) || visible[0];
             const tbody = document.getElementById('students-table-body');
             if (!cls) {
                 document.getElementById('selected-class-title').textContent = "Sinf tanlanmagan";
                 tbody.innerHTML = '';
                 return;
             }
+            selectedClassId = cls.id;
 
             const students = Array.isArray(cls.students) ? cls.students : [];
             document.getElementById('selected-class-title').textContent = `${cls.name} sinf o'quvchilari`;
@@ -1012,7 +1462,8 @@
         }
 
         async function addStudentToClass() {
-            const cls = allClasses.find(c => c.id === selectedClassId);
+            const visible = getVisibleClassesForCurrentUser();
+            const cls = visible.find(c => c.id === selectedClassId);
             if (!cls) return showToast("Avval sinfni tanlang!", "warning");
 
             const nameEl = document.getElementById('new-student-name');
@@ -1033,7 +1484,8 @@
         }
 
         async function removeStudentFromClass(studentId) {
-            const cls = allClasses.find(c => c.id === selectedClassId);
+            const visible = getVisibleClassesForCurrentUser();
+            const cls = visible.find(c => c.id === selectedClassId);
             if (!cls) return;
 
             const updatedStudents = (cls.students || []).filter(s => s.id !== studentId);
@@ -1042,57 +1494,125 @@
             showToast("O'quvchi o'chirildi.", "info");
         }
 
-        // 6. BSB VA CHSB TAHLILI (SUPABASE)
+        // 8. BSB VA CHSB TAHLILI (BITTA BSB/CHSB MAKSIMAL BALI)
         function populateAnalysisFilters() {
             const select = document.getElementById('filter-class');
+            const visible = getVisibleClassesForCurrentUser();
             const prev = select.value;
-            select.innerHTML = allClasses.map(c =>
+
+            if (visible.length === 0) {
+                select.innerHTML = `<option value="">Sinf yo'q (avval qo'shing)</option>`;
+                return;
+            }
+
+            select.innerHTML = visible.map(c =>
                 `<option value="${c.id}">${c.name} sinf (${(c.students || []).length} o'quvchi)</option>`
             ).join('');
-            if (prev && allClasses.some(c => c.id === prev)) select.value = prev;
+            if (prev && visible.some(c => c.id === prev)) select.value = prev;
         }
 
         function getAssessmentKey() {
-            const classId = document.getElementById('filter-class').value;
+            const classId = document.getElementById('filter-class').value || 'no-class';
             const subject = document.getElementById('filter-subject').value;
             const examType = document.getElementById('filter-exam-type').value;
             const examNum = document.getElementById('filter-exam-num').value;
             return `${classId}_${subject}_${examType}_${examNum}`;
         }
 
+        async function loadAssessments() {
+            try {
+                const { data } = await db.from('maktab_assessments').select('*').order('updated_at', { ascending: false });
+                allAssessments = data || [];
+            } catch (_) {
+                allAssessments = [];
+            }
+            renderDashboardRecentAssessments();
+            renderAdminReportsTable();
+        }
+
+        function renderDashboardRecentAssessments() {
+            const container = document.getElementById('dashboard-recent-assessments');
+            const list = currentUser?.role === 'admin'
+                ? allAssessments
+                : allAssessments.filter(a => a.updated_by === currentUser?.full_name);
+
+            const countEl = document.getElementById('stat-assessments-count');
+            if (countEl) countEl.textContent = `${list.length} ta`;
+
+            if (!list || list.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Hozircha saqlangan BSB / CHSB natijalari yo'q</p>`;
+                return;
+            }
+
+            container.innerHTML = list.slice(0, 5).map(item => {
+                const cls = allClasses.find(c => c.id === item.class_id);
+                const clsName = cls ? `${cls.name} sinf` : item.class_id;
+                const maxB = Number(item.exam_max || ((item.q_count || 5) * (item.q_max || 10)));
+                return `
+                    <div class="py-2.5 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="font-bold text-slate-900 text-xs sm:text-sm truncate">${item.subject} • ${item.exam_num}-${item.exam_type} (${clsName})</div>
+                            <div class="text-[11px] text-slate-500">O'qituvchi: ${item.updated_by || '-'} • Max: ${maxB} ball</div>
+                        </div>
+                        <button onclick="openAssessmentFromReport('${item.key}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-navy-900 hover:bg-blue-100 text-xs font-bold shrink-0">
+                            Ko'rish
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function openAssessmentFromReport(key) {
+            const item = allAssessments.find(a => a.key === key);
+            if (!item) return;
+            navigateTo('analysis');
+            if (item.exam_type) document.getElementById('filter-exam-type').value = item.exam_type;
+            if (item.exam_num) document.getElementById('filter-exam-num').value = item.exam_num;
+            if (item.subject && subjectsList.includes(item.subject)) document.getElementById('filter-subject').value = item.subject;
+            const clsSelect = document.getElementById('filter-class');
+            if (item.class_id && Array.from(clsSelect.options).some(o => o.value === item.class_id)) {
+                clsSelect.value = item.class_id;
+            }
+            await onFilterChange();
+        }
+
         async function onFilterChange() {
             const examType = document.getElementById('filter-exam-type').value;
             document.getElementById('filter-exam-num-label').textContent = `${examType} soni (raqami)`;
+            document.getElementById('exam-max-score-label').textContent = `${examType} maksimal bali *`;
 
             const key = getAssessmentKey();
             const { data } = await db.from('maktab_assessments').select('*').eq('key', key).limit(1);
 
             if (data && data.length > 0) {
+                const row = data[0];
+                const qCount = row.q_count || 5;
+                const examMax = Number(row.exam_max || (qCount * (row.q_max || 10)) || 50);
                 currentAssessmentData = {
-                    qCount: data[0].q_count || 5,
-                    qMax: data[0].q_max || 10,
-                    scores: data[0].scores || {}
+                    qCount,
+                    examMax,
+                    scores: row.scores || {}
                 };
-                document.getElementById('filter-q-count').value = currentAssessmentData.qCount;
-                document.getElementById('filter-q-max').value = currentAssessmentData.qMax;
-                document.getElementById('assessment-teacher-display').textContent = data[0].updated_by || currentUser.full_name;
+                document.getElementById('filter-q-count').value = qCount;
+                document.getElementById('filter-exam-max').value = examMax;
+                document.getElementById('assessment-teacher-display').textContent = row.updated_by || currentUser.full_name;
             } else {
                 const qCount = parseInt(document.getElementById('filter-q-count').value, 10) || 5;
-                const qMax = parseInt(document.getElementById('filter-q-max').value, 10) || 10;
-                currentAssessmentData = { qCount, qMax, scores: {} };
+                const examMax = parseFloat(document.getElementById('filter-exam-max').value) || 50;
+                currentAssessmentData = { qCount, examMax, scores: {} };
                 document.getElementById('assessment-teacher-display').textContent = currentUser.full_name;
             }
 
             renderAnalysisTable();
         }
 
-        function updateQuestionStructure() {
-            let qCount = Math.max(1, Math.min(15, parseInt(document.getElementById('filter-q-count').value, 10) || 5));
-            let qMax = Math.max(1, Math.min(50, parseInt(document.getElementById('filter-q-max').value, 10) || 10));
+        function updateAssessmentLimits() {
+            let qCount = Math.max(1, Math.min(20, parseInt(document.getElementById('filter-q-count').value, 10) || 5));
+            let examMax = Math.max(1, Math.min(500, parseFloat(document.getElementById('filter-exam-max').value) || 50));
             document.getElementById('filter-q-count').value = qCount;
-            document.getElementById('filter-q-max').value = qMax;
+            document.getElementById('filter-exam-max').value = examMax;
             currentAssessmentData.qCount = qCount;
-            currentAssessmentData.qMax = qMax;
+            currentAssessmentData.examMax = examMax;
             renderAnalysisTable();
         }
 
@@ -1109,18 +1629,24 @@
             const examType = document.getElementById('filter-exam-type').value;
             const examNum = document.getElementById('filter-exam-num').value;
             const qCount = currentAssessmentData.qCount;
-            const qMax = currentAssessmentData.qMax;
+            const examMax = currentAssessmentData.examMax;
 
             const cls = allClasses.find(c => c.id === classId);
-            const totalMaxPossible = qCount * qMax;
+            const classLabel = cls ? `${cls.name} sinf` : '-';
 
-            document.getElementById('active-assessment-badge').textContent = `${subject} • ${cls ? cls.name : '-'} sinf • ${examNum}-${examType}`;
-            document.getElementById('total-max-points-display').textContent = `${totalMaxPossible} ball`;
+            document.getElementById('active-assessment-badge').textContent = `${subject} • ${classLabel} • ${examNum}-${examType}`;
+            document.getElementById('total-max-points-display').textContent = `${examMax} ball`;
+
+            // Capture header yangilash
+            document.getElementById('capture-title').textContent = `23-MAKTAB • ${examNum}-${examType} TAHLIL NATIJALARI`;
+            document.getElementById('capture-subtitle').textContent = `Fan: ${subject} • Sinf: ${classLabel} • ${examType} maksimal bali: ${examMax}`;
+            document.getElementById('capture-teacher').textContent = `O'qituvchi: ${document.getElementById('assessment-teacher-display').textContent}`;
+            document.getElementById('capture-date').textContent = `Sana: ${new Date().toLocaleDateString('ru-RU')}`;
 
             const thead = document.getElementById('matrix-thead');
             let qHeaders = '';
             for (let q = 1; q <= qCount; q++) {
-                qHeaders += `<th class="py-3 px-2 text-center border-x border-slate-200 min-w-[68px]"><span class="block text-xs font-bold text-navy-900">${q}-savol</span><span class="block text-[10px] text-slate-500">max: ${qMax}</span></th>`;
+                qHeaders += `<th class="py-3 px-2 text-center border-x border-slate-200 min-w-[68px]"><span class="block text-xs font-bold text-navy-900">${q}-savol</span></th>`;
             }
 
             thead.innerHTML = `
@@ -1128,7 +1654,7 @@
                     <th class="py-3 px-3 font-bold text-xs uppercase w-12 text-center">№</th>
                     <th class="py-3 px-4 font-bold text-xs uppercase min-w-[200px] sticky left-0 bg-slate-100 z-10">O'quvchi F.I.SH.</th>
                     ${qHeaders}
-                    <th class="py-3 px-3 font-bold text-xs uppercase text-center bg-blue-50/70 text-navy-900 min-w-[95px]">Jami Ball<br><span class="text-[10px] font-normal">(${totalMaxPossible} dan)</span></th>
+                    <th class="py-3 px-3 font-bold text-xs uppercase text-center bg-blue-50/70 text-navy-900 min-w-[100px]">Jami Ball<br><span class="text-[10px] font-normal">(${examMax} dan)</span></th>
                     <th class="py-3 px-3 font-bold text-xs uppercase text-center bg-blue-50/70 text-navy-900 min-w-[95px]">Foiz (%)</th>
                 </tr>
             `;
@@ -1139,6 +1665,10 @@
             if (students.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="${qCount + 4}" class="py-8 text-center text-slate-500">Sinf tanlanmagan yoki o'quvchilar ro'yxati bo'sh.</td></tr>`;
                 document.getElementById('matrix-tfoot').innerHTML = '';
+                document.getElementById('overall-class-percent').textContent = '0.0%';
+                document.getElementById('overall-class-avg-score').textContent = `0.0 / ${examMax}`;
+                document.getElementById('overall-quality-percent').textContent = '0.0%';
+                document.getElementById('overall-quality-count').textContent = `0 nafar o'quvchi 71%+ natija ko'rsatdi`;
                 return;
             }
 
@@ -1160,14 +1690,14 @@
                     questionTotals[q] += val;
                     inputsHtml += `
                         <td class="p-1.5 text-center border-x border-slate-200">
-                            <input type="number" step="0.5" min="0" max="${qMax}" value="${val}"
+                            <input type="number" step="0.5" min="0" max="${examMax}" value="${val}"
                                 onchange="handleScoreInput('${st.id}', ${q}, this.value)"
                                 class="score-input w-14 text-center py-1.5 px-1 rounded-lg border border-slate-300 font-semibold text-slate-900 focus:border-navy-900 focus:bg-blue-50/40 focus:outline-none">
                         </td>
                     `;
                 }
 
-                const studentPercent = totalMaxPossible > 0 ? ((studentSum / totalMaxPossible) * 100) : 0;
+                const studentPercent = examMax > 0 ? ((studentSum / examMax) * 100) : 0;
                 classTotalPointsSum += studentSum;
                 if (studentPercent >= 71) qualityPassCount++;
 
@@ -1186,19 +1716,18 @@
 
             const studentCount = students.length;
             const overallClassAvgScore = studentCount > 0 ? (classTotalPointsSum / studentCount) : 0;
-            const overallClassPercent = totalMaxPossible > 0 ? ((overallClassAvgScore / totalMaxPossible) * 100) : 0;
+            const overallClassPercent = examMax > 0 ? ((overallClassAvgScore / examMax) * 100) : 0;
             const qualityPercent = studentCount > 0 ? ((qualityPassCount / studentCount) * 100) : 0;
 
             let qMasteryCells = '';
             for (let q = 0; q < qCount; q++) {
-                const maxQ = studentCount * qMax;
-                const qPct = maxQ > 0 ? ((questionTotals[q] / maxQ) * 100) : 0;
+                const qPct = examMax > 0 ? ((questionTotals[q] / (studentCount * examMax)) * 100) : 0;
                 qMasteryCells += `<td class="py-3 px-2 text-center border-x border-slate-300 text-xs font-bold text-slate-800">${qPct.toFixed(0)}%</td>`;
             }
 
             document.getElementById('matrix-tfoot').innerHTML = `
                 <tr>
-                    <td colspan="2" class="py-3 px-4 text-xs uppercase text-slate-700 sticky left-0 bg-slate-100">Har bir savol bo'yicha o'zlashtirish (%)</td>
+                    <td colspan="2" class="py-3 px-4 text-xs uppercase text-slate-700 sticky left-0 bg-slate-100">Har bir savol bo'yicha ulush (%)</td>
                     ${qMasteryCells}
                     <td class="py-3 px-3 text-center text-navy-900 font-extrabold bg-blue-100/60">O'rtacha: ${overallClassAvgScore.toFixed(1)}</td>
                     <td class="py-3 px-3 text-center bg-navy-900 text-amber-300 font-extrabold text-sm">${overallClassPercent.toFixed(1)}%</td>
@@ -1206,7 +1735,7 @@
             `;
 
             document.getElementById('overall-class-percent').textContent = `${overallClassPercent.toFixed(1)}%`;
-            document.getElementById('overall-class-avg-score').textContent = `${overallClassAvgScore.toFixed(1)} / ${totalMaxPossible}`;
+            document.getElementById('overall-class-avg-score').textContent = `${overallClassAvgScore.toFixed(1)} / ${examMax}`;
             document.getElementById('overall-quality-percent').textContent = `${qualityPercent.toFixed(1)}%`;
             document.getElementById('overall-quality-count').textContent = `${qualityPassCount} nafar o'quvchi 71%+ natija ko'rsatdi`;
 
@@ -1218,16 +1747,25 @@
         }
 
         function handleScoreInput(studentId, qIndex, rawValue) {
-            const qMax = currentAssessmentData.qMax;
+            const examMax = currentAssessmentData.examMax;
             let val = parseFloat(rawValue);
             if (isNaN(val) || val < 0) val = 0;
-            if (val > qMax) {
-                val = qMax;
-                showToast(`Maksimal ball ${qMax} dan oshmasligi kerak!`, "warning");
-            }
+
             if (!currentAssessmentData.scores[studentId]) {
                 currentAssessmentData.scores[studentId] = [];
             }
+            const prevVal = Number(currentAssessmentData.scores[studentId][qIndex] ?? 0);
+            const currentSumWithoutThis = (currentAssessmentData.scores[studentId] || [])
+                .reduce((acc, v, idx) => acc + (idx === qIndex ? 0 : Number(v || 0)), 0);
+
+            if (currentSumWithoutThis + val > examMax) {
+                val = Math.max(0, Number((examMax - currentSumWithoutThis).toFixed(1)));
+                showToast(`O'quvchining jami bali ${examMax} dan oshmasligi kerak!`, "warning");
+            }
+            if (val === 0 && prevVal === 0 && parseFloat(rawValue) > examMax) {
+                val = examMax;
+            }
+
             currentAssessmentData.scores[studentId][qIndex] = val;
             document.getElementById('assessment-saved-status').innerHTML = `<i class="fa-solid fa-circle-exclamation text-amber-600"></i> Saqlanmagan o'zgarish bor`;
             renderAnalysisTable();
@@ -1242,102 +1780,79 @@
             const examNum = document.getElementById('filter-exam-num').value;
             const key = getAssessmentKey();
 
-            const { error } = await db.from('maktab_assessments').upsert({
+            const payload = {
                 key,
                 class_id: classId,
                 subject,
                 exam_type: examType,
                 exam_num: examNum,
                 q_count: currentAssessmentData.qCount,
-                q_max: currentAssessmentData.qMax,
+                q_max: currentAssessmentData.examMax,
+                exam_max: currentAssessmentData.examMax,
                 scores: currentAssessmentData.scores,
                 updated_by: currentUser.full_name,
                 updated_at: new Date().toISOString()
-            });
+            };
+
+            let { error } = await db.from('maktab_assessments').upsert(payload);
+            if (error && String(error.message).includes('exam_max')) {
+                delete payload.exam_max;
+                const retry = await db.from('maktab_assessments').upsert(payload);
+                error = retry.error;
+            }
 
             if (error) return showToast("Saqlashda xato: " + error.message, "error");
 
-            document.getElementById('assessment-saved-status').innerHTML = `<i class="fa-solid fa-cloud-check"></i> Bulutli bazaga saqlandi`;
-            showToast(`${subject} fanidan ${examNum}-${examType} natijalari bazaga saqlandi!`, "success");
+            document.getElementById('assessment-saved-status').innerHTML = `<i class="fa-solid fa-cloud-check"></i> Saqlandi (Adminga yuborildi)`;
+            await loadAssessments();
+            showToast(`${subject} fanidan ${examNum}-${examType} natijalari saqlandi va adminga ko'rindi!`, "success");
         }
 
-        // 7. EXCEL EKSPORT (.XLSX)
-        function exportAssessmentToExcel() {
+        // 9. RASM SHAKLDA (.PNG) YUKLAB OLISH (EXCEL O'RNIGA)
+        async function exportAssessmentToImage() {
             const classId = document.getElementById('filter-class').value;
             const cls = allClasses.find(c => c.id === classId);
-            if (!cls || !(cls.students || []).length) return showToast("Eksport uchun o'quvchilar mavjud emas!", "warning");
-
-            const subject = document.getElementById('filter-subject').value;
-            const examType = document.getElementById('filter-exam-type').value;
-            const examNum = document.getElementById('filter-exam-num').value;
-            const qCount = currentAssessmentData.qCount;
-            const qMax = currentAssessmentData.qMax;
-            const totalMax = qCount * qMax;
-
-            const aoa = [
-                ["23-SONLI UMUMIY O'RTA TA'LIM MAKTABI"],
-                [`${examNum}-${examType} NATIJALARI TAHLIL VARAG'I`],
-                [`Fan: ${subject}`, `Sinf: ${cls.name}`, `Mas'ul: ${currentUser.full_name}`, `Sana: ${new Date().toLocaleDateString('ru-RU')}`],
-                []
-            ];
-
-            const headerRow = ["№", "O'quvchi F.I.SH."];
-            for (let q = 1; q <= qCount; q++) headerRow.push(`${q}-savol (max ${qMax})`);
-            headerRow.push(`Jami ball (${totalMax})`, "O'zlashtirish foizi (%)");
-            aoa.push(headerRow);
-
-            let questionTotals = new Array(qCount).fill(0);
-            let classTotalSum = 0;
-
-            cls.students.forEach((st, idx) => {
-                const stScores = currentAssessmentData.scores[st.id] || new Array(qCount).fill(0);
-                let rowSum = 0;
-                const row = [idx + 1, st.name];
-
-                for (let q = 0; q < qCount; q++) {
-                    const val = Number(stScores[q] ?? 0);
-                    row.push(val);
-                    rowSum += val;
-                    questionTotals[q] += val;
-                }
-
-                const pct = totalMax > 0 ? Number(((rowSum / totalMax) * 100).toFixed(1)) : 0;
-                classTotalSum += rowSum;
-                row.push(rowSum, `${pct}%`);
-                aoa.push(row);
-            });
-
-            const studentCount = cls.students.length;
-            const avgClassScore = studentCount > 0 ? Number((classTotalSum / studentCount).toFixed(1)) : 0;
-            const overallClassPct = totalMax > 0 ? Number(((avgClassScore / totalMax) * 100).toFixed(1)) : 0;
-
-            const summaryRow = ["", "UMUMIY SINF KO'RSATKICHI (O'zlashtirish %)"];
-            for (let q = 0; q < qCount; q++) {
-                const maxQ = studentCount * qMax;
-                const qPct = maxQ > 0 ? ((questionTotals[q] / maxQ) * 100).toFixed(0) : 0;
-                summaryRow.push(`${qPct}%`);
+            if (!cls || !(cls.students || []).length) {
+                return showToast("Rasmga olish uchun o'quvchilar mavjud emas!", "warning");
             }
-            summaryRow.push(`O'rtacha: ${avgClassScore}`, `UMUMIY: ${overallClassPct}%`);
-            aoa.push(summaryRow);
 
-            const ws = XLSX.utils.aoa_to_sheet(aoa);
-            ws['!cols'] = [{ wch: 6 }, { wch: 30 }, ...Array(qCount).fill({ wch: 15 }), { wch: 18 }, { wch: 22 }];
+            const btn = document.getElementById('btn-download-png');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Rasm tayyorlanmoqda...';
 
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, `${examNum}-${examType} Tahlil`);
+            try {
+                const target = document.getElementById('export-capture-area');
+                const canvas = await html2canvas(target, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#f1f5f9'
+                });
 
-            const safeClass = cls.name.replace(/[^a-zA-Z0-9]/g, '');
-            const fileName = `23Maktab_${safeClass}_${subject}_${examNum}-${examType}.xlsx`;
-            XLSX.writeFile(wb, fileName);
-            showToast(`"${fileName}" Excel fayli yuklab olindi!`, "success");
+                const subject = document.getElementById('filter-subject').value;
+                const examType = document.getElementById('filter-exam-type').value;
+                const examNum = document.getElementById('filter-exam-num').value;
+                const safeClass = cls.name.replace(/[^a-zA-Z0-9]/g, '');
+                const fileName = `23Maktab_${safeClass}_${subject}_${examNum}-${examType}.png`;
+
+                const link = document.createElement('a');
+                link.download = fileName;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                showToast(`"${fileName}" rasm formatda yuklab olindi!`, "success");
+            } catch (err) {
+                showToast("Rasmga olishda xato: " + err.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
         }
 
-        // 8. ADMIN — O'QITUVCHILAR VA PIN-KODLAR BOSHQARUVI
+        // 10. ADMIN — O'QITUVCHILAR BOSHQARUVI
         async function loadTeachers() {
             const { data } = await db.from('maktab_users').select('*').order('created_at', { ascending: true });
             allUsers = data || [];
-            const teachersOnly = allUsers.filter(u => u.role === 'teacher');
-            document.getElementById('stat-teachers-count').textContent = `${teachersOnly.length} nafar`;
             renderTeachersTable();
         }
 
@@ -1393,7 +1908,7 @@
             document.getElementById('new-teacher-subject').value = '';
             document.getElementById('new-teacher-pin').value = '';
             await loadTeachers();
-            showToast(`${full_name} tizimga qo'shildi (PIN: ${pin})!`, "success");
+            showToast(`${full_name} uchun akkaunt ochildi (PIN: ${pin})!`, "success");
         }
 
         async function deleteTeacher(id, name) {
@@ -1401,6 +1916,52 @@
             await db.from('maktab_users').delete().eq('id', id);
             await loadTeachers();
             showToast("O'qituvchi o'chirildi.", "info");
+        }
+
+        // 11. ADMIN — SAQLANGAN HISOBOTLAR JADVALI
+        function renderAdminReportsTable() {
+            const tbody = document.getElementById('admin-reports-tbody');
+            if (!tbody) return;
+
+            if (!allAssessments || allAssessments.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400 text-xs">Hozircha saqlangan hisobotlar yo'q</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = allAssessments.map((item, idx) => {
+                const cls = allClasses.find(c => c.id === item.class_id);
+                const students = cls && Array.isArray(cls.students) ? cls.students : [];
+                const examMax = Number(item.exam_max || ((item.q_count || 5) * (item.q_max || 10)) || 50);
+
+                let avgPct = 0;
+                if (students.length > 0 && examMax > 0) {
+                    const totalSum = students.reduce((acc, st) => {
+                        const arr = item.scores?.[st.id] || [];
+                        return acc + arr.reduce((a, b) => a + Number(b || 0), 0);
+                    }, 0);
+                    avgPct = ((totalSum / students.length) / examMax) * 100;
+                }
+
+                const dateLabel = item.updated_at ? new Date(item.updated_at).toLocaleDateString('ru-RU') : '-';
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">${item.updated_by || '-'}</td>
+                        <td class="py-3 px-4 text-slate-700">${item.subject}</td>
+                        <td class="py-3 px-4 font-semibold text-navy-900">${cls ? cls.name + ' sinf' : item.class_id}</td>
+                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-blue-50 text-navy-900 font-bold text-xs">${item.exam_num}-${item.exam_type}</span></td>
+                        <td class="py-3 px-4 font-semibold">${examMax} ball</td>
+                        <td class="py-3 px-4 font-extrabold text-emerald-700">${avgPct.toFixed(1)}%</td>
+                        <td class="py-3 px-4 text-xs text-slate-500">${dateLabel}</td>
+                        <td class="py-3 px-4 text-right">
+                            <button onclick="openAssessmentFromReport('${item.key}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
+                                Ochish
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
     </script>
 </body>
