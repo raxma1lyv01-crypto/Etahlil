@@ -136,7 +136,7 @@
 
             <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
                 <span><i class="fa-solid fa-school mr-1"></i> 23-Maktab Ichki Tizimi</span>
-                <span>v4.0 Supabase</span>
+                <span>v4.1 Supabase</span>
             </div>
         </div>
 
@@ -160,7 +160,10 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Qaysi fan o'qituvchisiz? *</label>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-xs font-bold text-slate-700 uppercase">Qaysi fan o'qituvchisiz? *</label>
+                            <button type="button" onclick="toggleLoginAddSubjectBox()" class="text-[11px] font-bold text-navy-900 hover:underline">+ Fan qo'shish</button>
+                        </div>
                         <select id="login-subject-select"
                             class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:border-navy-900 focus:outline-none">
                             <option value="">Fan tanlang...</option>
@@ -176,6 +179,16 @@
                             <option value="Geografiya">Geografiya</option>
                             <option value="Rus tili">Rus tili</option>
                         </select>
+
+                        <!-- Login oynasida yangi fan qo'shish qutisi -->
+                        <div id="login-add-subject-box" class="hidden mt-2 p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center gap-2">
+                            <input type="text" id="login-new-subject-input" placeholder="Yangi fan nomi..."
+                                onkeydown="if(event.key==='Enter') addNewSubjectFromLogin()"
+                                class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-navy-900 focus:outline-none">
+                            <button type="button" onclick="addNewSubjectFromLogin()" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shrink-0">
+                                Qo'shish
+                            </button>
+                        </div>
                     </div>
 
                     <div>
@@ -725,7 +738,7 @@
                             </div>
                         </div>
 
-                        <!-- OVERALL CLASS RESULT SUMMARY CARD (STYLE SAQLANADI) -->
+                        <!-- OVERALL CLASS RESULT SUMMARY CARD -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div class="bg-navy-900 text-white rounded-xl p-5 shadow-sm flex items-center justify-between">
                                 <div>
@@ -852,7 +865,7 @@
                             <div>
                                 <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Admin Hisobotlari</span>
                                 <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Saqlagan BSB va CHSB Natijalari</h2>
-                                <p class="text-xs text-slate-500 mt-0.5">Natijalar saqlanganda shu yerda ko'rinadi; "Ochish" bosilsa tahlil jadvalida ko'rib chiqish mumkin</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Natijalar saqlanganda shu yerda ko'rinadi; ko'rish yoki bazadan o'chirish mumkin</p>
                             </div>
                             <button onclick="loadAssessments()" class="px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 self-start sm:self-auto">
                                 <i class="fa-solid fa-rotate mr-1"></i> Yangilash
@@ -871,7 +884,7 @@
                                         <th class="py-3 px-4">Max ball</th>
                                         <th class="py-3 px-4">O'rtacha %</th>
                                         <th class="py-3 px-4">Sana</th>
-                                        <th class="py-3 px-4 text-right">Amal</th>
+                                        <th class="py-3 px-4 text-right">Amallar</th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-reports-tbody" class="divide-y divide-slate-200"></tbody>
@@ -917,7 +930,6 @@
         let currentAssessmentData = { qCount: 5, examMax: 50, scores: {} };
         let deferredInstallPrompt = null;
 
-        // Dastlabki yuklash (Login oynasi uchun ro'yxat va logo)
         window.addEventListener('DOMContentLoaded', async () => {
             updateClassPreview();
             await loadPublicLoginData();
@@ -1041,7 +1053,7 @@
             showToast("23-Maktab logotipi saqlandi!", "success");
         }
 
-        // 4. FANLAR RO'YXATI
+        // 4. FANLAR RO'YXATI (LOGIN VA TAHLILDA)
         async function loadSubjects() {
             try {
                 const { data } = await db.from('maktab_subjects').select('name').order('id', { ascending: true });
@@ -1078,9 +1090,40 @@
             }
         }
 
+        function toggleLoginAddSubjectBox() {
+            const box = document.getElementById('login-add-subject-box');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('login-new-subject-input').focus();
+            }
+        }
+
+        async function addNewSubjectFromLogin() {
+            const input = document.getElementById('login-new-subject-input');
+            const name = input.value.trim();
+            if (!name) return showToast("Fan nomini kiriting!", "warning");
+
+            if (!subjectsList.includes(name)) {
+                subjectsList.push(name);
+                localStorage.setItem('maktab23_subjects', JSON.stringify(subjectsList));
+                try {
+                    await db.from('maktab_subjects').insert([{ name }]);
+                } catch (_) {}
+            }
+
+            populateSubjectSelects();
+            document.getElementById('login-subject-select').value = name;
+            input.value = '';
+            document.getElementById('login-add-subject-box').classList.add('hidden');
+            showToast(`"${name}" fani qo'shildi!`, "success");
+        }
+
         function toggleAddSubjectBox() {
-            document.getElementById('add-subject-box').classList.toggle('hidden');
-            document.getElementById('new-subject-name').focus();
+            const box = document.getElementById('add-subject-box');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('new-subject-name').focus();
+            }
         }
 
         async function addNewSubject() {
@@ -1275,7 +1318,9 @@
 
         async function deleteNewsPost(id) {
             if (!confirm("Ushbu yangilikni o'chirmoqchimisiz?")) return;
-            await db.from('maktab_news').delete().eq('id', id);
+            const { data, error } = await db.from('maktab_news').delete().eq('id', id).select();
+            if (error) return showToast("O'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("Bazada o'chirishga ruxsat berilmagan (RLS tekshiring).", "warning");
             await loadNews();
             showToast("Yangilik o'chirildi.", "info");
         }
@@ -1313,7 +1358,7 @@
             `).join('');
         }
 
-        // 7. SINFLAR (RAQAM + HARF TANLASH VA O'QITUVCHIGA SHAXSIY KO'RINISH)
+        // 7. SINFLAR (RAQAM + HARF TANLASH, SHAXSIY KO'RINISH VA ADMINGA O'CHIRISH)
         function updateClassPreview() {
             const num = document.getElementById('new-class-number')?.value || '9';
             const letter = document.getElementById('new-class-letter')?.value || 'A';
@@ -1386,11 +1431,23 @@
         }
 
         async function deleteClass(classId, className) {
-            if (!confirm(`${className} sinfini o'chirmoqchimisiz?`)) return;
-            await db.from('maktab_classes').delete().eq('id', classId);
+            if (!confirm(`${className} sinfini bazadan o'chirmoqchimisiz?`)) return;
+            const { data, error } = await db
+                .from('maktab_classes')
+                .delete()
+                .eq('id', classId)
+                .select();
+
+            if (error) {
+                return showToast("Sinfni o'chirishda xato: " + error.message, "error");
+            }
+            if (!data || data.length === 0) {
+                return showToast("Sinf o'chirilmadi! Supabase RLS/Policy ruxsatini tekshiring.", "warning");
+            }
+
             if (selectedClassId === classId) selectedClassId = null;
             await loadClasses();
-            showToast("Sinf o'chirildi.", "info");
+            showToast(`${className} sinfi o'chirildi.`, "info");
         }
 
         function renderClassesView() {
@@ -1417,7 +1474,7 @@
                             </div>
                             <p class="text-xs text-slate-500 mt-0.5">Rahbar: ${cls.teacher}</p>
                         </div>
-                        <button onclick="event.stopPropagation(); deleteClass('${cls.id}', '${cls.name}')" class="text-red-500 hover:bg-red-50 p-2 rounded-lg text-xs">
+                        <button type="button" onclick="event.stopPropagation(); deleteClass('${cls.id}', '${cls.name}')" title="Sinfni o'chirish" class="text-red-600 hover:bg-red-50 px-2.5 py-2 rounded-lg text-xs font-bold">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
@@ -1494,7 +1551,7 @@
             showToast("O'quvchi o'chirildi.", "info");
         }
 
-        // 8. BSB VA CHSB TAHLILI (BITTA BSB/CHSB MAKSIMAL BALI)
+        // 8. BSB VA CHSB TAHLILI (BITTA BSB/CHSB MAKSIMAL BALI + 0 NI AVTO YO'Q QILISH)
         function populateAnalysisFilters() {
             const select = document.getElementById('filter-class');
             const visible = getVisibleClassesForCurrentUser();
@@ -1532,7 +1589,8 @@
 
         function renderDashboardRecentAssessments() {
             const container = document.getElementById('dashboard-recent-assessments');
-            const list = currentUser?.role === 'admin'
+            const isAdmin = currentUser?.role === 'admin';
+            const list = isAdmin
                 ? allAssessments
                 : allAssessments.filter(a => a.updated_by === currentUser?.full_name);
 
@@ -1554,12 +1612,34 @@
                             <div class="font-bold text-slate-900 text-xs sm:text-sm truncate">${item.subject} • ${item.exam_num}-${item.exam_type} (${clsName})</div>
                             <div class="text-[11px] text-slate-500">O'qituvchi: ${item.updated_by || '-'} • Max: ${maxB} ball</div>
                         </div>
-                        <button onclick="openAssessmentFromReport('${item.key}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-navy-900 hover:bg-blue-100 text-xs font-bold shrink-0">
-                            Ko'rish
-                        </button>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="openAssessmentFromReport('${item.key}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-navy-900 hover:bg-blue-100 text-xs font-bold">
+                                Ko'rish
+                            </button>
+                            ${isAdmin ? `
+                                <button onclick="deleteAssessmentReport('${item.key}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 text-xs font-bold">
+                                    O'chirish
+                                </button>
+                            ` : ''}
+                        </div>
                     </div>
                 `;
             }).join('');
+        }
+
+        async function deleteAssessmentReport(key) {
+            if (!confirm("Ushbu saqlangan tahlil hisobotini o'chirmoqchimisiz?")) return;
+            const { data, error } = await db
+                .from('maktab_assessments')
+                .delete()
+                .eq('key', key)
+                .select();
+
+            if (error) return showToast("O'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("Hisobot o'chirilmadi (RLS tekshiring).", "warning");
+
+            await loadAssessments();
+            showToast("Saqlangan tahlil o'chirildi.", "info");
         }
 
         async function openAssessmentFromReport(key) {
@@ -1623,6 +1703,101 @@
             return 'bg-red-100 text-red-800 border-red-300';
         }
 
+        // Input fokuslanganda yoki 0 turganda avtomatik tozalash
+        function onScoreFocus(inputEl) {
+            if (inputEl.value === '0' || Number(inputEl.value) === 0) {
+                inputEl.value = '';
+            }
+        }
+
+        function onScoreLiveInput(studentId, qIndex, inputEl) {
+            let raw = inputEl.value;
+            // Agar "05" kabi boshida 0 bilan yozilsa, 0 ni olib tashlaymiz
+            if (raw.length > 1 && raw.startsWith('0') && !raw.startsWith('0.')) {
+                raw = raw.replace(/^0+/, '');
+                inputEl.value = raw;
+            }
+            const val = raw === '' ? 0 : parseFloat(raw);
+            if (!isNaN(val)) {
+                if (!currentAssessmentData.scores[studentId]) {
+                    currentAssessmentData.scores[studentId] = [];
+                }
+                currentAssessmentData.scores[studentId][qIndex] = val;
+                recalculateSummaryOnly();
+            }
+        }
+
+        function recalculateSummaryOnly() {
+            const classId = document.getElementById('filter-class').value;
+            const cls = allClasses.find(c => c.id === classId);
+            const students = cls && Array.isArray(cls.students) ? cls.students : [];
+            const qCount = currentAssessmentData.qCount;
+            const examMax = currentAssessmentData.examMax;
+
+            let questionTotals = new Array(qCount).fill(0);
+            let classTotalPointsSum = 0;
+            let qualityPassCount = 0;
+
+            students.forEach((st, sIdx) => {
+                const stScores = currentAssessmentData.scores[st.id] || new Array(qCount).fill(0);
+                let studentSum = 0;
+                for (let q = 0; q < qCount; q++) {
+                    const v = Number(stScores[q] ?? 0);
+                    studentSum += v;
+                    questionTotals[q] += v;
+                }
+                const pct = examMax > 0 ? ((studentSum / examMax) * 100) : 0;
+                classTotalPointsSum += studentSum;
+                if (pct >= 71) qualityPassCount++;
+
+                const row = document.querySelectorAll('#matrix-tbody tr')[sIdx];
+                if (row) {
+                    const cells = row.querySelectorAll('td');
+                    const sumCell = cells[qCount + 2];
+                    const pctCell = cells[qCount + 3];
+                    if (sumCell) sumCell.textContent = studentSum;
+                    if (pctCell) {
+                        pctCell.innerHTML = `<span class="inline-block px-2.5 py-1 rounded-md text-xs font-bold border ${getPercentBadgeClass(pct)}">${pct.toFixed(1)}%</span>`;
+                    }
+                }
+            });
+
+            const studentCount = students.length;
+            const overallClassAvgScore = studentCount > 0 ? (classTotalPointsSum / studentCount) : 0;
+            const overallClassPercent = examMax > 0 ? ((overallClassAvgScore / examMax) * 100) : 0;
+            const qualityPercent = studentCount > 0 ? ((qualityPassCount / studentCount) * 100) : 0;
+
+            let qMasteryCells = '';
+            for (let q = 0; q < qCount; q++) {
+                const qPct = (studentCount > 0 && examMax > 0) ? ((questionTotals[q] / (studentCount * examMax)) * 100) : 0;
+                qMasteryCells += `<td class="py-3 px-2 text-center border-x border-slate-300 text-xs font-bold text-slate-800">${qPct.toFixed(0)}%</td>`;
+            }
+
+            const tfoot = document.getElementById('matrix-tfoot');
+            if (tfoot && studentCount > 0) {
+                tfoot.innerHTML = `
+                    <tr>
+                        <td colspan="2" class="py-3 px-4 text-xs uppercase text-slate-700 sticky left-0 bg-slate-100">Har bir savol bo'yicha ulush (%)</td>
+                        ${qMasteryCells}
+                        <td class="py-3 px-3 text-center text-navy-900 font-extrabold bg-blue-100/60">O'rtacha: ${overallClassAvgScore.toFixed(1)}</td>
+                        <td class="py-3 px-3 text-center bg-navy-900 text-amber-300 font-extrabold text-sm">${overallClassPercent.toFixed(1)}%</td>
+                    </tr>
+                `;
+            }
+
+            document.getElementById('overall-class-percent').textContent = `${overallClassPercent.toFixed(1)}%`;
+            document.getElementById('overall-class-avg-score').textContent = `${overallClassAvgScore.toFixed(1)} / ${examMax}`;
+            document.getElementById('overall-quality-percent').textContent = `${qualityPercent.toFixed(1)}%`;
+            document.getElementById('overall-quality-count').textContent = `${qualityPassCount} nafar o'quvchi 71%+ natija ko'rsatdi`;
+
+            let levelText = "Qoniqarsiz (55% dan past)";
+            if (overallClassPercent >= 86) levelText = "A'lo daraja (86% - 100%)";
+            else if (overallClassPercent >= 71) levelText = "Yaxshi daraja (71% - 85%)";
+            else if (overallClassPercent >= 56) levelText = "Qoniqarli daraja (56% - 70%)";
+            document.getElementById('overall-class-grade-text').textContent = `O'zlashtirish darajasi: ${levelText}`;
+            document.getElementById('assessment-saved-status').innerHTML = `<i class="fa-solid fa-circle-exclamation text-amber-600"></i> Saqlanmagan o'zgarish bor`;
+        }
+
         function renderAnalysisTable() {
             const classId = document.getElementById('filter-class').value;
             const subject = document.getElementById('filter-subject').value;
@@ -1637,7 +1812,6 @@
             document.getElementById('active-assessment-badge').textContent = `${subject} • ${classLabel} • ${examNum}-${examType}`;
             document.getElementById('total-max-points-display').textContent = `${examMax} ball`;
 
-            // Capture header yangilash
             document.getElementById('capture-title').textContent = `23-MAKTAB • ${examNum}-${examType} TAHLIL NATIJALARI`;
             document.getElementById('capture-subtitle').textContent = `Fan: ${subject} • Sinf: ${classLabel} • ${examType} maksimal bali: ${examMax}`;
             document.getElementById('capture-teacher').textContent = `O'qituvchi: ${document.getElementById('assessment-teacher-display').textContent}`;
@@ -1691,7 +1865,9 @@
                     inputsHtml += `
                         <td class="p-1.5 text-center border-x border-slate-200">
                             <input type="number" step="0.5" min="0" max="${examMax}" value="${val}"
-                                onchange="handleScoreInput('${st.id}', ${q}, this.value)"
+                                onfocus="onScoreFocus(this)"
+                                oninput="onScoreLiveInput('${st.id}', ${q}, this)"
+                                onchange="handleScoreInput('${st.id}', ${q}, this)"
                                 class="score-input w-14 text-center py-1.5 px-1 rounded-lg border border-slate-300 font-semibold text-slate-900 focus:border-navy-900 focus:bg-blue-50/40 focus:outline-none">
                         </td>
                     `;
@@ -1746,15 +1922,15 @@
             document.getElementById('overall-class-grade-text').textContent = `O'zlashtirish darajasi: ${levelText}`;
         }
 
-        function handleScoreInput(studentId, qIndex, rawValue) {
+        function handleScoreInput(studentId, qIndex, inputEl) {
             const examMax = currentAssessmentData.examMax;
-            let val = parseFloat(rawValue);
+            const rawStr = String(inputEl.value).trim();
+            let val = rawStr === '' ? 0 : parseFloat(rawStr);
             if (isNaN(val) || val < 0) val = 0;
 
             if (!currentAssessmentData.scores[studentId]) {
                 currentAssessmentData.scores[studentId] = [];
             }
-            const prevVal = Number(currentAssessmentData.scores[studentId][qIndex] ?? 0);
             const currentSumWithoutThis = (currentAssessmentData.scores[studentId] || [])
                 .reduce((acc, v, idx) => acc + (idx === qIndex ? 0 : Number(v || 0)), 0);
 
@@ -1762,12 +1938,9 @@
                 val = Math.max(0, Number((examMax - currentSumWithoutThis).toFixed(1)));
                 showToast(`O'quvchining jami bali ${examMax} dan oshmasligi kerak!`, "warning");
             }
-            if (val === 0 && prevVal === 0 && parseFloat(rawValue) > examMax) {
-                val = examMax;
-            }
 
             currentAssessmentData.scores[studentId][qIndex] = val;
-            document.getElementById('assessment-saved-status').innerHTML = `<i class="fa-solid fa-circle-exclamation text-amber-600"></i> Saqlanmagan o'zgarish bor`;
+            inputEl.value = val;
             renderAnalysisTable();
         }
 
@@ -1808,7 +1981,7 @@
             showToast(`${subject} fanidan ${examNum}-${examType} natijalari saqlandi va adminga ko'rindi!`, "success");
         }
 
-        // 9. RASM SHAKLDA (.PNG) YUKLAB OLISH (EXCEL O'RNIGA)
+        // 9. RASM SHAKLDA (.PNG) YUKLAB OLISH
         async function exportAssessmentToImage() {
             const classId = document.getElementById('filter-class').value;
             const cls = allClasses.find(c => c.id === classId);
@@ -1913,12 +2086,14 @@
 
         async function deleteTeacher(id, name) {
             if (!confirm(`${name} ni tizimdan o'chirmoqchimisiz?`)) return;
-            await db.from('maktab_users').delete().eq('id', id);
+            const { data, error } = await db.from('maktab_users').delete().eq('id', id).select();
+            if (error) return showToast("O'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("O'chirilmadi (RLS tekshiring).", "warning");
             await loadTeachers();
             showToast("O'qituvchi o'chirildi.", "info");
         }
 
-        // 11. ADMIN — SAQLANGAN HISOBOTLAR JADVALI
+        // 11. ADMIN — SAQLANGAN HISOBOTLAR JADVALI (KO'RISH VA O'CHIRISH)
         function renderAdminReportsTable() {
             const tbody = document.getElementById('admin-reports-tbody');
             if (!tbody) return;
@@ -1954,9 +2129,12 @@
                         <td class="py-3 px-4 font-semibold">${examMax} ball</td>
                         <td class="py-3 px-4 font-extrabold text-emerald-700">${avgPct.toFixed(1)}%</td>
                         <td class="py-3 px-4 text-xs text-slate-500">${dateLabel}</td>
-                        <td class="py-3 px-4 text-right">
+                        <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
                             <button onclick="openAssessmentFromReport('${item.key}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
                                 Ochish
+                            </button>
+                            <button onclick="deleteAssessmentReport('${item.key}')" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">
+                                O'chirish
                             </button>
                         </td>
                     </tr>
