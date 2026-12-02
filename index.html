@@ -2,6 +2,9 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4b868913-6b61-461f-837a-ec771499cd05
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-Tahlil | 23-Maktab BSB va CHSB Tizimi</title>
 
@@ -127,8 +130,8 @@
                     <div class="flex items-center gap-3 bg-white/10 rounded-lg p-3 border border-white/10">
                         <i class="fa-solid fa-shield-halved text-emerald-400 text-lg"></i>
                         <div>
-                            <div class="font-semibold">Admin Nazorati</div>
-                            <div class="text-xs text-blue-200">O'qituvchi akkauntlari, logo va hisobotlar markazlashgan</div>
+                            <div class="font-semibold">Admin Nazorati va Obuna</div>
+                            <div class="text-xs text-blue-200">2 marta bepul sinov, so'ng bir martalik yoki oylik obuna</div>
                         </div>
                     </div>
                 </div>
@@ -136,7 +139,7 @@
 
             <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
                 <span><i class="fa-solid fa-school mr-1"></i> 23-Maktab Ichki Tizimi</span>
-                <span>v4.1 Supabase</span>
+                <span>v4.2 Supabase</span>
             </div>
         </div>
 
@@ -257,8 +260,9 @@
                         </span>
                     </div>
                 </div>
-                <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-slate-300 flex items-center justify-between">
-                    <span class="truncate">23-sonli umumta'lim maktabi</span>
+                <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-slate-300 flex items-center justify-between gap-2">
+                    <span class="truncate">23-sonli maktab</span>
+                    <span id="sidebar-sub-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold shrink-0">Faol</span>
                 </div>
             </div>
 
@@ -286,7 +290,7 @@
                     <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Maktab Boshqaruvi</p>
                     <button onclick="navigateTo('teachers')" data-nav="teachers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
                         <i class="fa-solid fa-chalkboard-user w-5 text-center"></i>
-                        <span>O'qituvchilar va Logo</span>
+                        <span>O'qituvchilar va To'lov</span>
                     </button>
                     <button onclick="navigateTo('reports')" data-nav="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
                         <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
@@ -297,6 +301,9 @@
 
             <!-- Footer Logout -->
             <div class="p-4 border-t border-white/10 bg-navy-900/40 text-xs space-y-2">
+                <button id="sidebar-pay-btn" onclick="openPaymentModal()" class="hidden w-full py-2 px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 font-semibold transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-credit-card"></i> Obuna va To'lov
+                </button>
                 <button onclick="logoutUser()" class="w-full py-2.5 px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-200 border border-red-500/30 font-medium transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i> Tizimdan chiqish
                 </button>
@@ -375,9 +382,9 @@
 
                         <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
                             <div>
-                                <p class="text-xs font-semibold text-slate-500 uppercase">Saqlangan Tahlillar</p>
+                                <p id="stat-fourth-label" class="text-xs font-semibold text-slate-500 uppercase">Saqlangan Tahlillar</p>
                                 <h3 id="stat-assessments-count" class="text-2xl font-extrabold text-amber-600 mt-1">0 ta</h3>
-                                <span class="text-xs text-slate-500 font-medium">BSB va CHSB natijalari</span>
+                                <span id="stat-fourth-sub" class="text-xs text-slate-500 font-medium">BSB va CHSB natijalari</span>
                             </div>
                             <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
                                 <i class="fa-solid fa-file-circle-check"></i>
@@ -403,7 +410,7 @@
                                 </button>
                             </div>
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                                <strong class="text-navy-900">Eslatma:</strong> Siz qo'shgan sinflar faqat sizning profilingizda ko'rinadi va saqlanadi. Kiritilgan BSB/CHSB hisobotlari saqlanganda maktab adminiga yetib boradi.
+                                <strong class="text-navy-900">Obuna tartibi:</strong> Har bir o'qituvchi <strong>2 marta</strong> bepul saqlash/eksport qiladi. Keyin bir martalik yoki oylik to'lov (Click/Payme) orqali davom etadi.
                             </div>
                         </div>
 
@@ -777,9 +784,47 @@
                 </section>
 
                 <!-- ========================================================= -->
-                <!-- VIEW 4: ADMIN — O'QITUVCHILAR, PIN-KODLAR VA MAKTAB LOGOSI   -->
+                <!-- VIEW 4: ADMIN — TO'LOV KARTASI, LOGO VA O'QITUVCHILAR        -->
                 <!-- ========================================================= -->
                 <section id="view-teachers" class="hidden space-y-6">
+                    <!-- Payment Card & Tariff Settings Card -->
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
+                        <div class="border-b border-slate-200 pb-3">
+                            <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">To'lov Tizimi (Click / Payme)</span>
+                            <h2 class="text-lg font-bold text-slate-900 mt-1">Karta Raqami va Obuna Narxlari</h2>
+                            <p class="text-xs text-slate-500">O'qituvchilar 2 martalik bepul urinishdan so'ng shu kartaga bir martalik yoki oylik to'lov qiladi</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-blue-50/50 p-4 rounded-xl border border-blue-200">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Karta raqami *</label>
+                                <input id="cfg-card-number" type="text" placeholder="8600 0000 0000 0000"
+                                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Karta egasi</label>
+                                <input id="cfg-card-holder" type="text" placeholder="Ism Familiya"
+                                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Bir martalik (so'm)</label>
+                                <input id="cfg-onetime-price" type="number" min="0" step="1000" value="25000"
+                                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold">
+                            </div>
+                            <div class="flex flex-col justify-end">
+                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Oylik narx (so'm)</label>
+                                <div class="flex gap-2">
+                                    <input id="cfg-monthly-price" type="number" min="0" step="1000" value="40000"
+                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold">
+                                    <button type="button" onclick="savePaymentSettings()"
+                                        class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shrink-0">
+                                        Saqlash
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- School Logo Settings Card -->
                     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
                         <div class="border-b border-slate-200 pb-3">
@@ -812,8 +857,8 @@
                     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
                         <div class="border-b border-slate-200 pb-4">
                             <span class="px-2.5 py-0.5 rounded bg-blue-100 text-navy-900 text-xs font-bold uppercase">23-Maktab Admin Paneli</span>
-                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Akkauntlari va PIN-kodlari</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">O'qituvchi akkauntlarini faqat admin ochadi; har bir o'qituvchi o'z sinfini yuritadi</p>
+                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Akkauntlari, Obunasi va PIN-kodlari</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Har bir yangi o'qituvchiga 2 ta bepul urinish beriladi; to'lov qilgach 1 oylik yoki bir martalik obunani tasdiqlang</p>
                         </div>
 
                         <!-- Add Teacher Form -->
@@ -845,9 +890,10 @@
                                         <th class="py-3 px-4">№</th>
                                         <th class="py-3 px-4">O'qituvchi F.I.SH.</th>
                                         <th class="py-3 px-4">Fani</th>
-                                        <th class="py-3 px-4">PIN-kod</th>
-                                        <th class="py-3 px-4">Roli</th>
-                                        <th class="py-3 px-4 text-right">Amal</th>
+                                        <th class="py-3 px-4">PIN</th>
+                                        <th class="py-3 px-4">Obuna / Bepul</th>
+                                        <th class="py-3 px-4">To'lov izohi</th>
+                                        <th class="py-3 px-4 text-right">Tasdiqlash / Amal</th>
                                     </tr>
                                 </thead>
                                 <tbody id="teachers-table-body" class="divide-y divide-slate-200"></tbody>
@@ -898,6 +944,77 @@
     </div>
 
     <!-- ===================================================================== -->
+    <!-- 3. TO'LOV OYNASI (PAYWALL MODAL — CLICK / PAYME KARTA ORQALI)      -->
+    <!-- ===================================================================== -->
+    <div id="payment-modal" class="hidden fixed inset-0 z-[120] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Obuna va To'lov</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-1">Tizimdan foydalanish uchun to'lov</h3>
+                </div>
+                <button type="button" onclick="closePaymentModalOrLogout()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <p id="paywall-reason" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                2 martalik bepul foydalanish imkoniyatingiz yakunlandi. Davom etish uchun Click yoki Payme ilovasi orqali quyidagi karta raqamiga bir martalik yoki oylik to'lov qiling.
+            </p>
+
+            <!-- Tarif tanlash -->
+            <div class="grid grid-cols-2 gap-3">
+                <label class="cursor-pointer border-2 border-slate-200 has-[:checked]:border-navy-900 has-[:checked]:bg-blue-50/50 rounded-xl p-3 transition">
+                    <input type="radio" name="pay-plan" value="onetime" class="sr-only">
+                    <div class="text-xs font-bold text-slate-700">Bir martalik</div>
+                    <div id="price-onetime-label" class="text-base font-extrabold text-navy-900 mt-0.5">25 000 so'm</div>
+                    <div class="text-[11px] text-slate-500">Cheksiz foydalanish</div>
+                </label>
+
+                <label class="cursor-pointer border-2 border-navy-900 bg-blue-50/50 rounded-xl p-3 transition">
+                    <input type="radio" name="pay-plan" value="monthly" checked class="sr-only">
+                    <div class="text-xs font-bold text-slate-700">Oylik abonent</div>
+                    <div id="price-monthly-label" class="text-base font-extrabold text-navy-900 mt-0.5">40 000 so'm</div>
+                    <div class="text-[11px] text-slate-500">30 kun davomida</div>
+                </label>
+            </div>
+
+            <!-- Karta ma'lumotlari -->
+            <div class="bg-slate-900 text-white rounded-xl p-4 space-y-1.5">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400">Karta raqami (Click / Payme ilovasidan o'tkazing)</div>
+                <div class="flex items-center justify-between gap-2">
+                    <span id="paywall-card-number" class="font-mono text-lg sm:text-xl font-extrabold tracking-wider text-amber-300">8600 0000 0000 0000</span>
+                    <button type="button" onclick="copyPaymentCard()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">
+                        Nusxa
+                    </button>
+                </div>
+                <div id="paywall-card-holder" class="text-xs text-slate-300">Karta egasi: Admin</div>
+            </div>
+
+            <!-- O'tkazma izohi -->
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">To'lovchi ismi yoki chek izohi</label>
+                <input id="payment-note-input" type="text" placeholder="Masalan: Click orqali o'tkazdim"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
+            </div>
+
+            <div id="paywall-pending-banner" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                To'lov so'rovingiz adminga yuborilgan. Admin tasdiqlagach obuna faollashadi.
+            </div>
+
+            <div class="flex gap-2">
+                <button type="button" onclick="logoutUser()" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50">
+                    Chiqish
+                </button>
+                <button id="btn-submit-payment" type="button" onclick="submitTeacherPayment()"
+                    class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition">
+                    To'lov qildim — Adminga yuborish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
     <!-- JAVASCRIPT SUPABASE & APPLICATION LOGIC                             -->
     <!-- ===================================================================== -->
     <script>
@@ -926,6 +1043,13 @@
         let allAssessments = [];
         let subjectsList = [...DEFAULT_SUBJECTS];
         let schoolLogoUrl = '';
+        let paymentSettings = {
+            id: 'main',
+            card_number: '8600 0000 0000 0000',
+            card_holder: 'Admin',
+            onetime_price: 25000,
+            monthly_price: 40000
+        };
         let selectedClassId = null;
         let currentAssessmentData = { qCount: 5, examMax: 50, scores: {} };
         let deferredInstallPrompt = null;
@@ -938,6 +1062,7 @@
         async function loadPublicLoginData() {
             await loadSchoolLogo();
             await loadSubjects();
+            await loadPaymentSettings();
             try {
                 const { data } = await db.from('maktab_users').select('id, full_name, subject, role').order('created_at', { ascending: true });
                 if (Array.isArray(data)) {
@@ -993,7 +1118,225 @@
             setTimeout(() => toast.remove(), 3500);
         }
 
-        // 3. MAKTAB LOGOTIPI
+        // 3. TO'LOV KARTASI, NARXLAR VA OBUNA MANTIQI
+        async function loadPaymentSettings() {
+            try {
+                const { data } = await db.from('maktab_settings').select('*').eq('id', 'main').limit(1);
+                if (data && data.length > 0) {
+                    paymentSettings = {
+                        ...paymentSettings,
+                        ...data[0]
+                    };
+                }
+            } catch (_) {}
+            fillPaymentSettingsInputs();
+        }
+
+        function fillPaymentSettingsInputs() {
+            const numEl = document.getElementById('cfg-card-number');
+            const holderEl = document.getElementById('cfg-card-holder');
+            const oneEl = document.getElementById('cfg-onetime-price');
+            const monEl = document.getElementById('cfg-monthly-price');
+            if (numEl) numEl.value = paymentSettings.card_number || '';
+            if (holderEl) holderEl.value = paymentSettings.card_holder || '';
+            if (oneEl) oneEl.value = paymentSettings.onetime_price ?? 25000;
+            if (monEl) monEl.value = paymentSettings.monthly_price ?? 40000;
+        }
+
+        async function savePaymentSettings() {
+            const card_number = document.getElementById('cfg-card-number').value.trim();
+            const card_holder = document.getElementById('cfg-card-holder').value.trim();
+            const onetime_price = parseInt(document.getElementById('cfg-onetime-price').value, 10) || 0;
+            const monthly_price = parseInt(document.getElementById('cfg-monthly-price').value, 10) || 0;
+
+            if (!card_number) return showToast("Karta raqamini kiriting!", "warning");
+
+            const payload = {
+                id: 'main',
+                card_number,
+                card_holder,
+                onetime_price,
+                monthly_price,
+                updated_at: new Date().toISOString()
+            };
+
+            const { error } = await db.from('maktab_settings').upsert(payload);
+            if (error) return showToast("Saqlashda xato: " + error.message, "error");
+
+            paymentSettings = { ...paymentSettings, ...payload };
+            showToast("Karta raqami va narxlar saqlandi!", "success");
+        }
+
+        function hasActivePaidPlan(user) {
+            if (!user || user.role === 'admin') return true;
+            if (user.subscription_status !== 'active') return false;
+            if (user.plan_type === 'onetime') return true;
+            if (user.plan_type === 'monthly') {
+                if (!user.subscription_expires_at) return false;
+                return new Date(user.subscription_expires_at) > new Date();
+            }
+            return false;
+        }
+
+        function updateSubscriptionStatusUI() {
+            if (!currentUser) return;
+            const payBtn = document.getElementById('sidebar-pay-btn');
+            const badge = document.getElementById('sidebar-sub-badge');
+
+            if (currentUser.role === 'admin') {
+                payBtn?.classList.add('hidden');
+                if (badge) {
+                    badge.textContent = 'Admin';
+                    badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-semibold shrink-0';
+                }
+                return;
+            }
+
+            payBtn?.classList.remove('hidden');
+
+            if (hasActivePaidPlan(currentUser)) {
+                if (badge) {
+                    badge.textContent = currentUser.plan_type === 'onetime' ? '1-martalik' : 'Oylik faol';
+                    badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold shrink-0';
+                }
+                return;
+            }
+
+            if (currentUser.subscription_status === 'pending') {
+                if (badge) {
+                    badge.textContent = 'Kutilmoqda';
+                    badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-semibold shrink-0';
+                }
+                return;
+            }
+
+            const left = Math.max(0, Number(currentUser.free_uses_left ?? 2));
+            if (badge) {
+                badge.textContent = `Bepul: ${left}/2`;
+                badge.className = left > 0
+                    ? 'px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 font-semibold shrink-0'
+                    : 'px-2 py-0.5 rounded bg-red-500/20 text-red-200 font-semibold shrink-0';
+            }
+        }
+
+        function openPaymentModal(customReason) {
+            document.getElementById('paywall-card-number').textContent = paymentSettings.card_number || '8600 0000 0000 0000';
+            document.getElementById('paywall-card-holder').textContent = `Karta egasi: ${paymentSettings.card_holder || 'Admin'}`;
+            document.getElementById('price-onetime-label').textContent = `${Number(paymentSettings.onetime_price ?? 25000).toLocaleString('uz-UZ')} so'm`;
+            document.getElementById('price-monthly-label').textContent = `${Number(paymentSettings.monthly_price ?? 40000).toLocaleString('uz-UZ')} so'm`;
+
+            if (customReason) {
+                document.getElementById('paywall-reason').textContent = customReason;
+            } else {
+                const left = Math.max(0, Number(currentUser?.free_uses_left ?? 0));
+                document.getElementById('paywall-reason').textContent = left > 0
+                    ? `Sizda ${left} ta bepul urinish mavjud. Istasangiz hozir bir martalik yoki oylik to'lov yuborishingiz mumkin.`
+                    : `2 martalik bepul foydalanish imkoniyatingiz yakunlandi. Davom etish uchun Click yoki Payme ilovasi orqali quyidagi karta raqamiga to'lov qiling.`;
+            }
+
+            const isPending = currentUser && currentUser.subscription_status === 'pending';
+            document.getElementById('paywall-pending-banner').classList.toggle('hidden', !isPending);
+            document.getElementById('btn-submit-payment').disabled = Boolean(isPending);
+            document.getElementById('payment-modal').classList.remove('hidden');
+        }
+
+        function closePaymentModalOrLogout() {
+            if (!currentUser || currentUser.role === 'admin') {
+                document.getElementById('payment-modal').classList.add('hidden');
+                return;
+            }
+            // Agar bepul urinishi qolgan bo'lsa yoki obunasi faol bo'lsa oynani yopish mumkin, aks holda chiqish
+            const left = Number(currentUser.free_uses_left ?? 0);
+            if (hasActivePaidPlan(currentUser) || left > 0) {
+                document.getElementById('payment-modal').classList.add('hidden');
+            } else {
+                logoutUser();
+            }
+        }
+
+        function copyPaymentCard() {
+            const cleanCard = (paymentSettings.card_number || '').replace(/\s+/g, '');
+            navigator.clipboard?.writeText(cleanCard);
+            showToast("Karta raqami nusxalandi!", "info");
+        }
+
+        async function submitTeacherPayment() {
+            if (!currentUser) return;
+            const planEl = document.querySelector('input[name="pay-plan"]:checked');
+            const selectedPlan = planEl ? planEl.value : 'monthly';
+            const noteText = document.getElementById('payment-note-input').value.trim();
+            const planLabel = selectedPlan === 'monthly' ? 'Oylik' : 'Bir martalik';
+            const fullNote = `${planLabel}: ${noteText || 'Click/Payme to\'lov yuborildi'}`;
+
+            const { error } = await db.from('maktab_users').update({
+                plan_type: selectedPlan,
+                subscription_status: 'pending',
+                payment_note: fullNote
+            }).eq('id', currentUser.id);
+
+            if (error) return showToast("Xato: " + error.message, "error");
+
+            currentUser.plan_type = selectedPlan;
+            currentUser.subscription_status = 'pending';
+            currentUser.payment_note = fullNote;
+            updateSubscriptionStatusUI();
+            document.getElementById('paywall-pending-banner').classList.remove('hidden');
+            document.getElementById('btn-submit-payment').disabled = true;
+            showToast("To'lov haqida ma'lumot adminga yuborildi!", "success");
+        }
+
+        async function consumeUsageOrBlock() {
+            if (!currentUser || currentUser.role === 'admin') return true;
+
+            if (hasActivePaidPlan(currentUser)) {
+                return true;
+            }
+
+            // Oylik muddati tugagan bo'lsa
+            if (currentUser.subscription_status === 'active' && currentUser.plan_type === 'monthly') {
+                await db.from('maktab_users').update({ subscription_status: 'expired' }).eq('id', currentUser.id);
+                currentUser.subscription_status = 'expired';
+                updateSubscriptionStatusUI();
+                openPaymentModal("Oylik obuna muddatingiz tugadi. Davom etish uchun qayta to'lov qiling.");
+                return false;
+            }
+
+            // 2 martalik bepul urinishni tekshirish
+            const left = Number(currentUser.free_uses_left ?? 2);
+            if (left > 0) {
+                const nextLeft = left - 1;
+                await db.from('maktab_users').update({ free_uses_left: nextLeft }).eq('id', currentUser.id);
+                currentUser.free_uses_left = nextLeft;
+                updateSubscriptionStatusUI();
+                showToast(`Bepul urinish ishlatildi. Qolgan bepul urinishlar: ${nextLeft} ta`, "info");
+                return true;
+            }
+
+            updateSubscriptionStatusUI();
+            openPaymentModal("2 martalik bepul foydalanish imkoniyatingiz tugadi. Bir martalik yoki oylik to'lov qiling.");
+            return false;
+        }
+
+        async function approveTeacherSub(userId, mode) {
+            const updates = mode === 'monthly'
+                ? {
+                    subscription_status: 'active',
+                    plan_type: 'monthly',
+                    subscription_expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
+                }
+                : {
+                    subscription_status: 'active',
+                    plan_type: 'onetime',
+                    subscription_expires_at: null
+                };
+
+            const { error } = await db.from('maktab_users').update(updates).eq('id', userId);
+            if (error) return showToast("Xato: " + error.message, "error");
+            await loadTeachers();
+            showToast(mode === 'monthly' ? "1 oylik obuna faollashtirildi!" : "Bir martalik obuna faollashtirildi!", "success");
+        }
+
+        // 4. MAKTAB LOGOTIPI
         async function loadSchoolLogo() {
             try {
                 const { data } = await db.from('maktab_settings').select('logo_url').eq('id', 'school_23').limit(1);
@@ -1053,7 +1396,7 @@
             showToast("23-Maktab logotipi saqlandi!", "success");
         }
 
-        // 4. FANLAR RO'YXATI (LOGIN VA TAHLILDA)
+        // 5. FANLAR RO'YXATI (LOGIN VA TAHLILDA)
         async function loadSubjects() {
             try {
                 const { data } = await db.from('maktab_subjects').select('name').order('id', { ascending: true });
@@ -1147,7 +1490,7 @@
             showToast(`"${name}" fani qo'shildi!`, "success");
         }
 
-        // 5. KIRISH (ISM-FAMILYA + FAN + PIN)
+        // 6. KIRISH (ISM-FAMILYA + FAN + PIN)
         async function handlePinLogin() {
             const enteredName = document.getElementById('login-fullname-input').value.trim();
             const enteredSubject = document.getElementById('login-subject-select').value.trim();
@@ -1212,6 +1555,9 @@
 
             currentUser = {
                 ...dbUser,
+                free_uses_left: dbUser.free_uses_left ?? 2,
+                subscription_status: dbUser.subscription_status || 'active',
+                plan_type: dbUser.plan_type || 'trial',
                 active_subject: dbUser.role === 'admin' ? enteredSubject : (dbUser.subject || enteredSubject)
             };
 
@@ -1222,6 +1568,7 @@
         function logoutUser() {
             currentUser = null;
             selectedClassId = null;
+            document.getElementById('payment-modal').classList.add('hidden');
             document.getElementById('pin-input').value = '';
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('auth-screen').classList.remove('hidden');
@@ -1247,8 +1594,13 @@
             document.getElementById('admin-nav-section').classList.toggle('hidden', !isAdmin);
 
             applySchoolLogoUI();
-            await Promise.all([loadNews(), loadClasses(), loadTeachers(), loadAssessments()]);
+            updateSubscriptionStatusUI();
+            await Promise.all([loadPaymentSettings(), loadNews(), loadClasses(), loadTeachers(), loadAssessments()]);
             navigateTo('dashboard');
+
+            if (!isAdmin && !hasActivePaidPlan(currentUser) && Number(currentUser.free_uses_left ?? 2) <= 0) {
+                openPaymentModal("2 martalik bepul foydalanish imkoniyatingiz yakunlandi. Davom etish uchun Click yoki Payme orqali to'lov qiling.");
+            }
         }
 
         function navigateTo(viewName) {
@@ -1270,6 +1622,8 @@
                 onFilterChange();
             } else if (viewName === 'reports') {
                 renderAdminReportsTable();
+            } else if (viewName === 'teachers') {
+                fillPaymentSettingsInputs();
             }
             toggleMobileSidebar(false);
         }
@@ -1281,7 +1635,7 @@
             backdrop.classList.toggle('hidden', !open);
         }
 
-        // 6. YANGILIKLAR
+        // 7. YANGILIKLAR
         async function loadNews() {
             const { data } = await db.from('maktab_news').select('*').order('created_at', { ascending: false });
             allNews = data || [];
@@ -1358,7 +1712,7 @@
             `).join('');
         }
 
-        // 7. SINFLAR (RAQAM + HARF TANLASH, SHAXSIY KO'RINISH VA ADMINGA O'CHIRISH)
+        // 8. SINFLAR (RAQAM + HARF TANLASH, SHAXSIY KO'RINISH VA O'CHIRISH)
         function updateClassPreview() {
             const num = document.getElementById('new-class-number')?.value || '9';
             const letter = document.getElementById('new-class-letter')?.value || 'A';
@@ -1551,7 +1905,7 @@
             showToast("O'quvchi o'chirildi.", "info");
         }
 
-        // 8. BSB VA CHSB TAHLILI (BITTA BSB/CHSB MAKSIMAL BALI + 0 NI AVTO YO'Q QILISH)
+        // 9. BSB VA CHSB TAHLILI
         function populateAnalysisFilters() {
             const select = document.getElementById('filter-class');
             const visible = getVisibleClassesForCurrentUser();
@@ -1703,7 +2057,6 @@
             return 'bg-red-100 text-red-800 border-red-300';
         }
 
-        // Input fokuslanganda yoki 0 turganda avtomatik tozalash
         function onScoreFocus(inputEl) {
             if (inputEl.value === '0' || Number(inputEl.value) === 0) {
                 inputEl.value = '';
@@ -1712,7 +2065,6 @@
 
         function onScoreLiveInput(studentId, qIndex, inputEl) {
             let raw = inputEl.value;
-            // Agar "05" kabi boshida 0 bilan yozilsa, 0 ni olib tashlaymiz
             if (raw.length > 1 && raw.startsWith('0') && !raw.startsWith('0.')) {
                 raw = raw.replace(/^0+/, '');
                 inputEl.value = raw;
@@ -1948,6 +2300,9 @@
             const classId = document.getElementById('filter-class').value;
             if (!classId) return showToast("Avval sinfni tanlang!", "warning");
 
+            const allowed = await consumeUsageOrBlock();
+            if (!allowed) return;
+
             const subject = document.getElementById('filter-subject').value;
             const examType = document.getElementById('filter-exam-type').value;
             const examNum = document.getElementById('filter-exam-num').value;
@@ -1981,13 +2336,16 @@
             showToast(`${subject} fanidan ${examNum}-${examType} natijalari saqlandi va adminga ko'rindi!`, "success");
         }
 
-        // 9. RASM SHAKLDA (.PNG) YUKLAB OLISH
+        // 10. RASM SHAKLDA (.PNG) YUKLAB OLISH
         async function exportAssessmentToImage() {
             const classId = document.getElementById('filter-class').value;
             const cls = allClasses.find(c => c.id === classId);
             if (!cls || !(cls.students || []).length) {
                 return showToast("Rasmga olish uchun o'quvchilar mavjud emas!", "warning");
             }
+
+            const allowed = await consumeUsageOrBlock();
+            if (!allowed) return;
 
             const btn = document.getElementById('btn-download-png');
             const originalHtml = btn.innerHTML;
@@ -2022,11 +2380,29 @@
             }
         }
 
-        // 10. ADMIN — O'QITUVCHILAR BOSHQARUVI
+        // 11. ADMIN — O'QITUVCHILAR VA OBUNA BOSHQARUVI
         async function loadTeachers() {
             const { data } = await db.from('maktab_users').select('*').order('created_at', { ascending: true });
             allUsers = data || [];
             renderTeachersTable();
+        }
+
+        function formatUserSubscriptionBadge(u) {
+            if (u.role === 'admin') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Admin</span>`;
+            }
+            if (u.subscription_status === 'active' && u.plan_type === 'onetime') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">1-martalik faol</span>`;
+            }
+            if (u.subscription_status === 'active' && u.plan_type === 'monthly') {
+                const expDate = u.subscription_expires_at ? new Date(u.subscription_expires_at).toLocaleDateString('ru-RU') : '-';
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Oylik (${expDate} gacha)</span>`;
+            }
+            if (u.subscription_status === 'pending') {
+                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">To'lov kutilmoqda</span>`;
+            }
+            const left = Math.max(0, Number(u.free_uses_left ?? 2));
+            return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${left > 0 ? 'bg-blue-100 text-navy-900' : 'bg-red-100 text-red-700'}">Bepul: ${left}/2</span>`;
         }
 
         function renderTeachersTable() {
@@ -2039,15 +2415,18 @@
                     <td class="py-3 px-4 font-bold text-slate-900">${u.full_name}</td>
                     <td class="py-3 px-4 text-slate-600">${u.subject || '-'}</td>
                     <td class="py-3 px-4 font-mono font-extrabold text-navy-900">${u.pin}</td>
-                    <td class="py-3 px-4">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${u.role === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-navy-900'}">
-                            ${u.role === 'admin' ? 'Admin' : "O'qituvchi"}
-                        </span>
-                    </td>
-                    <td class="py-3 px-4 text-right">
+                    <td class="py-3 px-4">${formatUserSubscriptionBadge(u)}</td>
+                    <td class="py-3 px-4 text-xs text-slate-600 max-w-[180px] truncate">${u.payment_note || '-'}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
                         ${u.role !== 'admin' ? `
-                            <button onclick="deleteTeacher('${u.id}', '${u.full_name}')" class="text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg text-xs font-bold">
-                                <i class="fa-solid fa-trash"></i> O'chirish
+                            <button onclick="approveTeacherSub('${u.id}', 'monthly')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                                1 oy
+                            </button>
+                            <button onclick="approveTeacherSub('${u.id}', 'onetime')" class="px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
+                                1 martalik
+                            </button>
+                            <button onclick="deleteTeacher('${u.id}', '${u.full_name}')" class="text-red-600 hover:bg-red-50 px-2 py-1.5 rounded-lg text-xs font-bold">
+                                <i class="fa-solid fa-trash"></i>
                             </button>
                         ` : '<span class="text-xs text-slate-400">Asosiy Admin</span>'}
                     </td>
@@ -2072,7 +2451,10 @@
                 full_name,
                 subject,
                 pin,
-                role: 'teacher'
+                role: 'teacher',
+                free_uses_left: 2,
+                plan_type: 'trial',
+                subscription_status: 'active'
             }]);
 
             if (error) return showToast("Xato: " + error.message, "error");
@@ -2081,7 +2463,7 @@
             document.getElementById('new-teacher-subject').value = '';
             document.getElementById('new-teacher-pin').value = '';
             await loadTeachers();
-            showToast(`${full_name} uchun akkaunt ochildi (PIN: ${pin})!`, "success");
+            showToast(`${full_name} uchun akkaunt ochildi (PIN: ${pin}, 2 ta bepul urinish)!`, "success");
         }
 
         async function deleteTeacher(id, name) {
@@ -2093,7 +2475,7 @@
             showToast("O'qituvchi o'chirildi.", "info");
         }
 
-        // 11. ADMIN — SAQLANGAN HISOBOTLAR JADVALI (KO'RISH VA O'CHIRISH)
+        // 12. ADMIN — SAQLANGAN HISOBOTLAR JADVALI (KO'RISH VA O'CHIRISH)
         function renderAdminReportsTable() {
             const tbody = document.getElementById('admin-reports-tbody');
             if (!tbody) return;
@@ -2144,3 +2526,4 @@
     </script>
 </body>
 </html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="4b868913-6b61-461f-837a-ec771499cd05" data-app-host="app.netlify.com" data-account-tier="free"></script>
