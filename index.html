@@ -139,7 +139,7 @@
 
             <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
                 <span><i class="fa-solid fa-school mr-1"></i> 23-Maktab Ichki Tizimi</span>
-                <span>v4.2 Supabase</span>
+                <span>v4.3 Supabase</span>
             </div>
         </div>
 
@@ -1245,7 +1245,6 @@
                 document.getElementById('payment-modal').classList.add('hidden');
                 return;
             }
-            // Agar bepul urinishi qolgan bo'lsa yoki obunasi faol bo'lsa oynani yopish mumkin, aks holda chiqish
             const left = Number(currentUser.free_uses_left ?? 0);
             if (hasActivePaidPlan(currentUser) || left > 0) {
                 document.getElementById('payment-modal').classList.add('hidden');
@@ -1292,7 +1291,6 @@
                 return true;
             }
 
-            // Oylik muddati tugagan bo'lsa
             if (currentUser.subscription_status === 'active' && currentUser.plan_type === 'monthly') {
                 await db.from('maktab_users').update({ subscription_status: 'expired' }).eq('id', currentUser.id);
                 currentUser.subscription_status = 'expired';
@@ -1301,7 +1299,6 @@
                 return false;
             }
 
-            // 2 martalik bepul urinishni tekshirish
             const left = Number(currentUser.free_uses_left ?? 2);
             if (left > 0) {
                 const nextLeft = left - 1;
@@ -1752,34 +1749,64 @@
         }
 
         async function addNewClass() {
-            const num = document.getElementById('new-class-number').value;
-            const letter = document.getElementById('new-class-letter').value;
-            const name = `${num}-"${letter}"`;
-            const teacher = document.getElementById('new-class-teacher').value.trim() || currentUser.full_name;
-            const year = document.getElementById('new-class-year').value.trim() || '2026-2027';
+            if (!currentUser) {
+                return showToast("Avval tizimga kiring!", "warning");
+            }
 
-            const newId = `cls-${currentUser.id}-${Date.now()}`;
-            const payload = {
-                id: newId,
+            const num = document.getElementById('new-class-number')?.value || '9';
+            const letter = document.getElementById('new-class-letter')?.value || 'A';
+            const name = `${num}-"${letter}"`;
+            const teacher = (document.getElementById('new-class-teacher')?.value || '').trim() || currentUser.full_name;
+            const year = (document.getElementById('new-class-year')?.value || '').trim() || '2026-2027';
+
+            const userTag = String(currentUser.id ?? 'u').replace(/[^a-zA-Z0-9_-]/g, '');
+            const classId = `cls_${userTag}_${Date.now()}`;
+
+            const basePayload = {
+                id: classId,
                 name,
                 year,
                 teacher,
-                owner_id: String(currentUser.id),
+                owner_id: String(currentUser.id ?? ''),
                 students: []
             };
 
-            let { error } = await db.from('maktab_classes').insert([payload]);
-            if (error && String(error.message).includes('owner_id')) {
-                delete payload.owner_id;
-                payload.id = `cls__u${currentUser.id}__${Date.now()}`;
-                const retry = await db.from('maktab_classes').insert([payload]);
-                error = retry.error;
+            let { error } = await db.from('maktab_classes').insert([basePayload]);
+
+            if (error && /owner_id/i.test(error.message)) {
+                const retryPayload = {
+                    id: classId,
+                    name,
+                    year,
+                    teacher,
+                    students: []
+                };
+                const res = await db.from('maktab_classes').insert([retryPayload]);
+                error = res.error;
             }
 
-            if (error) return showToast("Xato: " + error.message, "error");
+            if (error && /(uuid|integer|bigint|syntax)/i.test(error.message)) {
+                const autoIdPayload = {
+                    name,
+                    year,
+                    teacher,
+                    students: []
+                };
+                const res2 = await db.from('maktab_classes').insert([autoIdPayload]).select();
+                error = res2.error;
+                if (!error && res2.data && res2.data[0]?.id) {
+                    selectedClassId = res2.data[0].id;
+                }
+            }
 
-            document.getElementById('new-class-teacher').value = '';
-            selectedClassId = payload.id;
+            if (error) {
+                console.error("addNewClass error:", error);
+                return showToast("Sinf qo'shishda xato: " + error.message, "error");
+            }
+
+            const teacherInput = document.getElementById('new-class-teacher');
+            if (teacherInput) teacherInput.value = '';
+            selectedClassId = selectedClassId || classId;
             await loadClasses();
             showToast(`${name} sinfi qo'shildi va saqlandi!`, "success");
         }
@@ -2425,7 +2452,7 @@
                             <button onclick="approveTeacherSub('${u.id}', 'onetime')" class="px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
                                 1 martalik
                             </button>
-                            <button onclick="deleteTeacher('${u.id}', '${u.full_name}')" class="text-red-600 hover:bg-red-50 px-2 py-1.5 rounded-lg text-xs font-bold">
+                            <button onclick="deleteTeacher('${u.id}', '${u.full_name}')" class="text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg text-xs font-bold">
                                 <i class="fa-solid fa-trash"></i>
                             </button>
                         ` : '<span class="text-xs text-slate-400">Asosiy Admin</span>'}
