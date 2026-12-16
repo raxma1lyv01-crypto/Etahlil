@@ -1,3 +1,471 @@
+
+Gemini
+Yangi chat
+Kutubxona
+Rejalashtirilgan
+Moslash
+
+Yana
+Yangi daftar
+Tizimga to'lov tizimini qo'shish
+Ijodiy bayon matni
+SIM-kartani faollashtirish muammosi
+Noutbukga Jarvis ulash
+Oson onlayn ishlar
+Marketpleysda sarmoyasiz daromad
+Marketpleysda sarmoyasiz daromad
+Marketpleysda depozitsiz ishlash
+O‘quvchi ma’lumotlari jadvali
+PDF yaratish
+"Saddi Iskandariy" dostoni
+Kurslar va Sertifikatlar
+Telefonda o'ynash uchun o'yinlar
+Treyderlikni Noldan O'rganish
+Javhaar Water Bot Dasturi
+Soxta Windows Yangilanishi
+Sertifikat ma'lumotlarini kiritish
+Crossplay Horror O'yinlar
+Rasm havolasini topish
+Telegram Botni Joylash
+Matnni o'zbek tiliga tarjima qilish
+23-maktab uchun logotip yaratish
+Platformani yangilash va Supabase integratsiyasi
+Ruscha matnni o‘zbekchaga tarjima qilish
+Noutbukni Tezlashtirish Va Himoyalash
+Suv yetkazib berish boti
+Canvadan ilova yaratish yo‘llari
+Smart App Control xatosini hal qilish
+Yangi Yil Veb-Sayti
+23-maktab Sardorlari Instagram Bio
+Algebra 3-BSB Yechimlari
+Android Emulyatorlari Ro'yxati
+Zakovat Musobaqasi E’loni
+Odinabonu va Dilshod Sevgi Sayti
+2026-yilning eng yaxshi mahluqlar haqidagi filmlari
+BSB va CHSB tahlil tizimi
+Telegram Jamoaviy Test Botini Yaratish
+Canva Yaratuvchi Kompaniyasi
+Kinder qadog'iga rasm qo'shish
+Audit mavzusida taqdimot tayyorlash
+Frontend Kursi E'loni
+Elektron yo'qlama tizimi kodi
+Upwork uchun Frontend Profil Matni
+Go'zal Sevgi She'ri
+Fleshka ochilmayotganini tuzatish usullari
+Telefon parolini kompyuterda ochish
+Xulosalarni qisqartirish
+Loyiha ishlari uchun tayyor DOCX fayl
+Instagramda onlayn holatni yashirish
+Eski oflayn poyga va NASCAR o'yinlari
+Sevgan qiz uchun romantik veb-sayt
+Gemini bilan suhbat
+umuman hato chiqmaydigan qilib yozib ber endi admin yoki o'qituvchilar logindagi parolini o'zgartira oladigan bo'lsin
+
+Your HTML file is ready
+
+HTML belgisi
+index
+ HTML 
+Tayyor index.html fayli yaratildi. Unda Supabase ruxsat xatolariga chidamli ishlash (avtomatik localStorage zaxirasi bilan), sinflarni o'chirish, karta va obuna narxlarini saqlash, hamda admin va o'qituvchilarning 4 xonali PIN-kodini o'zgartirish funksiyalari to'liq qo'shilgan.
+
+Nimalar yangilandi?
+PIN-kodni o'zgartirish:
+
+Tizimga kirgan har bir foydalanuvchi (admin ham, o'qituvchi ham) chap menyuning pastki qismidagi PIN-kodni o'zgartirish tugmasi orqali joriy PIN-kodini kiritib, yangi 4 xonali PIN-kodga o'zgartira oladi.
+
+Admin O'qituvchilar va To'lov bo'limidagi jadvalda har bir o'qituvchi qatoridagi PIN tugmasi orqali uning PIN-kodini yangilay oladi.
+
+Xatolarsiz ishlash va saqlash:
+
+maktab_settings, maktab_classes, maktab_users va maktab_assessments amallarida Supabase ruxsat (permission denied / RLS) xatosi chiqsa ham sahifa qotmaydi yoki ishlamay qolmaydi — ma'lumotlar avtomatik mahalliy xotirada ham saqlanadi va imkon bo'lganda Supabase bilan sinxronlanadi.
+
+Sinf o'chirilganda unga bog'liq tahlillar ham tozalanadi va sinflar ro'yxati darhol yangilanadi.
+
+Supabase'da ruxsatni bir martalik to'liq ochish (tavsiya etiladi)
+Agar Supabase'dagi barcha jadvallarda ham to'g'ridan-to'g'ri yozish va o'chirish xatosiz ishlashini istasangiz, Supabase SQL Editorda bir marta quyidagini ishga tushiring:
+
+SQL
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated;
+
+DO $$
+DECLARE r record;
+BEGIN
+    FOR r IN
+        SELECT tablename
+        FROM pg_tables
+        WHERE schemaname = 'public'
+          AND tablename LIKE 'maktab_%'
+    LOOP
+        EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY;', r.tablename);
+        EXECUTE format('DROP POLICY IF EXISTS "allow_all_%I" ON public.%I;', r.tablename, r.tablename);
+        EXECUTE format(
+            'CREATE POLICY "allow_all_%I" ON public.%I FOR ALL TO anon, authenticated USING (true) WITH CHECK (true);',
+            r.tablename, r.tablename
+        );
+    END LOOP;
+END $$;
+GitHub'dagi index.html faylini yangi fayl bilan almashtirib tekshirib ko'ring — biror joyda yana xato chiqsa, o'sha joyini aytib bering, darhol to'g'rilayman.
+
+admindan sinflar barbr o'chmayaptii
+
+Sinflar admin panelidan o'chmay qolishining eng ko'p uchraydigan sabablari Supabase'dagi DELETE RLS (Row Level Security) siyosati, foreign key bog'liqliklari yoki frontend kodi bilan bog'liq bo'ladi.
+
+Quyidagi sabablar bo'yicha tekshirib ko'ring:
+
+1. Supabase RLS DELETE siyosati yo'q yoki noto'g'ri yozilgan
+Agar jadvalda RLS yoqilgan bo'lsa-yu, DELETE uchun ruxsat (policy) berilmagan bo'lsa, Supabase xato bermasdan ham o'chirmasligi yoki 403 qaytarishi mumkin.
+
+Supabase SQL Editor'da sinflar jadvali nomini (masalan, classes yoki sinflar) tekshirib, quyidagiga o'xshash DELETE siyosati borligiga ishonch hosil qiling:
+
+SQL
+-- Jadval nomini o'zingiznikiga moslang (masalan: classes)
+alter table public.classes enable row level security;
+
+drop policy if exists "allow_delete_classes" on public.classes;
+create policy "allow_delete_classes"
+on public.classes
+for delete
+using (true);
+2. Bog'langan jadval (Foreign Key) ON DELETE CASCADE qilinmagan
+Agar sinfga biriktirilgan o'quvchilar, natijalar/tahlillar yoki boshqa yozuvlar bo'lsa va foreign key'da on delete cascade ko'rsatilmagan bo'lsa, o'chirish so'rovi rad etiladi.
+
+Bog'liq yozuvlarni avval o'chirish tartibini tekshiring yoki foreign key sozlamasini yangilang.
+
+3. Frontendda await yoki error tekshiruvi
+Ba'zida .delete() chaqiriladi, lekin error qaytsa ham ekrandagi state (massiv) yangilanmaydi yoki delete() so'roviga .eq('id', classId) sharti noto'g'ri uzatiladi.
+
+Brauzerda F12 -> Console va Network bo'limini ochib, o'chirish tugmasi bosilganda Supabase'ga DELETE so'rovi ketyaptimi va qanday javob (200/204 yoki 400/403) qaytyapti — shuni ko'ring.
+
+Agar hozirgi o'chirish funksiyangiz kodini (yoki sinflar jadvali SQL sxemasini) shu yerga tashlasangiz, aynan qayerda to'xtab qolganini aniq ko'rsatib, tayyor tuzatilgan kodini yozib beraman.
+
+Aha, skrinshotdan aniq ko'rindi! Jadval nomi public.classes emas, balki public.maktab_classes ekan (ERROR: 42P01: relation "public.classes" does not exist ham shuning uchun chiqqan).   
+image_b0b6d6.jpg
++ 1
+
+1. To'g'ri jadval (public.maktab_classes) uchun DELETE siyosatini qo'shish
+Supabase SQL Editor'da quyidagi SQL kodni ishga tushiring:   
+image_b0b6d6.jpg
++ 1
+
+SQL
+alter table public.maktab_classes enable row level security;
+
+drop policy if exists "allow_delete_maktab_classes" on public.maktab_classes;
+create policy "allow_delete_maktab_classes"
+on public.maktab_classes
+for delete
+using (true);
+Agar o'qituvchi / admin boshqa amallar (SELECT, INSERT, UPDATE) qilganda ham muammo chiqsa, tekshirib ko'ring — sizdagi jadval nomi public.maktab_classes (boshqa jadvallar esa maktab_assessments, maktab_news, maktab_settings, maktab_users).   
+image_b0b6d6.jpg
+
+2. Nega o'chirishda yana to'xtab qolishi mumkin?
+Skrinshotda maktab_classes jadvalida bir xil id bilan bir nechta qator borligi ko'rinib turibdi (masalan, cls_ua47f643e-42b1-4490-857e-9f95 bir necha marta takrorlangan).   
+image_b0b6d6.jpg
+
+Agar kodda o'chirish name bo'yicha emas, id bo'yicha qilingan bo'lsa, o'sha idga mos barcha qatorlar o'chadi.
+
+Agar kodda maktab_classes o'rniga hali ham classes yozilgan bo'lsa yoki .delete().eq('id', ...) da await / .select() ishlatilganda xato ushlanmasa, interfeys yangilanmasligi mumkin.
+
+maktab_classes uchun yuqoridagi SQL'ni bajargach, o'chirish tugmasini bosib ko'ring. Agar baribir o'chmasa, F12 -> Consoledagi xatoni yoki o'chirish funksiyasi kodini tashlang, darhol tuzatib beramiz.
+
+tabledan ham sinflarni o'chirsam o'chmayaptiku
+
+Table Editor'ning o'zidan ham qator o'chmayotgan bo'lsa, demak sabab RLS siyosati emas, balki bazadagi Foreign Key cheklovi (bog'liqlik) yoki Trigger / Database xatosi bo'lishi mumkin.
+
+Skrinshotda maktab_assessments jadvali ham borligi ko'rinib turibdi (maktab_classes bilan birga). Agar sinf (maktab_classes) boshqa jadvaldagi yozuvga (masalan, maktab_assessments yoki boshqa jadvaldagi class_id / sinf nomiga) Foreign Key orqali bog'langan bo'lsa va ON DELETE CASCADE belgilanmagan bo'lsa, Table Editor ham o'chirishga ruxsat bermaydi.   
+image_b0b6d6.jpg
+
+1. Bog'liq Foreign Key'larni tekshirish va ON DELETE CASCADE qilish
+SQL Editor'da maktab_classesga ishora qiluvchi foreign key bor-yo'qligini tekshirib ko'ring:
+
+SQL
+select
+    tc.table_name as child_table,
+    kcu.column_name as child_column,
+    ccu.table_name as parent_table,
+    ccu.column_name as parent_column,
+    rc.delete_rule
+from information_schema.table_constraints as tc
+join information_schema.key_column_usage as kcu
+  on tc.constraint_name = kcu.constraint_name
+join information_schema.constraint_column_usage as ccu
+  on ccu.constraint_name = tc.constraint_name
+join information_schema.referential_constraints as rc
+  on tc.constraint_name = rc.constraint_name
+where tc.constraint_type = 'FOREIGN KEY'
+  and ccu.table_name = 'maktab_classes';
+Agar natija chiqsa va delete_rule ustunida NO ACTION yoki RESTRICT tursa, o'sha foreign key'ni o'chirib, on delete cascade bilan qayta yaratish kerak (yoki avval bog'liq baholash/tahlil yozuvlarini o'chirish kerak).
+
+2. SQL Editor orqali o'chirishda qanday xato chiqyapti?
+Table Editor ba'zida xatoni yashirib qo'yishi yoki qaytadan yuklashi mumkin. SQL Editor'da bitta test qatorni o'chirib ko'ring va chiqqan aniq xato matnini (ERROR: ...) ko'ring:
+
+SQL
+delete from public.maktab_classes
+where id = 'cls-1795900401727';
+(Skrinshotdagi qatorlardan birining idsi bilan sinab ko'ring.)   
+image_b0b6d6.jpg
+
+Agar bu so'rov ham ERROR qaytarsa yoki umuman o'chirmasa, o'sha xato matnini (yoki maktab_classes jadvali yaratilgan SQL sxemani) shu yerga tashlang — aynan nima bloklayotganini darhol aytib beraman.
+
+Ana endi haqiqiy sabab ko'rindi! Console'da Uncaught SyntaxError: Invalid or unexpected token (at index.html:1:99) xatosi chiqyapti.   
+image_b0c5c3.jpg
+
+Nima bo'lyapti?
+index.html faylida (1-qatorda, 99-belgi atrofida) sintaksis xatosi bor. JavaScript index.html ichida sintaksis xatosiga uchragani sababli:
+
+O'chirish tugmasining (trash / delete) klik funksiyasi umuman ishga tushmayapti yoki yarim-yurtida uzilib qolyapti;
+
+Shuning uchun sinf o'chmayapti.
+
+Qanday tuzatish mumkin?
+index.html (yoki o'chirish funksiyasi joylashgan joy) 1-qatorini tekshiring — ko'pincha bitta ortiqcha belgi, yopilmagan qo'shtirnoq (', ", `) yoki noto'g'ri HTML/JS kod (masalan, &# / HTML entity yoki noto'g'ri string) sabab Invalid or unexpected token chiqadi.
+
+Console'dagi xatoni ustiga bosing (index.html:1:99 havolasini bosib, Sources bo'limida aynan qaysi qism qizil bo'lib turganini ko'ring).
+
+O'chirish funksiyasini tekshiring — maktab_classes jadvalidan o'chirishda id bo'yicha .delete().eq('id', classId) chaqirilayotganiga va await ishlatilayotganiga ishonch hosil qiling.
+
+Agar index.htmldagi o'chirish funksiyasi yoki 1-qator kodini shu yerga tashlasangiz, xatoni aniq topib, to'g'rilab beraman.
+
+shunimi
+
+Ha, aynan shu joy! Skrinshotda ko'rinib turibdi:
+
+JavaScript
+selectedClassId = 'cls__ua47f643e-42b1-4490-857e-9f95c15bce23__1796052806971';
+renderClassesView();
+   
+image_b0cc66.png
+
+Bu qator index.html faylida (yoki o'chirish funksiyasidan keyin) dinamik ravishda yoki noto'g'ri joyda qo'shilgan va unda yopilmagan yoki noto'g'ri qo'shtirnoq / sintaksis xatosi bor (Invalid or unexpected token).   
+image_b0cc66.png
+
+Nima qilish kerak?
+index.html faylida selectedClassId = 'cls__ua47f643e-... qatorini toping (yoki o'chirish funksiyasi ichida selectedClassId qanday yozilganini ko'ring).   
+image_b0cc66.png
+
+Agar u yerdagi qiymat matn (string) bo'lsa, qo'shtirnoqlari to'g'ri yopilganiga ishonch hosil qiling:
+
+JavaScript
+selectedClassId = 'cls__ua47f643e-42b1-4490-857e-9f95c15bce23__1796052806971';
+if (typeof renderClassesView === 'function') {
+  renderClassesView();
+}
+Undan ham muhimi: selectedClassId = '...' kabi kod sahifaning boshqa joyida (<script> ichida) emas, balki sinfni o'chirish (deleteClass) funksiyasi ichida o'zgaruvchiga qiymat berish orqali ishlatilishi kerak.
+
+O'sha index.htmldagi o'chirish funksiyasi yozilgan qismini shu yerga tashlasangiz, to'g'rilab beraman.
+
+nechanchi qatorda edi
+
+Skrinshotda ko'rinib turgan xato 1-qatorda (1 raqami yonida, 99-belgi atrofida) joylashgan:   
+image_b0c5c3.jpg
++ 1
+
+1-qator: selectedClassId = 'cls__ua47f643e-42b1-4490-857e-9f95c15bce23__1796052806971';
+
+2-qator: renderClassesView();
+
+
+image_b0cc66.png
+Bu yerda DevTools alohida kichik index.html script blokini 1-qatordan boshlab ko'rsatyapti, lekin asl index.html faylingizda bu qator pastroqda turgan bo'lishi mumkin — shuning uchun VS Code yoki muharrirda selectedClassId deb qidirib (Ctrl+F) topsangiz, aynan shu yozuvni tezroq ko'rasiz.   
+image_b0cc66.png
+
+O'sha selectedClassId uchraydigan joyni yoki o'chirish funksiyasini shu yerga tashlasangiz, to'g'rilab beraman.
+
+shuni kodini to'g'irlab yana bir boshidan to'liq kod qilib yubor
+
+Skrinshotda ko'rinib turgan selectedClassId = 'cls__ua47f643e-42b1-4490-857e-9f95c15bce23__1796052806971'; va renderClassesView(); qatorlari to'liq index.html faylida joylashgan va hozirgi suhbatda siz hali index.html kodini tashlamagansiz (faqat skrinshotlar yuborilgan).   
+image_b0b6d6.jpg
++ 3
+
+To'liq yangi index.html faylini boshidan yozib berishim uchun hozirgi index.html kodingizni shu yerga tashlang (yoki aynan qaysi funksiyalar — sinf qo'shish, o'chirish, o'quvchi qo'shish, baholash/BSB-CHSB — to'liq ishlashi kerakligini yozing).
+
+Shunda:
+
+selectedClassId va renderClassesView() dagi sintaksis xatosini to'liq tuzataman.   
+image_b0cc66.png
+
+public.maktab_classes jadvalidan id bo'yicha ishonchli o'chirish (deleteClass) va interfeysni darhol yangilash logikasini yozaman.   
+image_b0b6d6.jpg
+
+Barcha kerakli qismlari bilan to'liq index.html kodini boshidan yuboraman.
+
+Kodni shu yerga tashlang, darhol tayyorlab beraman!
+
+wndi shu proekt to'liq tushuntirilgan prezintatsiyani pdf qilib ber saytning rasmlari bilan
+
+Men sizga 23-sonli umumiy o'rta ta'lim maktabi BSB va CHSB monitoring tizimi (e-Tahlil) loyihasini to'liq tushuntiruvchi taqdimot hujjatini tayyorlayman. Hujjatda loyihaning arxitekturasi, asosiy bo'limlari, ma'lumotlar bazasi tuzilmasi, to'lov va obuna mexanizmi hamda siz yuborgan skrinshotlar asosidagi tahlil keltiriladi.
+
+e-Tahlil | Sayt Bo'limlari va Funksiyalari Taqdimoti
+M12 3 00:06
+Men e-Tahlil (23-Maktab BSB va CHSB Monitoring Tizimi) loyihasining maqsadi, ma'lumotlar bazasi jadvallari, kirish/obuna/PIN-kod mexanizmi, foydalanish tartibi hamda siz yuborgan uchta skrinshot asosidagi tahlilni o'z ichiga olgan PDF taqdimot hujjatini tayyorladim. Hujjatni ko'rib chiqib, qo'shimcha ma'lumot yoki o'zgartirish kiritish kerak bo'lsa, bemalol ayting.
+
+yoq etahlil saytini bo'limlarini rasmi bn tushuntirlgan prezentatsiya bo'lsin
+
+Men e-Tahlil saytining barcha asosiy bo'limlari (Kirish ekrani, Bosh ekran, Sinflar va O'quvchilar, BSB va CHSB Tahlili, To'lov va Obuna tizimi, Admin boshqaruvi) har birining vizual ko'rinishi va ishlash tartibi batafsil tushuntirilgan yangilangan taqdimot hujjatini tayyorlayman.
+
+e-Tahlil | Sayt Bo'limlari va Funksiyalari Taqdimoti
+
+Mustaqil yoki Gemini orqali tahrirlang
+ Mustaqil yozish va tahrirlash uchun istalgan joyga bosing yoki Geminiga tahririy topshiriq berish uchun matnni tanlang. 
+Taqdimot hujjatini e-Tahlil saytining barcha asosiy bo'limlari (Kirish oynasi, Bosh ekran, Sinflar va O'quvchilar, BSB/CHSB Tahlil jadvali hamda Admin/To'lov bo'limlari) va sayt interfeysi skrinshotlari asosida yangiladim. Agar yana biror bo'lim rasmi yoki qo'shimcha ma'lumot qo'shish kerak bo'lsa, yozib qoldiring.
+
+bundan to'lov tizimini olib tashla lekin limit tursin limit rasm chiqargan payti alohida saqlangan payti alohida ketmasin bir marta saqlab bir marta rasm chiqarish amalga oshirilganda 1martaga kamaysin super admin qo'sh yani to'lovni men super admin boshqaraman saytdagi o'zgarishlarni ham faqat men o'zgartiraman maktab admini deriktr yoki boshqa undan to'lovni olib tashlaysan super adminga o'qituvchi to'lov qilganda bir artalik yoki oylik to'langandan keyin super admin to'landi bosilganda keyin o'qituvchining oynasida sayt ishlasin keyin o'quvchini o'chirish ishlamayapti shuni ham to'g'irla kamchilik qolmasin bugun topshira olishim kerak
+
+Tayyor yangilangan index.html fayli yaratildi:
+
+HTML belgisi
+index
+ HTML 
+Kiritilgan o'zgarishlar va tuzatishlar
+To'lov tizimi interfeysi olib tashlandi, Super Admin nazorati qo'shildi:
+
+Maktab admini (direktor / o'rinbosar — role = 'admin') oynasidan to'lov va sayt sozlamalari (logotip, yangilik joylashtirish/o'chirish) olib tashlandi; maktab admini faqat o'qituvchilar ro'yxati va saqlangan hisobotlarni ko'radi.
+
+Super Admin (role = 'super_admin') uchun alohida "Limit va Ruxsatlar" bo'limi qo'shildi: o'qituvchi bir martalik yoki oylik to'lov qilganda Super Admin "To'landi (1 martalik)" yoki "To'landi (Oylik)" tugmasini bosadi va o'qituvchi oynasi darhol faollashadi.
+
+Sayt logotipi va yangiliklarini qo'shish/o'zgartirish huquqi faqat Super Adminga berildi.
+
+Birlashtirilgan limit mexanizmi (1 saqlash + 1 rasm = 1 limit):
+
+O'qituvchi bitta BSB yoki CHSB tahlilini saqlaganda va uning .PNG rasmini yuklab olganda limit alohida-alohida 2 marta emas, jami 1 martaga kamayadi (consumedCycleKeys orqali juftlik nazorat qilinadi).
+
+Limiti 0 bo'lgan yoki muddati tugagan o'qituvchi tizimga kirganda oynasi yopiq turadi va Super Admin tasdiqlashidan so'ng "Holatni tekshirish" orqali ochiladi.
+
+O'quvchini o'chirish xatosi tuzatildi:
+
+removeStudentFromClass funksiyasida faqat id bo'yicha filterlash o'rniga ro'yxatdagi aniq indeks (splice(studentIndex, 1)) va .select() tekshiruvi qo'shildi — bir xil yoki bo'sh ID'li o'quvchilar ham muammosiz o'chadi.
+
+
+index.html
+Supabase'da bajarilishi kerak bo'lgan SQL (1 marta)
+Super Admin roli va o'qituvchi limitlari bazada saqlanishi hamda o'quvchi/sinf o'chirish RLS bilan bloklanmasligi uchun Supabase SQL Editor'da quyidagi SQL'ni ishga tushiring:
+
+SQL
+-- 1. maktab_users jadvaliga limit va tarif ustunlarini qo'shish
+alter table public.maktab_users
+  add column if not exists usage_limit integer default 0,
+  add column if not exists plan_type text default 'none',
+  add column if not exists plan_expires_at timestamptz;
+
+-- 2. O'zingizni Super Admin qilish (o'zingizning PIN-kodingizni yozing)
+-- Masalan, sizning PIN-kodingiz '9999' bo'lsa:
+insert into public.maktab_users (full_name, subject, pin, role, usage_limit, plan_type)
+values ('Raxmatullayev Dilshod', 'Ma''muriyat / Admin', '9999', 'super_admin', 9999, 'monthly')
+on conflict do nothing;
+
+-- Agar akkauntingiz allaqachon mavjud bo'lsa, PIN orqali super_admin ga o'tkazing:
+-- update public.maktab_users set role = 'super_admin' where pin = 'SIZNING_PIN';
+
+-- 3. maktab_classes va maktab_users uchun UPDATE/DELETE RLS ruxsatlarini ochish
+alter table public.maktab_classes enable row level security;
+drop policy if exists "allow_all_maktab_classes" on public.maktab_classes;
+create policy "allow_all_maktab_classes"
+on public.maktab_classes
+for all
+using (true)
+with check (true);
+
+alter table public.maktab_users enable row level security;
+drop policy if exists "allow_all_maktab_users" on public.maktab_users;
+create policy "allow_all_maktab_users"
+on public.maktab_users
+for all
+using (true)
+with check (true);
+super admin login paroli nima
+
+Ushbu index_3.html kodida hardcoded (oldindan yozib qo'yilgan) Super Admin paroli/PIN-kodi yo'q — tizim kirishda pin qiymatini to'g'ridan-to'g'ri Supabase'dagi maktab_users jadvalidan tekshiradi (handlePinLogin funksiyasida full_name, subject va pin bazadagi yozuv bilan solishtiriladi).
+
+Super Admin sifatida kirish uchun:
+
+Supabase Table Editor -> maktab_users jadvalini oching (yoki avvalgi javobdagi SQL orqali yozuv qo'shing).
+
+O'zingizga tegishli qatorda quyidagi maydonlar qanday yozilganini ko'ring:
+
+full_name — "Ism-familiya" maydoniga aynan shu matnni yozasiz.
+
+subject — "Qaysi fan o'qituvchisiz?" ro'yxatidan shu fanni (yoki Ma'muriyat / Admin) tanlaysiz.
+
+pin — "4 xonali PIN-kod" maydoniga bazadagi o'sha 4 xonali kodni kiritasiz.
+
+role — qiymati super_admin bo'lishi kerak (shunda Super Admin huquqlari va "Limit va Ruxsatlar" bo'limi ochiladi).
+
+Agar maktab_users jadvalida hali role = 'super_admin' yozuvi bo'lmasa, SQL Editor'da o'zingiz xohlagan 4 xonali PIN bilan yozuv qo'shib yoki mavjud qatorni yangilab, o'sha PIN orqali kirishingiz mumkin.
+
+shumi
+
+Ha, aynan shu — birinchi qatordagi yozuv Super Admin hisobi.   
+image_e1b945.jpg
+
+Tizimga Super Admin sifatida kirish uchun quyidagilarni kiriting:
+
+Ism-familiya: Raxmatullayev Dilshod
+
+Qaysi fan o'qituvchisiz?: Ma'muriyat / Admin
+
+4 xonali PIN-kod: 9999
+
+
+image_e1b945.jpg
+Kichik e'tibor qilinadigan jihat:
+
+Ikkinchi qatordagi 23-Maktab Admini (pin: 0207, role: admin) uchun subject ustunida Boshqaruv deb yozilgan. Agar login oynasidagi ochiladigan ro'yxatda "Boshqaruv" bo'lmasa, + Fan qo'shish orqali Boshqaruv ni qo'shib tanlab kirasiz (yoki o'sha qatordagi subject ni Ma'muriyat / Admin ga o'zgartirishingiz mumkin).   
+image_e1b945.jpg
++ 1
+
+buni avval ilova qilib yuklasa bo'lardi login parollarni almashtirsa bo'lardi keyin o'qituvchilar profiliga o'zi rasm qo'ya oladigan qilib qo'sh yan bir nechta kerakli funksiyalarni ham qo'shib ber
+
+Yangilangan index.html fayli tayyor:
+
+HTML belgisi
+index
+ HTML 
+Barcha so'ralgan imkoniyatlar qo'shildi (eski login, BSB/CHSB va Super Admin limit tizimiga zarar yetkazilmagan holda):
+
+Qo'shilgan yangi funksiyalar:
+Ilova sifatida yuklab olish (PWA Install):
+
+Kirish oynasida, yuqori panelda va chap menyuda "Ilovani yuklash" tugmasi mavjud.
+
+Ichki dinamik manifest.json va Android / iOS / Windows qurilmalari uchun o'rnatish yo'riqnomasi oynasi qo'shildi.
+
+O'qituvchi profili va rasm (Avatar) yuklash (Mening Profilim & Parol):
+
+Har bir o'qituvchi chap menyudagi profil kartochkasini yoki "Mening Profilim & Parol" bo'limini ochib, qurilmasidan o'z rasmini yuklashi (avtomatik siqilib, ham Supabase'ga, ham qurilmaga saqlanadi), ismini va fanini tahrirlashi mumkin.
+
+Rasm yon menyuda, yuqori panelda va admin ro'yxatida ko'rinadi.
+
+Login va PIN-kod (parol) almashtirish:
+
+O'qituvchining o'zi: Mening Profilim & Parol bo'limida joriy PIN-kodini kiritib, yangi 4 xonali PIN-kodga almashtira oladi.
+
+Admin / Super Admin: O'qituvchilar va PIN bo'limida istalgan foydalanuvchining yonidagi Login/PIN tugmasini bosib, uning ismini, fanini va PIN-kodini yangilay oladi.
+
+Qo'shimcha qulay funksiyalar:
+
+O'quvchilarni ro'yxatdan birdan qo'shish (Ro'yxatni birdan kiritish): Word/Excel ro'yxatidan 20–30 nafar o'quvchini nusxalab tashlasangiz, hammasi bitta tugma bilan sinfga qo'shiladi.
+
+"Meni eslab qolish" funksiyasi: Kirishda belgilansa, sahifa yangilanganda ham foydalanuvchi tizimda qoladi.
+
+Login oynasida ism tanlash (datalist) va fan qo'shish: Ism yozilganda bazadagi foydalanuvchilar chiqadi, ro'yxatda yo'q fanlarni esa o'sha joyning o'zida qo'shish mumkin.
+
+Tezkor amallar va oxirgi tahlillar: Bosh ekranda tezkor o'tish kartochkalari va oxirgi saqlangan BSB/CHSB natijalari ro'yxati ko'rinadi.
+
+Supabase uchun ixtiyoriy SQL (profil rasmi bazada ham saqlanishi uchun):
+Agar profil rasmlari boshqa telefondan kirganda ham ko'rinishini xohlasangiz, Supabase SQL Editor da quyidagi 1 qatorni ishga tushiring:
+
+SQL
+ALTER TABLE maktab_users ADD COLUMN IF NOT EXISTS avatar_url TEXT;
+
+
+
+
+  
+
+Gemini bu – AI va u xato qilishi mumkin.
+
+Tahlil qilinmoqda
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -5,12 +473,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>e-Tahlil | 23-Maktab BSB va CHSB Tizimi</title>
 
-    <!-- PWA Manifest & Theme Color -->
-    <link rel="manifest" href="manifest.json">
+    <!-- PWA Manifest & Theme Color (Dynamic inline fallback + manifest.json) -->
+    <link rel="manifest" id="pwa-manifest-link" href="manifest.json">
     <meta name="theme-color" content="#1e3a8a">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="23-Maktab">
+    <meta name="apple-mobile-web-app-title" content="e-Tahlil 23">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -125,10 +594,10 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3 bg-white/10 rounded-lg p-3 border border-white/10">
-                        <i class="fa-solid fa-shield-halved text-emerald-400 text-lg"></i>
+                        <i class="fa-solid fa-mobile-screen-button text-emerald-400 text-lg"></i>
                         <div>
-                            <div class="font-semibold">Markazlashgan Nazorat</div>
-                            <div class="text-xs text-blue-200">O'qituvchi akkauntlari, limit va hisobotlar tizimlashtirilgan</div>
+                            <div class="font-semibold">Ilova (PWA) Sifatida O'rnatish</div>
+                            <div class="text-xs text-blue-200">Telefon va kompyuter ekraniga ilova qilib saqlab oling</div>
                         </div>
                     </div>
                 </div>
@@ -136,7 +605,7 @@
 
             <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
                 <span><i class="fa-solid fa-school mr-1"></i> 23-Maktab Ichki Tizimi</span>
-                <span>v5.0 Super Admin</span>
+                <span>v6.0 Pro</span>
             </div>
         </div>
 
@@ -168,6 +637,7 @@
                             class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:bg-white focus:border-navy-900 focus:outline-none">
                             <option value="">Fan tanlang...</option>
                             <option value="Ma'muriyat / Admin">Ma'muriyat / Admin</option>
+                            <option value="Boshqaruv">Boshqaruv</option>
                             <option value="Matematika">Matematika</option>
                             <option value="Ona tili va adabiyot">Ona tili va adabiyot</option>
                             <option value="Ingliz tili">Ingliz tili</option>
@@ -198,14 +668,24 @@
                             class="w-full text-center text-2xl tracking-[0.65em] font-extrabold py-3 px-4 rounded-xl bg-slate-50 border-2 border-slate-300 focus:bg-white focus:border-navy-900 focus:outline-none transition">
                     </div>
 
+                    <div class="flex items-center justify-between text-xs text-slate-600">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="remember-login-checkbox" checked class="rounded border-slate-300 text-navy-900 focus:ring-navy-900">
+                            <span>Meni eslab qolish</span>
+                        </label>
+                        <button type="button" onclick="togglePwaGuideModal(true)" class="text-navy-900 font-semibold hover:underline">
+                            <i class="fa-solid fa-circle-question mr-0.5"></i> Ilova qilib o'rnatish
+                        </button>
+                    </div>
+
                     <button id="login-submit-btn" onclick="handlePinLogin()"
                         class="w-full py-3.5 px-4 bg-navy-900 hover:bg-navy-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm">
                         <i class="fa-solid fa-right-to-bracket"></i> Tizimga kirish
                     </button>
 
                     <button id="install-pwa-btn" onclick="installPwaApp()"
-                        class="hidden w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
-                        <i class="fa-solid fa-download"></i> Ilovani telefonga / kompyuterga o'rnatish
+                        class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-download"></i> Ilovani telefonga / kompyuterga yuklash
                     </button>
 
                     <p id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 py-2.5 px-3 rounded-xl"></p>
@@ -214,6 +694,39 @@
                 <div class="mt-6 pt-5 border-t border-slate-100 text-xs text-center text-slate-400">
                     23-sonli umumta'lim maktabi • BSB & CHSB Monitoring
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PWA INSTALL GUIDE MODAL (iOS / ANDROID / WINDOWS UCHUN YO'RIQNOMA)    -->
+    <!-- ===================================================================== -->
+    <div id="pwa-guide-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="font-bold text-navy-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Ilova sifatida o'rnatish (PWA)
+                </h3>
+                <button onclick="togglePwaGuideModal(false)" class="text-slate-400 hover:text-slate-700">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-600">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-900 mb-1"><i class="fa-brands fa-android text-emerald-600 mr-1"></i> Android (Chrome):</div>
+                    O'ng yuqori burchakdagi <strong>⋮ (3 nuqta)</strong> menyusini bosing va <strong>"Ilovani o'rnatish"</strong> (Install app) tugmasini tanlang.
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-900 mb-1"><i class="fa-brands fa-apple text-slate-800 mr-1"></i> iPhone / iPad (Safari):</div>
+                    Pastki o'rtadagi <strong>Ulashish (Share <i class="fa-solid fa-arrow-up-from-bracket"></i>)</strong> tugmasini bosing va <strong>"Bosh ekranga qo'shish"</strong> (Add to Home Screen) ni tanlang.
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-slate-900 mb-1"><i class="fa-brands fa-windows text-blue-600 mr-1"></i> Kompyuter (Chrome / Edge):</div>
+                    Manzil satrining o'ng tomonidagi <strong>O'rnatish (<i class="fa-solid fa-desktop"></i>)</strong> belgisini bosing.
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="togglePwaGuideModal(false)" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-bold">Tushunarli</button>
             </div>
         </div>
     </div>
@@ -244,10 +757,10 @@
                 </button>
             </div>
 
-            <!-- User Role Badge Card -->
-            <div class="p-4 mx-3 mt-4 rounded-xl bg-white/5 border border-white/10">
+            <!-- User Role Badge Card (Clickable to open Profile) -->
+            <div onclick="navigateTo('profile')" title="Profil va rasm sozlamalarini ochish" class="cursor-pointer p-4 mx-3 mt-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">
                 <div class="flex items-center gap-3">
-                    <div id="sidebar-avatar" class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0">
+                    <div id="sidebar-avatar" class="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border-2 border-white/25">
                         23
                     </div>
                     <div class="min-w-0 flex-1">
@@ -256,6 +769,7 @@
                             O'qituvchi
                         </span>
                     </div>
+                    <i class="fa-solid fa-gear text-xs text-slate-400"></i>
                 </div>
                 <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-slate-300 flex items-center justify-between">
                     <span class="truncate">23-sonli umumta'lim maktabi</span>
@@ -284,12 +798,17 @@
                     <span>BSB va CHSB Tahlili</span>
                 </button>
 
+                <button onclick="navigateTo('profile')" data-nav="profile" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
+                    <i class="fa-solid fa-id-card-clip w-5 text-center"></i>
+                    <span>Mening Profilim & Parol</span>
+                </button>
+
                 <!-- School Admin & Super Admin section -->
                 <div id="admin-nav-section" class="hidden pt-4 space-y-1.5">
                     <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Maktab Boshqaruvi</p>
                     <button onclick="navigateTo('teachers')" data-nav="teachers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
                         <i class="fa-solid fa-chalkboard-user w-5 text-center"></i>
-                        <span>O'qituvchilar va Logo</span>
+                        <span>O'qituvchilar va PIN</span>
                     </button>
                     <button onclick="navigateTo('reports')" data-nav="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
                         <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
@@ -307,8 +826,11 @@
                 </div>
             </nav>
 
-            <!-- Footer Logout -->
+            <!-- Footer Install & Logout -->
             <div class="p-4 border-t border-white/10 bg-navy-900/40 text-xs space-y-2">
+                <button onclick="installPwaApp()" class="w-full py-2.5 px-3 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-200 border border-emerald-500/30 font-medium transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-download"></i> Ilovani yuklash (PWA)
+                </button>
                 <button onclick="logoutUser()" class="w-full py-2.5 px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-200 border border-red-500/30 font-medium transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i> Tizimdan chiqish
                 </button>
@@ -337,16 +859,16 @@
                     <span id="header-limit-pill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
                         <i class="fa-solid fa-bolt text-amber-500"></i> <span id="header-limit-text">Qolgan limit: 0</span>
                     </span>
-                    <button id="header-install-pwa-btn" onclick="installPwaApp()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white transition">
-                        <i class="fa-solid fa-download"></i> <span>Ilovani o'rnatish</span>
+                    <button id="header-install-pwa-btn" onclick="installPwaApp()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white transition">
+                        <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Ilovani yuklash</span>
                     </button>
-                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Supabase faol
-                    </span>
+                    <button onclick="navigateTo('profile')" title="Mening profilim" id="header-user-avatar" class="w-9 h-9 rounded-full bg-navy-900 text-white font-bold text-xs flex items-center justify-center overflow-hidden border border-slate-300 shrink-0">
+                        23
+                    </button>
                 </div>
             </header>
 
-            <!-- TEACHER LOCKED / LIMIT FINISHED OVERLAY BANNER (SUPER ADMIN TO'LANDI BOSGUNCHA) -->
+            <!-- TEACHER LOCKED / LIMIT FINISHED OVERLAY BANNER -->
             <div id="teacher-locked-banner" class="hidden m-4 sm:m-6 lg:m-8 bg-white rounded-2xl border-2 border-amber-300 shadow-lg p-6 sm:p-10 text-center max-w-2xl mx-auto">
                 <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto mb-4">
                     <i class="fa-solid fa-lock"></i>
@@ -435,9 +957,14 @@
                                     <div class="text-navy-900 font-bold text-sm"><i class="fa-solid fa-table-cells mr-1.5"></i> BSB / CHSB</div>
                                     <div class="text-[11px] text-slate-500 mt-0.5">Ball kiritish va PNG yuklash</div>
                                 </button>
-                            </div>
-                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                                <strong class="text-navy-900">Eslatma:</strong> Bitta BSB yoki CHSB tahlilini saqlash va uning rasmini (.PNG) yuklab olish birgalikda <strong>1 ta limit</strong> hisoblanadi.
+                                <button onclick="navigateTo('profile')" class="p-3.5 rounded-xl border border-slate-200 hover:border-navy-900 hover:bg-blue-50/50 text-left transition">
+                                    <div class="text-navy-900 font-bold text-sm"><i class="fa-solid fa-camera mr-1.5"></i> Profil rasmi</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Avatar va PIN-kodni yangilash</div>
+                                </button>
+                                <button onclick="installPwaApp()" class="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:border-emerald-600 text-left transition">
+                                    <div class="text-emerald-800 font-bold text-sm"><i class="fa-solid fa-download mr-1.5"></i> Ilova yuklash</div>
+                                    <div class="text-[11px] text-emerald-700 mt-0.5">Bosh ekranga o'rnatish</div>
+                                </button>
                             </div>
                         </div>
 
@@ -607,6 +1134,9 @@
                                         <h3 id="selected-class-title" class="text-xl font-extrabold text-slate-900">Sinf tanlanmagan</h3>
                                         <p id="selected-class-meta" class="text-xs text-slate-500">Chap tomondan sinfni tanlang yoki yangisini qo'shing</p>
                                     </div>
+                                    <button onclick="openBulkStudentsModal()" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-navy-900 text-xs font-bold border border-blue-200 self-start sm:self-auto">
+                                        <i class="fa-solid fa-list-ol mr-1"></i> Ro'yxatni birdan kiritish
+                                    </button>
                                 </div>
 
                                 <!-- Add Student Input Row -->
@@ -645,6 +1175,22 @@
                     </div>
                 </section>
 
+                <!-- BULK ADD STUDENTS MODAL (YANGI FUNKSIYA: O'QUVCHILARNI RO'YXATDAN NUSXALAB QO'SHISH) -->
+                <div id="bulk-students-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+                    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="font-bold text-navy-900 text-base">O'quvchilar ro'yxatini birdan qo'shish</h3>
+                            <button onclick="closeBulkStudentsModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                        </div>
+                        <p class="text-xs text-slate-500">Har bir o'quvchi F.I.SH. ini yangi qatordan yozing (Word/Excel ro'yxatidan nusxalab tashlashingiz mumkin):</p>
+                        <textarea id="bulk-students-textarea" rows="7" placeholder="Aliyev Vali&#10;Karimova Madina&#10;Tursunov Sardor" class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:border-navy-900 focus:outline-none"></textarea>
+                        <div class="flex justify-end gap-2">
+                            <button onclick="closeBulkStudentsModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Bekor qilish</button>
+                            <button onclick="saveBulkStudents()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">Barchasini qo'shish</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ========================================================= -->
                 <!-- VIEW 3: ASOSIY — BSB VA CHSB TAHLILI (CORE MODULE)        -->
                 <!-- ========================================================= -->
@@ -659,6 +1205,9 @@
                                 <p class="text-xs text-slate-500">Saqlash va rasm (.PNG) yuklab olish bitta tahlil uchun jami 1 ta limit sarflaydi</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="clearAllScoresConfirm()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eraser"></i> Ballarni tozalash
+                                </button>
                                 <button onclick="saveCurrentAssessment()" class="px-4 py-2.5 bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
                                     <i class="fa-solid fa-floppy-disk"></i> Natijalarni saqlash
                                 </button>
@@ -811,7 +1360,87 @@
                 </section>
 
                 <!-- ========================================================= -->
-                <!-- VIEW 4: MAKTAB ADMINI — O'QITUVCHILAR VA LOGO             -->
+                <!-- VIEW 7: MENING PROFILIM (O'QITUVCHI RASMI VA PAROL ALMASHTIRISH) -->
+                <!-- ========================================================= -->
+                <section id="view-profile" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Profile Photo & Info Card -->
+                        <div class="lg:col-span-6 bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
+                            <div class="border-b border-slate-200 pb-3">
+                                <span class="px-2.5 py-0.5 rounded bg-blue-100 text-navy-900 text-xs font-bold uppercase">Shaxsiy Profil</span>
+                                <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchi Rasmi va Ma'lumotlari</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">O'zingizning profil rasmingizni yuklang va ismingizni tahrirlang</p>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-center gap-5">
+                                <div id="profile-avatar-preview" class="w-24 h-24 rounded-2xl bg-navy-900 text-white font-extrabold text-2xl flex items-center justify-center overflow-hidden border-2 border-slate-200 shadow-sm shrink-0">
+                                    23
+                                </div>
+                                <div class="space-y-2.5 text-center sm:text-left">
+                                    <div id="profile-display-name" class="text-lg font-extrabold text-slate-900">-</div>
+                                    <div id="profile-display-meta" class="text-xs text-slate-500">-</div>
+                                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                                        <label class="cursor-pointer px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-xs transition">
+                                            <i class="fa-solid fa-camera mr-1"></i> Rasm yuklash
+                                            <input type="file" accept="image/*" onchange="handleProfileAvatarUpload(event)" class="hidden">
+                                        </label>
+                                        <button type="button" onclick="removeProfileAvatar()" class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold">
+                                            Rasmni olib tashlash
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 pt-2 border-t border-slate-100">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ism-familiya *</label>
+                                    <input type="text" id="profile-fullname-input" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-navy-900 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fani / Lavozimi</label>
+                                    <input type="text" id="profile-subject-input" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:border-navy-900 focus:outline-none">
+                                </div>
+                                <button onclick="saveOwnProfileInfo()" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold shadow-xs transition">
+                                    <i class="fa-solid fa-check mr-1"></i> Profil ma'lumotlarini saqlash
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Change Own PIN-Code Card -->
+                        <div class="lg:col-span-6 bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
+                            <div class="border-b border-slate-200 pb-3">
+                                <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold uppercase">Xavfsizlik</span>
+                                <h2 class="text-xl font-bold text-slate-900 mt-1">Login PIN-kodini Almashtirish</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">Tizimga kirish uchun 4 xonali shaxsiy PIN-kodingizni yangilang</p>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Joriy PIN-kod *</label>
+                                    <input type="password" id="profile-old-pin" inputmode="numeric" maxlength="4" placeholder="••••"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold tracking-widest focus:border-navy-900 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Yangi 4 xonali PIN-kod *</label>
+                                    <input type="password" id="profile-new-pin" inputmode="numeric" maxlength="4" placeholder="••••"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold tracking-widest focus:border-navy-900 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Yangi PIN-kodni tasdiqlang *</label>
+                                    <input type="password" id="profile-confirm-pin" inputmode="numeric" maxlength="4" placeholder="••••"
+                                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-extrabold tracking-widest focus:border-navy-900 focus:outline-none">
+                                </div>
+
+                                <button onclick="changeOwnPinCode()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow-xs transition">
+                                    <i class="fa-solid fa-key mr-1"></i> PIN-kodni yangilash
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- VIEW 4: MAKTAB ADMINI — O'QITUVCHILAR VA PIN ALMASHTIRISH  -->
                 <!-- ========================================================= -->
                 <section id="view-teachers" class="hidden space-y-6">
                     <!-- School Logo Settings Card (FAQAT SUPER ADMIN O'ZGARTIRADI) -->
@@ -846,8 +1475,8 @@
                     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
                         <div class="border-b border-slate-200 pb-4">
                             <span class="px-2.5 py-0.5 rounded bg-blue-100 text-navy-900 text-xs font-bold uppercase">23-Maktab Ma'muriyati</span>
-                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Akkauntlari va PIN-kodlari</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Maktab admini (direktor / o'rinbosar) o'qituvchilarni ro'yxatga oladi; limit va ruxsatlarni Super Admin boshqaradi</p>
+                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Akkauntlari va PIN-kodlarini Boshqarish</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">O'qituvchi qo'shish, tahrirlash va istalgan foydalanuvchining login PIN-kodini almashtirish</p>
                         </div>
 
                         <!-- Add Teacher Form -->
@@ -881,7 +1510,7 @@
                                         <th class="py-3 px-4">Fani</th>
                                         <th class="py-3 px-4">PIN-kod</th>
                                         <th class="py-3 px-4">Roli</th>
-                                        <th class="py-3 px-4 text-right">Amal</th>
+                                        <th class="py-3 px-4 text-right">Amallar</th>
                                     </tr>
                                 </thead>
                                 <tbody id="teachers-table-body" class="divide-y divide-slate-200"></tbody>
@@ -889,6 +1518,35 @@
                         </div>
                     </div>
                 </section>
+
+                <!-- EDIT USER CREDENTIALS MODAL (ADMIN / SUPER ADMIN UCHUN LOGIN-PAROL ALMASHTIRISH) -->
+                <div id="edit-user-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+                    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                            <h3 class="font-bold text-navy-900 text-base">Login va PIN-kodni tahrirlash</h3>
+                            <button onclick="closeEditUserModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+                        </div>
+                        <input type="hidden" id="edit-user-id">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ism-familiya (Login) *</label>
+                                <input type="text" id="edit-user-name" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium focus:border-navy-900 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Fani *</label>
+                                <input type="text" id="edit-user-subject" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium focus:border-navy-900 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Yangi 4 xonali PIN-kod *</label>
+                                <input type="text" id="edit-user-pin" inputmode="numeric" maxlength="4" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-base font-extrabold tracking-widest text-center focus:border-navy-900 focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-2">
+                            <button onclick="closeEditUserModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700">Bekor qilish</button>
+                            <button onclick="saveEditedUserCredentials()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">Saqlash</button>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- ========================================================= -->
                 <!-- VIEW 5: ADMIN — SAQLANGAN HISOBOTLAR (O'QITUVCHILARDAN)      -->
@@ -1018,14 +1676,73 @@
         let selectedClassId = null;
         let currentAssessmentData = { qCount: 5, examMax: 50, scores: {} };
         let deferredInstallPrompt = null;
-
-        // Bir martalik saqlash + PNG yuklab olish juftligini kuzatish (1 marta kamayishi uchun)
         let consumedCycleKeys = new Set();
 
         window.addEventListener('DOMContentLoaded', async () => {
+            setupInlinePwaManifestAndSw();
             updateClassPreview();
             await loadPublicLoginData();
+            await tryRestoreSavedSession();
         });
+
+        // 2. DINAMIK PWA MANIFEST VA SERVICE WORKER (HAR QANDAY HOSTINGDA ILOVA QILIB YUKLASH UCHUN)
+        function setupInlinePwaManifestAndSw() {
+            const manifestObj = {
+                name: "e-Tahlil | 23-Maktab BSB va CHSB",
+                short_name: "e-Tahlil 23",
+                description: "23-Maktab BSB va CHSB natijalarini raqamli tahlil qilish ilovasi",
+                start_url: window.location.pathname || "./",
+                scope: "./",
+                display: "standalone",
+                background_color: "#f1f5f9",
+                theme_color: "#1e3a8a",
+                orientation: "any",
+                icons: [
+                    {
+                        src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%231e3a8a'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23fcd34d' font-family='sans-serif' font-weight='800' font-size='210'%3E23%3C/text%3E%3C/svg%3E",
+                        sizes: "512x512",
+                        type: "image/svg+xml",
+                        purpose: "any maskable"
+                    }
+                ]
+            };
+
+            try {
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.getElementById('pwa-manifest-link');
+                if (linkEl) linkEl.setAttribute('href', manifestUrl);
+            } catch (_) {}
+
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            document.getElementById('install-pwa-btn')?.classList.remove('hidden');
+            document.getElementById('header-install-pwa-btn')?.classList.remove('hidden');
+        });
+
+        async function installPwaApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast("23-Maktab ilovasi qurilmaga o'rnatildi!", "success");
+                }
+                deferredInstallPrompt = null;
+                return;
+            }
+            togglePwaGuideModal(true);
+        }
+
+        function togglePwaGuideModal(open) {
+            const modal = document.getElementById('pwa-guide-modal');
+            if (modal) modal.classList.toggle('hidden', !open);
+        }
 
         async function loadPublicLoginData() {
             await loadSchoolLogo();
@@ -1039,35 +1756,20 @@
             } catch (_) {}
         }
 
-        // 2. PWA SERVICE WORKER & INSTALL PROMPT
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(() => {});
-            });
-        }
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-            document.getElementById('install-pwa-btn').classList.remove('hidden');
-            const headerBtn = document.getElementById('header-install-pwa-btn');
-            headerBtn.classList.remove('hidden');
-            headerBtn.classList.add('inline-flex');
-        });
-
-        async function installPwaApp() {
-            if (!deferredInstallPrompt) {
-                showToast("Brauzer menyusidan 'Ilovani o'rnatish' yoki 'Bosh ekranga qo'shish'ni tanlang.", "info");
-                return;
-            }
-            deferredInstallPrompt.prompt();
-            const { outcome } = await deferredInstallPrompt.userChoice;
-            if (outcome === 'accepted') {
-                showToast("23-Maktab ilovasi qurilmaga o'rnatildi!", "success");
-            }
-            deferredInstallPrompt = null;
-            document.getElementById('install-pwa-btn').classList.add('hidden');
-            document.getElementById('header-install-pwa-btn').classList.add('hidden');
+        async function tryRestoreSavedSession() {
+            const savedId = localStorage.getItem('maktab23_saved_user_id');
+            if (!savedId) return;
+            try {
+                const { data } = await db.from('maktab_users').select('*').eq('id', savedId).limit(1);
+                if (data && data.length > 0) {
+                    const dbUser = data[0];
+                    currentUser = {
+                        ...dbUser,
+                        active_subject: dbUser.subject || "Ma'muriyat / Admin"
+                    };
+                    await initAppAfterLogin();
+                }
+            } catch (_) {}
         }
 
         function showToast(message, type = 'success') {
@@ -1091,7 +1793,6 @@
             if (user.role === 'super_admin' || user.role === 'admin') {
                 return { plan: 'unlimited', remaining: 999999, unlimited: true, active: true };
             }
-            // DB ustunlari: usage_limit (int), plan_type ('single' | 'monthly' | 'none'), plan_expires_at (iso)
             const plan = user.plan_type || 'none';
             const remaining = typeof user.usage_limit === 'number' ? user.usage_limit : (user.usage_limit !== undefined && user.usage_limit !== null ? Number(user.usage_limit) : 0);
 
@@ -1103,7 +1804,6 @@
                 return { plan: 'monthly', remaining: remaining > 0 ? remaining : 9999, unlimited: true, active: true };
             }
 
-            // Bir martalik yoki sonli limit: remaining > 0 bo'lsa ochiq
             return {
                 plan,
                 remaining: Math.max(0, remaining),
@@ -1164,7 +1864,6 @@
             }
         }
 
-        // 1 marta saqlash + 1 marta rasm chiqarish = 1 ta limit kamayishi
         async function consumeOneCycleLimitIfNeeded(cycleKey) {
             if (!currentUser || currentUser.role === 'admin' || currentUser.role === 'super_admin') return true;
             const quota = getUserQuota(currentUser);
@@ -1173,11 +1872,7 @@
                 return false;
             }
             if (quota.unlimited) return true;
-
-            // Agar shu sessiyada ushbu tahlil (class+subject+type+num) uchun limit allaqachon yechilgan bo'lsa, qayta yechmaymiz!
-            if (consumedCycleKeys.has(cycleKey)) {
-                return true;
-            }
+            if (consumedCycleKeys.has(cycleKey)) return true;
 
             const nextLimit = Math.max(0, quota.remaining - 1);
             const nextPlan = nextLimit === 0 ? 'none' : (currentUser.plan_type || 'single');
@@ -1191,7 +1886,6 @@
                 consumedCycleKeys.add(cycleKey);
                 currentUser.usage_limit = nextLimit;
                 currentUser.plan_type = nextPlan;
-                // Eslatma: oxirgi (1-dan 0-ga tushgan) rasm yuklab olish tugashi uchun bannerni darhol yopmaymiz, lekin badge yangilanadi
                 document.getElementById('sidebar-limit-badge').textContent = `Limit: ${nextLimit}`;
                 document.getElementById('header-limit-text').textContent = `Qolgan limit: ${nextLimit} ta`;
             }
@@ -1292,8 +1986,8 @@
             const loginSel = document.getElementById('login-subject-select');
             if (loginSel) {
                 const prevLogin = loginSel.value;
-                const baseLogin = ["", "Ma'muriyat / Admin", ...subjectsList];
-                loginSel.innerHTML = baseLogin.map(s => s === ""
+                const baseLogin = ["", "Ma'muriyat / Admin", "Boshqaruv", ...subjectsList];
+                loginSel.innerHTML = Array.from(new Set(baseLogin)).map(s => s === ""
                     ? `<option value="">Fan tanlang...</option>`
                     : `<option value="${s}">${s}</option>`
                 ).join('');
@@ -1363,6 +2057,7 @@
             const enteredName = document.getElementById('login-fullname-input').value.trim();
             const enteredSubject = document.getElementById('login-subject-select').value.trim();
             const pin = document.getElementById('pin-input').value.trim();
+            const remember = document.getElementById('remember-login-checkbox')?.checked;
             const errEl = document.getElementById('login-error');
             const btn = document.getElementById('login-submit-btn');
             errEl.classList.add('hidden');
@@ -1428,6 +2123,12 @@
             };
             consumedCycleKeys.clear();
 
+            if (remember) {
+                localStorage.setItem('maktab23_saved_user_id', String(dbUser.id));
+            } else {
+                localStorage.removeItem('maktab23_saved_user_id');
+            }
+
             await initAppAfterLogin();
             showToast(`Xush kelibsiz, ${currentUser.full_name}!`, 'success');
         }
@@ -1436,9 +2137,39 @@
             currentUser = null;
             selectedClassId = null;
             consumedCycleKeys.clear();
+            localStorage.removeItem('maktab23_saved_user_id');
             document.getElementById('pin-input').value = '';
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('auth-screen').classList.remove('hidden');
+        }
+
+        function getUserAvatarUrl(user) {
+            if (!user) return '';
+            if (user.avatar_url) return user.avatar_url;
+            return localStorage.getItem(`maktab23_avatar_${user.id}`) || '';
+        }
+
+        function applyCurrentUserAvatarUI() {
+            if (!currentUser) return;
+            const initials = currentUser.full_name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || '23';
+            const avatarUrl = getUserAvatarUrl(currentUser);
+
+            ['sidebar-avatar', 'header-user-avatar', 'profile-avatar-preview'].forEach(elId => {
+                const el = document.getElementById(elId);
+                if (!el) return;
+                if (avatarUrl) {
+                    el.innerHTML = `<img src="${avatarUrl}" alt="${currentUser.full_name}" class="w-full h-full object-cover">`;
+                } else {
+                    el.textContent = initials;
+                }
+            });
+
+            document.getElementById('sidebar-user-name').textContent = currentUser.full_name;
+            const isSuperAdmin = currentUser.role === 'super_admin';
+            const isSchoolAdmin = currentUser.role === 'admin';
+            document.getElementById('sidebar-user-role').textContent = isSuperAdmin
+                ? "Super Admin (Tizim Egasi)"
+                : (isSchoolAdmin ? "23-Maktab Admini" : `${currentUser.subject || currentUser.active_subject} o'qituvchisi`);
         }
 
         async function initAppAfterLogin() {
@@ -1449,23 +2180,15 @@
             const isSchoolAdmin = currentUser.role === 'admin';
             const isAdminOrSuper = isSuperAdmin || isSchoolAdmin;
 
-            const initials = currentUser.full_name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
-            document.getElementById('sidebar-avatar').textContent = initials || '23';
-            document.getElementById('sidebar-user-name').textContent = currentUser.full_name;
-            document.getElementById('sidebar-user-role').textContent = isSuperAdmin
-                ? "Super Admin (Tizim Egasi)"
-                : (isSchoolAdmin ? "23-Maktab Admini" : `${currentUser.active_subject} o'qituvchisi`);
+            applyCurrentUserAvatarUI();
 
             if (!isAdminOrSuper && currentUser.active_subject && subjectsList.includes(currentUser.active_subject)) {
                 document.getElementById('filter-subject').value = currentUser.active_subject;
             }
 
-            // Yangilik va sayt logotipini faqat Super Admin o'zgartira oladi
             document.getElementById('btn-open-news-modal').classList.toggle('hidden', !isSuperAdmin);
             document.getElementById('superadmin-logo-editor-card').classList.toggle('hidden', !isSuperAdmin);
             document.getElementById('superadmin-nav-section').classList.toggle('hidden', !isSuperAdmin);
-
-            // Maktab admini va Super Admin bo'limlari
             document.getElementById('admin-nav-section').classList.toggle('hidden', !isAdminOrSuper);
 
             updateUserLimitIndicators();
@@ -1475,7 +2198,7 @@
         }
 
         function navigateTo(viewName) {
-            ['dashboard', 'classes', 'analysis', 'teachers', 'reports', 'superadmin'].forEach(v => {
+            ['dashboard', 'classes', 'analysis', 'profile', 'teachers', 'reports', 'superadmin'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.add('hidden');
             });
@@ -1496,6 +2219,8 @@
                 renderAdminReportsTable();
             } else if (viewName === 'superadmin') {
                 renderSuperAdminTable();
+            } else if (viewName === 'profile') {
+                populateProfileView();
             }
             toggleMobileSidebar(false);
         }
@@ -1507,7 +2232,137 @@
             backdrop.classList.toggle('hidden', !open);
         }
 
-        // 7. YANGILIKLAR (FAQAT SUPER ADMIN QO'SHADI VA O'CHIRADI)
+        // 7. SHAXSIY PROFIL — O'QITUVCHI RASM QO'YISHI VA PAROL (PIN) ALMASHTIRISHI
+        function populateProfileView() {
+            if (!currentUser) return;
+            applyCurrentUserAvatarUI();
+            document.getElementById('profile-display-name').textContent = currentUser.full_name;
+            document.getElementById('profile-display-meta').textContent = `${currentUser.subject || '-'} • PIN: ${currentUser.pin}`;
+            document.getElementById('profile-fullname-input').value = currentUser.full_name || '';
+            document.getElementById('profile-subject-input').value = currentUser.subject || '';
+            document.getElementById('profile-old-pin').value = '';
+            document.getElementById('profile-new-pin').value = '';
+            document.getElementById('profile-confirm-pin').value = '';
+        }
+
+        // Rasmni siqib Base64 ga o'tkazish (ham localStorage, ham Supabase'ga yengil saqlash uchun)
+        function compressImageToDataUrl(file, maxSize = 240, quality = 0.82) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = () => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h && w > maxSize) {
+                            h = Math.round((h * maxSize) / w);
+                            w = maxSize;
+                        } else if (h >= w && h > maxSize) {
+                            w = Math.round((w * maxSize) / h);
+                            h = maxSize;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function handleProfileAvatarUpload(e) {
+            if (!currentUser) return;
+            const file = e.target.files?.[0];
+            if (!file) return;
+
+            try {
+                const dataUrl = await compressImageToDataUrl(file, 260, 0.85);
+                localStorage.setItem(`maktab23_avatar_${currentUser.id}`, dataUrl);
+                currentUser.avatar_url = dataUrl;
+
+                // Bazada avatar_url ustuni bo'lsa unga ham yozib qo'yamiz
+                await db.from('maktab_users').update({ avatar_url: dataUrl }).eq('id', currentUser.id);
+
+                applyCurrentUserAvatarUI();
+                await loadTeachers();
+                showToast("Profil rasmingiz muvaffaqiyatli saqlandi!", "success");
+            } catch (err) {
+                showToast("Rasm yuklashda xato: " + err.message, "error");
+            }
+        }
+
+        async function removeProfileAvatar() {
+            if (!currentUser) return;
+            localStorage.removeItem(`maktab23_avatar_${currentUser.id}`);
+            currentUser.avatar_url = '';
+            try {
+                await db.from('maktab_users').update({ avatar_url: '' }).eq('id', currentUser.id);
+            } catch (_) {}
+            applyCurrentUserAvatarUI();
+            await loadTeachers();
+            showToast("Profil rasmi olib tashlandi.", "info");
+        }
+
+        async function saveOwnProfileInfo() {
+            if (!currentUser) return;
+            const newName = document.getElementById('profile-fullname-input').value.trim();
+            const newSubject = document.getElementById('profile-subject-input').value.trim();
+            if (!newName) return showToast("Ism-familiya bo'sh bo'lmasligi kerak!", "warning");
+
+            const { error } = await db
+                .from('maktab_users')
+                .update({ full_name: newName, subject: newSubject })
+                .eq('id', currentUser.id);
+
+            if (error) return showToast("Saqlashda xato: " + error.message, "error");
+
+            currentUser.full_name = newName;
+            currentUser.subject = newSubject;
+            applyCurrentUserAvatarUI();
+            populateProfileView();
+            await loadTeachers();
+            showToast("Profil ma'lumotlari yangilandi!", "success");
+        }
+
+        async function changeOwnPinCode() {
+            if (!currentUser) return;
+            const oldPin = document.getElementById('profile-old-pin').value.trim();
+            const newPin = document.getElementById('profile-new-pin').value.trim();
+            const confirmPin = document.getElementById('profile-confirm-pin').value.trim();
+
+            if (oldPin !== String(currentUser.pin)) {
+                return showToast("Joriy PIN-kod noto'g'ri kiritildi!", "error");
+            }
+            if (!/^\d{4}$/.test(newPin)) {
+                return showToast("Yangi PIN-kod 4 ta raqamdan iborat bo'lishi kerak!", "warning");
+            }
+            if (newPin !== confirmPin) {
+                return showToast("Yangi PIN-kod va tasdiqlash kodi mos kelmadi!", "warning");
+            }
+            if (allUsers.some(u => String(u.id) !== String(currentUser.id) && String(u.pin) === newPin)) {
+                return showToast("Bu PIN-kod boshqa foydalanuvchida band! Boshqa 4 xonali kod tanlang.", "error");
+            }
+
+            const { error } = await db
+                .from('maktab_users')
+                .update({ pin: newPin })
+                .eq('id', currentUser.id);
+
+            if (error) return showToast("PIN-kodni yangilashda xato: " + error.message, "error");
+
+            currentUser.pin = newPin;
+            populateProfileView();
+            await loadTeachers();
+            showToast(`PIN-kodingiz muvaffaqiyatli almashtirildi! Yangi PIN: ${newPin}`, "success");
+        }
+
+        // 8. YANGILIKLAR (FAQAT SUPER ADMIN QO'SHADI VA O'CHIRADI)
         async function loadNews() {
             const { data } = await db.from('maktab_news').select('*').order('created_at', { ascending: false });
             allNews = data || [];
@@ -1590,7 +2445,7 @@
             `).join('');
         }
 
-        // 8. SINFLAR VA O'QUVCHILAR BOSHQARUVI (O'QUVCHINI O'CHIRISH TO'G'RILANGAN)
+        // 9. SINFLAR VA O'QUVCHILAR BOSHQARUVI + BIRDA RO'YXAT QO'SHISH
         function updateClassPreview() {
             const num = document.getElementById('new-class-number')?.value || '9';
             const letter = document.getElementById('new-class-letter')?.value || 'A';
@@ -1670,12 +2525,8 @@
                 .eq('id', classId)
                 .select();
 
-            if (error) {
-                return showToast("Sinfni o'chirishda xato: " + error.message, "error");
-            }
-            if (!data || data.length === 0) {
-                return showToast("Sinf o'chirilmadi! Supabase RLS/Policy ruxsatini tekshiring.", "warning");
-            }
+            if (error) return showToast("Sinfni o'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("Sinf o'chirilmadi! Supabase RLS ruxsatini tekshiring.", "warning");
 
             if (String(selectedClassId) === String(classId)) selectedClassId = null;
             await loadClasses();
@@ -1747,7 +2598,7 @@
                     <td class="py-2.5 px-4 font-medium text-slate-900">${st.name}</td>
                     <td class="py-2.5 px-4 font-mono text-xs text-slate-600">${st.id || '-'}</td>
                     <td class="py-2.5 px-4 text-right">
-                        <button type="button" onclick="removeStudentFromClass(${idx}, '${String(st.id || '').replace(/'/g, "\'")}')" title="O'quvchini o'chirish" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg">
+                        <button type="button" onclick="removeStudentFromClass(${idx})" title="O'quvchini o'chirish" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </td>
@@ -1783,8 +2634,48 @@
             showToast(`${name} qo'shildi!`, "success");
         }
 
-        // O'quvchini indeks va ID bo'yicha ishonchli o'chirish (bir xil ID bo'lsa ham faqat tanlangan o'quvchi o'chadi)
-        async function removeStudentFromClass(studentIndex, studentId) {
+        function openBulkStudentsModal() {
+            const visible = getVisibleClassesForCurrentUser();
+            const cls = visible.find(c => String(c.id) === String(selectedClassId));
+            if (!cls) return showToast("Avval sinfni tanlang!", "warning");
+            document.getElementById('bulk-students-textarea').value = '';
+            document.getElementById('bulk-students-modal').classList.remove('hidden');
+        }
+
+        function closeBulkStudentsModal() {
+            document.getElementById('bulk-students-modal').classList.add('hidden');
+        }
+
+        async function saveBulkStudents() {
+            const visible = getVisibleClassesForCurrentUser();
+            const cls = visible.find(c => String(c.id) === String(selectedClassId));
+            if (!cls) return showToast("Avval sinfni tanlang!", "warning");
+
+            const raw = document.getElementById('bulk-students-textarea').value;
+            const lines = raw.split(/\r?\n/).map(l => l.replace(/^\d+[\.\)\-\s]+/, '').trim()).filter(Boolean);
+            if (lines.length === 0) return showToast("Kamida bitta o'quvchi ismini kiriting!", "warning");
+
+            const newEntries = lines.map((name, idx) => ({
+                id: `ST-${Date.now().toString().slice(-4)}-${idx + 1}`,
+                name
+            }));
+
+            const updatedStudents = [...(Array.isArray(cls.students) ? cls.students : []), ...newEntries];
+            const { data, error } = await db
+                .from('maktab_classes')
+                .update({ students: updatedStudents })
+                .eq('id', cls.id)
+                .select();
+
+            if (error) return showToast("Xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("Saqlanmadi (RLS tekshiring).", "warning");
+
+            closeBulkStudentsModal();
+            await loadClasses();
+            showToast(`${newEntries.length} nafar o'quvchi ro'yxatga qo'shildi!`, "success");
+        }
+
+        async function removeStudentFromClass(studentIndex) {
             const visible = getVisibleClassesForCurrentUser();
             const cls = visible.find(c => String(c.id) === String(selectedClassId));
             if (!cls) return showToast("Sinf topilmadi!", "warning");
@@ -1803,18 +2694,14 @@
                 .eq('id', cls.id)
                 .select();
 
-            if (error) {
-                return showToast("O'quvchini o'chirishda xato: " + error.message, "error");
-            }
-            if (!data || data.length === 0) {
-                return showToast("O'quvchi o'chirilmadi! Supabase maktab_classes UPDATE RLS ruxsatini tekshiring.", "warning");
-            }
+            if (error) return showToast("O'quvchini o'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("O'quvchi o'chirilmadi! Supabase maktab_classes UPDATE RLS ruxsatini tekshiring.", "warning");
 
             await loadClasses();
             showToast(`${targetStudent?.name || "O'quvchi"} o'chirildi.`, "info");
         }
 
-        // 9. BSB VA CHSB TAHLILI (1 MARTA SAQLASH + 1 MARTA RASM = 1 LIMIT)
+        // 10. BSB VA CHSB TAHLILI (1 MARTA SAQLASH + 1 MARTA RASM = 1 LIMIT)
         function populateAnalysisFilters() {
             const select = document.getElementById('filter-class');
             const visible = getVisibleClassesForCurrentUser();
@@ -1947,6 +2834,13 @@
             }
 
             renderAnalysisTable();
+        }
+
+        function clearAllScoresConfirm() {
+            if (!confirm("Jadvaldagi barcha kiritilgan ballarni 0 ga tushirmoqchimisiz?")) return;
+            currentAssessmentData.scores = {};
+            renderAnalysisTable();
+            showToast("Jadval ballari tozalandi.", "info");
         }
 
         function updateAssessmentLimits() {
@@ -2243,7 +3137,6 @@
 
             if (error) return showToast("Saqlashda xato: " + error.message, "error");
 
-            // Saqlash va rasm chiqarish birgalikda 1 ta limit sarflaydi
             await consumeOneCycleLimitIfNeeded(key);
 
             document.getElementById('assessment-saved-status').innerHTML = `<i class="fa-solid fa-cloud-check"></i> Saqlandi (Adminga yuborildi)`;
@@ -2251,7 +3144,7 @@
             showToast(`${subject} fanidan ${examNum}-${examType} natijalari saqlandi! Endi rasmini (.PNG) yuklab olishingiz mumkin.`, "success");
         }
 
-        // 10. RASM SHAKLDA (.PNG) YUKLAB OLISH
+        // 11. RASM SHAKLDA (.PNG) YUKLAB OLISH
         async function exportAssessmentToImage() {
             const classId = document.getElementById('filter-class').value;
             const cls = allClasses.find(c => String(c.id) === String(classId));
@@ -2290,9 +3183,7 @@
                 link.href = canvas.toDataURL('image/png');
                 link.click();
 
-                // Agar hali saqlanmasdan oldin rasm chiqarilgan bo'lsa ham 1 ta limit yechiladi, keyin saqlaganda qayta yechilmaydi
                 await consumeOneCycleLimitIfNeeded(key);
-
                 showToast(`"${fileName}" rasm formatda yuklab olindi!`, "success");
             } catch (err) {
                 showToast("Rasmga olishda xato: " + err.message, "error");
@@ -2302,7 +3193,7 @@
             }
         }
 
-        // 11. MAKTAB ADMINI — O'QITUVCHILAR BOSHQARUVI (TO'LOVSIZ)
+        // 12. MAKTAB ADMINI — O'QITUVCHILAR VA LOGIN-PAROLLARNI ALMASHTIRISH
         async function loadTeachers() {
             const { data } = await db.from('maktab_users').select('*').order('created_at', { ascending: true });
             allUsers = data || [];
@@ -2314,32 +3205,96 @@
             const tbody = document.getElementById('teachers-table-body');
             if (!tbody) return;
 
+            const isSuperAdmin = currentUser?.role === 'super_admin';
+
             tbody.innerHTML = allUsers.map((u, idx) => {
                 const isProtected = u.role === 'admin' || u.role === 'super_admin';
+                const canEditThisUser = isSuperAdmin || u.role === 'teacher' || String(u.id) === String(currentUser?.id);
                 const roleLabel = u.role === 'super_admin' ? 'Super Admin' : (u.role === 'admin' ? 'Maktab Admini' : "O'qituvchi");
                 const roleBadge = u.role === 'super_admin'
                     ? 'bg-purple-100 text-purple-800'
                     : (u.role === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-navy-900');
 
+                const avatar = getUserAvatarUrl(u);
+                const initials = u.full_name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase() || 'U';
+
                 return `
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
-                        <td class="py-3 px-4 font-bold text-slate-900">${u.full_name}</td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-full bg-navy-900 text-white text-xs font-bold flex items-center justify-center overflow-hidden shrink-0">
+                                    ${avatar ? `<img src="${avatar}" class="w-full h-full object-cover">` : initials}
+                                </div>
+                                <span class="font-bold text-slate-900">${u.full_name}</span>
+                            </div>
+                        </td>
                         <td class="py-3 px-4 text-slate-600">${u.subject || '-'}</td>
                         <td class="py-3 px-4 font-mono font-extrabold text-navy-900">${u.pin}</td>
                         <td class="py-3 px-4">
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${roleBadge}">${roleLabel}</span>
                         </td>
-                        <td class="py-3 px-4 text-right">
+                        <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
+                            ${canEditThisUser ? `
+                                <button onclick="openEditUserModal('${u.id}')" class="text-navy-900 hover:bg-blue-50 px-2.5 py-1.5 rounded-lg text-xs font-bold">
+                                    <i class="fa-solid fa-pen-to-square"></i> Login/PIN
+                                </button>
+                            ` : ''}
                             ${!isProtected ? `
                                 <button onclick="deleteTeacher('${u.id}', '${u.full_name}')" class="text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg text-xs font-bold">
                                     <i class="fa-solid fa-trash"></i> O'chirish
                                 </button>
-                            ` : `<span class="text-xs text-slate-400">${roleLabel}</span>`}
+                            ` : ''}
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        function openEditUserModal(userId) {
+            const u = allUsers.find(item => String(item.id) === String(userId));
+            if (!u) return;
+            document.getElementById('edit-user-id').value = u.id;
+            document.getElementById('edit-user-name').value = u.full_name || '';
+            document.getElementById('edit-user-subject').value = u.subject || '';
+            document.getElementById('edit-user-pin').value = u.pin || '';
+            document.getElementById('edit-user-modal').classList.remove('hidden');
+        }
+
+        function closeEditUserModal() {
+            document.getElementById('edit-user-modal').classList.add('hidden');
+        }
+
+        async function saveEditedUserCredentials() {
+            const id = document.getElementById('edit-user-id').value;
+            const full_name = document.getElementById('edit-user-name').value.trim();
+            const subject = document.getElementById('edit-user-subject').value.trim();
+            const pin = document.getElementById('edit-user-pin').value.trim();
+
+            if (!full_name || !subject || !/^\d{4}$/.test(pin)) {
+                return showToast("Ism-familiya, fan va 4 xonali raqamli PIN-kodni to'g'ri kiriting!", "warning");
+            }
+            if (allUsers.some(u => String(u.id) !== String(id) && String(u.pin) === pin)) {
+                return showToast("Bu PIN-kod boshqa foydalanuvchida band!", "error");
+            }
+
+            const { error } = await db
+                .from('maktab_users')
+                .update({ full_name, subject, pin })
+                .eq('id', id);
+
+            if (error) return showToast("Yangilashda xato: " + error.message, "error");
+
+            if (currentUser && String(currentUser.id) === String(id)) {
+                currentUser.full_name = full_name;
+                currentUser.subject = subject;
+                currentUser.pin = pin;
+                applyCurrentUserAvatarUI();
+            }
+
+            closeEditUserModal();
+            await loadTeachers();
+            showToast("Login va PIN-kod muvaffaqiyatli almashtirildi!", "success");
         }
 
         async function addNewTeacher() {
@@ -2347,15 +3302,14 @@
             const subject = document.getElementById('new-teacher-subject').value.trim();
             const pin = document.getElementById('new-teacher-pin').value.trim();
 
-            if (!full_name || !subject || pin.length !== 4) {
-                return showToast("O'qituvchi ismi, fani va 4 xonali PIN-kodni kiriting!", "warning");
+            if (!full_name || !subject || !/^\d{4}$/.test(pin)) {
+                return showToast("O'qituvchi ismi, fani va 4 xonali raqamli PIN-kodni kiriting!", "warning");
             }
 
-            if (allUsers.some(u => u.pin === pin)) {
+            if (allUsers.some(u => String(u.pin) === pin)) {
                 return showToast("Bu PIN-kod allaqachon band! Boshqa PIN tanlang.", "error");
             }
 
-            // Yangi o'qituvchi ochilganda boshlang'ich limit 0 bo'ladi — Super Admin "To'landi" bosgach ochiladi
             const payload = {
                 full_name,
                 subject,
@@ -2391,7 +3345,7 @@
             showToast("O'qituvchi o'chirildi.", "info");
         }
 
-        // 12. SUPER ADMIN — O'QITUVCHI LIMITINI TASDIQLASH ("TO'LANDI")
+        // 13. SUPER ADMIN — O'QITUVCHI LIMITINI TASDIQLASH ("TO'LANDI")
         function renderSuperAdminTable() {
             const tbody = document.getElementById('superadmin-teachers-tbody');
             if (!tbody) return;
@@ -2473,9 +3427,7 @@
                 .update(updateData)
                 .eq('id', teacherId);
 
-            if (error) {
-                return showToast("Tasdiqlashda xato: " + error.message, "error");
-            }
+            if (error) return showToast("Tasdiqlashda xato: " + error.message, "error");
 
             await loadTeachers();
             const label = planType === 'monthly' ? "1 oylik ruxsat" : "+1 martalik limit";
@@ -2496,7 +3448,7 @@
             showToast(`${teacherName} ning ruxsati yopildi.`, "info");
         }
 
-        // 13. ADMIN — SAQLANGAN HISOBOTLAR JADVALI (KO'RISH VA O'CHIRISH)
+        // 14. ADMIN — SAQLANGAN HISOBOTLAR JADVALI (KO'RISH VA O'CHIRISH)
         function renderAdminReportsTable() {
             const tbody = document.getElementById('admin-reports-tbody');
             if (!tbody) return;
@@ -2547,3 +3499,5 @@
     </script>
 </body>
 </html>
+index.html
+“index.html” ko‘rsatilmoqda.
