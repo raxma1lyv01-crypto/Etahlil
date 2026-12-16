@@ -127,8 +127,8 @@
                     <div class="flex items-center gap-3 bg-white/10 rounded-lg p-3 border border-white/10">
                         <i class="fa-solid fa-shield-halved text-emerald-400 text-lg"></i>
                         <div>
-                            <div class="font-semibold">Admin Nazorati va Obuna</div>
-                            <div class="text-xs text-blue-200">2 marta bepul sinov, so'ng bir martalik yoki oylik obuna</div>
+                            <div class="font-semibold">Markazlashgan Nazorat</div>
+                            <div class="text-xs text-blue-200">O'qituvchi akkauntlari, limit va hisobotlar tizimlashtirilgan</div>
                         </div>
                     </div>
                 </div>
@@ -136,7 +136,7 @@
 
             <div class="relative z-10 mt-8 pt-6 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
                 <span><i class="fa-solid fa-school mr-1"></i> 23-Maktab Ichki Tizimi</span>
-                <span>v4.4 Supabase</span>
+                <span>v5.0 Super Admin</span>
             </div>
         </div>
 
@@ -257,9 +257,11 @@
                         </span>
                     </div>
                 </div>
-                <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-slate-300 flex items-center justify-between gap-2">
-                    <span class="truncate">23-sonli maktab</span>
-                    <span id="sidebar-sub-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold shrink-0">Faol</span>
+                <div class="mt-3 pt-2.5 border-t border-white/10 text-[11px] text-slate-300 flex items-center justify-between">
+                    <span class="truncate">23-sonli umumta'lim maktabi</span>
+                    <span id="sidebar-limit-badge" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30 font-bold shrink-0">
+                        Limit: 0
+                    </span>
                 </div>
             </div>
 
@@ -282,28 +284,31 @@
                     <span>BSB va CHSB Tahlili</span>
                 </button>
 
-                <!-- Admin only section -->
+                <!-- School Admin & Super Admin section -->
                 <div id="admin-nav-section" class="hidden pt-4 space-y-1.5">
                     <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Maktab Boshqaruvi</p>
                     <button onclick="navigateTo('teachers')" data-nav="teachers" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
                         <i class="fa-solid fa-chalkboard-user w-5 text-center"></i>
-                        <span>O'qituvchilar va To'lov</span>
+                        <span>O'qituvchilar va Logo</span>
                     </button>
                     <button onclick="navigateTo('reports')" data-nav="reports" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
                         <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
                         <span>Saqlangan Hisobotlar</span>
                     </button>
                 </div>
+
+                <!-- SUPER ADMIN ONLY SECTION -->
+                <div id="superadmin-nav-section" class="hidden pt-4 space-y-1.5">
+                    <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-amber-300 mb-2">Super Admin Nazorati</p>
+                    <button onclick="navigateTo('superadmin')" data-nav="superadmin" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition text-left">
+                        <i class="fa-solid fa-crown w-5 text-center text-amber-300"></i>
+                        <span>Limit va Ruxsatlar</span>
+                    </button>
+                </div>
             </nav>
 
-            <!-- Footer Actions -->
+            <!-- Footer Logout -->
             <div class="p-4 border-t border-white/10 bg-navy-900/40 text-xs space-y-2">
-                <button onclick="openChangePinModal()" class="w-full py-2 px-3 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-100 border border-blue-400/30 font-semibold transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-key"></i> PIN-kodni o'zgartirish
-                </button>
-                <button id="sidebar-pay-btn" onclick="openPaymentModal()" class="hidden w-full py-2 px-3 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 font-semibold transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-credit-card"></i> Obuna va To'lov
-                </button>
                 <button onclick="logoutUser()" class="w-full py-2.5 px-3 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-200 border border-red-500/30 font-medium transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i> Tizimdan chiqish
                 </button>
@@ -329,17 +334,39 @@
                 </div>
 
                 <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <span id="header-limit-pill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                        <i class="fa-solid fa-bolt text-amber-500"></i> <span id="header-limit-text">Qolgan limit: 0</span>
+                    </span>
                     <button id="header-install-pwa-btn" onclick="installPwaApp()" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-navy-900 hover:bg-navy-800 text-white transition">
                         <i class="fa-solid fa-download"></i> <span>Ilovani o'rnatish</span>
                     </button>
-                    <span id="db-connection-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Baza faol
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Supabase faol
                     </span>
                 </div>
             </header>
 
+            <!-- TEACHER LOCKED / LIMIT FINISHED OVERLAY BANNER (SUPER ADMIN TO'LANDI BOSGUNCHA) -->
+            <div id="teacher-locked-banner" class="hidden m-4 sm:m-6 lg:m-8 bg-white rounded-2xl border-2 border-amber-300 shadow-lg p-6 sm:p-10 text-center max-w-2xl mx-auto">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Foydalanish limiti tugagan yoki faollashtirilmagan</h2>
+                <p id="teacher-locked-desc" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Sizning hisobingizda saqlash va rasm yuklab olish limiti tugagan. Davom etish uchun Super Admin bilan bog'laning — bir martalik yoki oylik ruxsat faollashtirilgach oynangiz avtomatik ochiladi.
+                </p>
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="refreshCurrentUserAccess()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold shadow-xs transition flex items-center gap-2">
+                        <i class="fa-solid fa-rotate"></i> Holatni tekshirish
+                    </button>
+                    <button onclick="logoutUser()" class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+                        Tizimdan chiqish
+                    </button>
+                </div>
+            </div>
+
             <!-- MAIN DYNAMIC VIEWPORT -->
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+            <main id="main-viewport" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
 
                 <!-- ========================================================= -->
                 <!-- VIEW 1: BOSH EKRAN (STATISTIKA, TEZKOR AMALLAR, YANGILIKLAR) -->
@@ -410,7 +437,7 @@
                                 </button>
                             </div>
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
-                                <strong class="text-navy-900">Obuna tartibi:</strong> Har bir o'qituvchi <strong>2 marta</strong> bepul saqlash/eksport qiladi. Keyin bir martalik yoki oylik to'lov (Click/Payme) orqali davom etadi.
+                                <strong class="text-navy-900">Eslatma:</strong> Bitta BSB yoki CHSB tahlilini saqlash va uning rasmini (.PNG) yuklab olish birgalikda <strong>1 ta limit</strong> hisoblanadi.
                             </div>
                         </div>
 
@@ -426,7 +453,7 @@
                         </div>
                     </div>
 
-                    <!-- News Section Header + Admin Add Button -->
+                    <!-- News Section Header + Super Admin Add Button -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
                         <div>
                             <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -439,10 +466,10 @@
                         </button>
                     </div>
 
-                    <!-- Admin News Creation Form -->
+                    <!-- Super Admin News Creation Form -->
                     <div id="news-editor-card" class="hidden bg-white p-6 rounded-xl border-2 border-navy-900/20 shadow-md space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                            <h3 class="font-bold text-navy-900 text-base">Yangi rasmiy e'lon qo'shish</h3>
+                            <h3 class="font-bold text-navy-900 text-base">Yangi rasmiy e'lon qo'shish (Super Admin)</h3>
                             <button onclick="closeNewsForm()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -478,7 +505,7 @@
                             <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-users-rectangle text-navy-900"></i> Sinflar va O'quvchilar Bazasi
                             </h2>
-                            <p id="classes-privacy-note" class="text-xs text-slate-500 mt-0.5">Siz qo'shgan sinflar faqat sizda ko'rinadi va saqlanadi; hisobotlar adminga yuboriladi</p>
+                            <p id="classes-privacy-note" class="text-xs text-slate-500 mt-0.5">Siz qo'shgan sinflar faqat sizda ko'rinadi va saqlanadi; hisobotlar maktab adminiga yuboriladi</p>
                         </div>
                     </div>
 
@@ -629,7 +656,7 @@
                                 <h2 class="text-lg font-bold text-navy-900 flex items-center gap-2">
                                     <i class="fa-solid fa-square-poll-vertical"></i> BSB va CHSB Rasmiy Tahlil Jadvali
                                 </h2>
-                                <p class="text-xs text-slate-500">Baholash turi, tartib raqami, fan va sinfni tanlang — natija saqlanganda adminga yuboriladi</p>
+                                <p class="text-xs text-slate-500">Saqlash va rasm (.PNG) yuklab olish bitta tahlil uchun jami 1 ta limit sarflaydi</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button onclick="saveCurrentAssessment()" class="px-4 py-2.5 bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition flex items-center gap-2">
@@ -710,7 +737,7 @@
                                 <span class="text-slate-600">O'qituvchi: <strong id="assessment-teacher-display" class="text-slate-900">-</strong></span>
                             </div>
                             <span id="assessment-saved-status" class="text-emerald-700 font-semibold">
-                                <i class="fa-solid fa-cloud-check"></i> Baza bilan sinxronlangan
+                                <i class="fa-solid fa-cloud-check"></i> Supabase bazasiga ulangan
                             </span>
                         </div>
                     </div>
@@ -784,53 +811,15 @@
                 </section>
 
                 <!-- ========================================================= -->
-                <!-- VIEW 4: ADMIN — TO'LOV KARTASI, LOGO VA O'QITUVCHILAR        -->
+                <!-- VIEW 4: MAKTAB ADMINI — O'QITUVCHILAR VA LOGO             -->
                 <!-- ========================================================= -->
                 <section id="view-teachers" class="hidden space-y-6">
-                    <!-- Payment Card & Tariff Settings Card -->
-                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
+                    <!-- School Logo Settings Card (FAQAT SUPER ADMIN O'ZGARTIRADI) -->
+                    <div id="superadmin-logo-editor-card" class="hidden bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
                         <div class="border-b border-slate-200 pb-3">
-                            <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">To'lov Tizimi (Click / Payme)</span>
-                            <h2 class="text-lg font-bold text-slate-900 mt-1">Karta Raqami va Obuna Narxlari</h2>
-                            <p class="text-xs text-slate-500">O'qituvchilar 2 martalik bepul urinishdan so'ng shu kartaga bir martalik yoki oylik to'lov qiladi</p>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-blue-50/50 p-4 rounded-xl border border-blue-200">
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Karta raqami *</label>
-                                <input id="cfg-card-number" type="text" placeholder="8600 0000 0000 0000"
-                                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono font-bold">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Karta egasi</label>
-                                <input id="cfg-card-holder" type="text" placeholder="Ism Familiya"
-                                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Bir martalik (so'm)</label>
-                                <input id="cfg-onetime-price" type="number" min="0" step="1000" value="25000"
-                                    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold">
-                            </div>
-                            <div class="flex flex-col justify-end">
-                                <label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Oylik narx (so'm)</label>
-                                <div class="flex gap-2">
-                                    <input id="cfg-monthly-price" type="number" min="0" step="1000" value="40000"
-                                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold">
-                                    <button type="button" onclick="savePaymentSettings()"
-                                        class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shrink-0">
-                                        Saqlash
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- School Logo Settings Card -->
-                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-4">
-                        <div class="border-b border-slate-200 pb-3">
-                            <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold uppercase">Maktab Identifikatsiyasi</span>
+                            <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold uppercase">Super Admin Sozlamasi</span>
                             <h2 class="text-lg font-bold text-slate-900 mt-1">23-Maktab Logotipini O'rnatish</h2>
-                            <p class="text-xs text-slate-500">Rasm havolasini kiriting yoki qurilmadan rasm tanlang — tizim va PNG hisobotlarda ko'rinadi</p>
+                            <p class="text-xs text-slate-500">Sayt logotipi va tashqi ko'rinishini faqat Super Admin o'zgartira oladi</p>
                         </div>
 
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
@@ -856,9 +845,9 @@
                     <!-- Teachers Management Card -->
                     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
                         <div class="border-b border-slate-200 pb-4">
-                            <span class="px-2.5 py-0.5 rounded bg-blue-100 text-navy-900 text-xs font-bold uppercase">23-Maktab Admin Paneli</span>
-                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Akkauntlari, Obunasi va PIN-kodlari</h2>
-                            <p class="text-xs text-slate-500 mt-0.5">Har bir yangi o'qituvchiga 2 ta bepul urinish beriladi; to'lov qilgach 1 oylik yoki bir martalik obunani tasdiqlang yoki PIN-kodini o'zgartiring</p>
+                            <span class="px-2.5 py-0.5 rounded bg-blue-100 text-navy-900 text-xs font-bold uppercase">23-Maktab Ma'muriyati</span>
+                            <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Akkauntlari va PIN-kodlari</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Maktab admini (direktor / o'rinbosar) o'qituvchilarni ro'yxatga oladi; limit va ruxsatlarni Super Admin boshqaradi</p>
                         </div>
 
                         <!-- Add Teacher Form -->
@@ -890,10 +879,9 @@
                                         <th class="py-3 px-4">№</th>
                                         <th class="py-3 px-4">O'qituvchi F.I.SH.</th>
                                         <th class="py-3 px-4">Fani</th>
-                                        <th class="py-3 px-4">PIN</th>
-                                        <th class="py-3 px-4">Obuna / Bepul</th>
-                                        <th class="py-3 px-4">To'lov izohi</th>
-                                        <th class="py-3 px-4 text-right">Tasdiqlash / Amal</th>
+                                        <th class="py-3 px-4">PIN-kod</th>
+                                        <th class="py-3 px-4">Roli</th>
+                                        <th class="py-3 px-4 text-right">Amal</th>
                                     </tr>
                                 </thead>
                                 <tbody id="teachers-table-body" class="divide-y divide-slate-200"></tbody>
@@ -909,7 +897,7 @@
                     <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
                             <div>
-                                <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Admin Hisobotlari</span>
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold uppercase">Maktab Hisobotlari</span>
                                 <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Saqlagan BSB va CHSB Natijalari</h2>
                                 <p class="text-xs text-slate-500 mt-0.5">Natijalar saqlanganda shu yerda ko'rinadi; ko'rish yoki bazadan o'chirish mumkin</p>
                             </div>
@@ -939,140 +927,73 @@
                     </div>
                 </section>
 
+                <!-- ========================================================= -->
+                <!-- VIEW 6: SUPER ADMIN — LIMIT VA RUXSATLARNI BOSHQARISH      -->
+                <!-- ========================================================= -->
+                <section id="view-superadmin" class="hidden space-y-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold uppercase">
+                                    <i class="fa-solid fa-crown mr-1"></i> Super Admin Boshqaruv Paneli
+                                </span>
+                                <h2 class="text-xl font-bold text-slate-900 mt-1">O'qituvchilar Limiti va To'lov Tasdiqlash</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    O'qituvchi bir martalik yoki oylik to'lov qilgandan so'ng <strong>"To'landi (1 martalik)"</strong> yoki <strong>"To'landi (Oylik)"</strong> tugmasini bosing — o'qituvchi oynasi darhol faollashadi.
+                                </p>
+                            </div>
+                            <button onclick="loadTeachers()" class="px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-bold text-slate-700 self-start sm:self-auto">
+                                <i class="fa-solid fa-rotate mr-1"></i> Ro'yxatni yangilash
+                            </button>
+                        </div>
+
+                        <!-- Super Admin Summary Strip -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-xs font-semibold text-slate-500 uppercase">Jami O'qituvchilar</div>
+                                <div id="sa-total-teachers" class="text-2xl font-extrabold text-slate-900 mt-1">0 nafar</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <div class="text-xs font-semibold text-emerald-700 uppercase">Faol Ruxsatga Ega</div>
+                                <div id="sa-active-teachers" class="text-2xl font-extrabold text-emerald-800 mt-1">0 nafar</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                                <div class="text-xs font-semibold text-amber-800 uppercase">Limiti Tugagan / Kutilmoqda</div>
+                                <div id="sa-locked-teachers" class="text-2xl font-extrabold text-amber-900 mt-1">0 nafar</div>
+                            </div>
+                        </div>
+
+                        <!-- Teachers Limit & Approval Table -->
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead class="bg-slate-100 text-slate-700 text-xs uppercase border-b border-slate-200">
+                                    <tr>
+                                        <th class="py-3 px-4">№</th>
+                                        <th class="py-3 px-4">O'qituvchi F.I.SH.</th>
+                                        <th class="py-3 px-4">Fani</th>
+                                        <th class="py-3 px-4">Tarif / Holat</th>
+                                        <th class="py-3 px-4">Qolgan Limit</th>
+                                        <th class="py-3 px-4 text-right">To'lovni Tasdiqlash</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="superadmin-teachers-tbody" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
             </main>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- 3. PIN-KODNI O'ZGARTIRISH OYNASI (ADMIN VA O'QITUVCHILAR UCHUN)     -->
-    <!-- ===================================================================== -->
-    <div id="change-pin-modal" class="hidden fixed inset-0 z-[130] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white max-w-md w-full rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div>
-                    <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-blue-100 text-navy-900">Xavfsizlik</span>
-                    <h3 id="change-pin-title" class="text-lg font-extrabold text-slate-900 mt-1">PIN-kodni o'zgartirish</h3>
-                </div>
-                <button type="button" onclick="closeChangePinModal()" class="text-slate-400 hover:text-slate-700 p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
-            </div>
-
-            <p id="change-pin-subtitle" class="text-xs text-slate-500">Kirishda ishlatiladigan 4 xonali yangi PIN-kodni kiriting</p>
-
-            <div class="space-y-3">
-                <div id="current-pin-wrapper">
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Joriy 4 xonali PIN-kod *</label>
-                    <input id="current-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
-                        class="w-full text-center text-xl tracking-[0.55em] font-extrabold py-2.5 px-4 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Yangi 4 xonali PIN-kod *</label>
-                    <input id="new-pin-input" type="text" inputmode="numeric" maxlength="4" placeholder="1234"
-                        class="w-full text-center text-xl tracking-[0.55em] font-extrabold py-2.5 px-4 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 focus:outline-none">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Yangi PIN-kodni tasdiqlang *</label>
-                    <input id="confirm-pin-input" type="text" inputmode="numeric" maxlength="4" placeholder="1234"
-                        onkeydown="if(event.key==='Enter') saveChangedPin()"
-                        class="w-full text-center text-xl tracking-[0.55em] font-extrabold py-2.5 px-4 rounded-xl bg-slate-50 border border-slate-300 focus:bg-white focus:border-navy-900 focus:outline-none">
-                </div>
-            </div>
-
-            <div class="flex gap-2 pt-2">
-                <button type="button" onclick="closeChangePinModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50">
-                    Bekor qilish
-                </button>
-                <button id="btn-save-pin" type="button" onclick="saveChangedPin()"
-                    class="flex-1 py-2.5 bg-navy-900 hover:bg-navy-800 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition">
-                    PIN-kodni saqlash
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 4. TO'LOV OYNASI (PAYWALL MODAL — CLICK / PAYME KARTA ORQALI)      -->
-    <!-- ===================================================================== -->
-    <div id="payment-modal" class="hidden fixed inset-0 z-[120] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white max-w-md w-full rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <div>
-                    <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-800">Obuna va To'lov</span>
-                    <h3 class="text-lg font-extrabold text-slate-900 mt-1">Tizimdan foydalanish uchun to'lov</h3>
-                </div>
-                <button type="button" onclick="closePaymentModalOrLogout()" class="text-slate-400 hover:text-slate-700 p-1">
-                    <i class="fa-solid fa-xmark text-xl"></i>
-                </button>
-            </div>
-
-            <p id="paywall-reason" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                2 martalik bepul foydalanish imkoniyatingiz yakunlandi. Davom etish uchun Click yoki Payme ilovasi orqali quyidagi karta raqamiga bir martalik yoki oylik to'lov qiling.
-            </p>
-
-            <!-- Tarif tanlash -->
-            <div class="grid grid-cols-2 gap-3">
-                <label class="cursor-pointer border-2 border-slate-200 has-[:checked]:border-navy-900 has-[:checked]:bg-blue-50/50 rounded-xl p-3 transition">
-                    <input type="radio" name="pay-plan" value="onetime" class="sr-only">
-                    <div class="text-xs font-bold text-slate-700">Bir martalik</div>
-                    <div id="price-onetime-label" class="text-base font-extrabold text-navy-900 mt-0.5">25 000 so'm</div>
-                    <div class="text-[11px] text-slate-500">Cheksiz foydalanish</div>
-                </label>
-
-                <label class="cursor-pointer border-2 border-navy-900 bg-blue-50/50 rounded-xl p-3 transition">
-                    <input type="radio" name="pay-plan" value="monthly" checked class="sr-only">
-                    <div class="text-xs font-bold text-slate-700">Oylik abonent</div>
-                    <div id="price-monthly-label" class="text-base font-extrabold text-navy-900 mt-0.5">40 000 so'm</div>
-                    <div class="text-[11px] text-slate-500">30 kun davomida</div>
-                </label>
-            </div>
-
-            <!-- Karta ma'lumotlari -->
-            <div class="bg-slate-900 text-white rounded-xl p-4 space-y-1.5">
-                <div class="text-[11px] uppercase tracking-wider text-slate-400">Karta raqami (Click / Payme ilovasidan o'tkazing)</div>
-                <div class="flex items-center justify-between gap-2">
-                    <span id="paywall-card-number" class="font-mono text-lg sm:text-xl font-extrabold tracking-wider text-amber-300">8600 0000 0000 0000</span>
-                    <button type="button" onclick="copyPaymentCard()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">
-                        Nusxa
-                    </button>
-                </div>
-                <div id="paywall-card-holder" class="text-xs text-slate-300">Karta egasi: Admin</div>
-            </div>
-
-            <!-- O'tkazma izohi -->
-            <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">To'lovchi ismi yoki chek izohi</label>
-                <input id="payment-note-input" type="text" placeholder="Masalan: Click orqali o'tkazdim"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-navy-900 focus:outline-none">
-            </div>
-
-            <div id="paywall-pending-banner" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
-                To'lov so'rovingiz adminga yuborilgan. Admin tasdiqlagach obuna faollashadi.
-            </div>
-
-            <div class="flex gap-2">
-                <button type="button" onclick="logoutUser()" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs sm:text-sm hover:bg-slate-50">
-                    Chiqish
-                </button>
-                <button id="btn-submit-payment" type="button" onclick="submitTeacherPayment()"
-                    class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs sm:text-sm shadow-md transition">
-                    To'lov qildim — Adminga yuborish
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT SUPABASE & RESILIENT FALLBACK LOGIC                      -->
+    <!-- JAVASCRIPT SUPABASE & APPLICATION LOGIC                             -->
     <!-- ===================================================================== -->
     <script>
+        // 1. SUPABASE SOZLAMALARI
         const SUPABASE_URL = 'https://pdrzajtiohaopmpkbisv.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_qvJRZlYqSOqxqjskQ94XyQ_ML7K3qEP';
-        const db = (window.supabase && typeof window.supabase.createClient === 'function')
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-            : null;
+        const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         const DEFAULT_SUBJECTS = [
             "Matematika",
@@ -1087,70 +1008,19 @@
             "Rus tili"
         ];
 
-        const LOCAL_KEYS = {
-            users: 'maktab23_local_users_v1',
-            news: 'maktab23_local_news_v1',
-            classes: 'maktab23_local_classes_v1',
-            assessments: 'maktab23_local_assessments_v1',
-            payment: 'maktab23_local_payment_v1',
-            logo: 'maktab23_logo_url',
-            subjects: 'maktab23_subjects'
-        };
-
         let currentUser = null;
-        let pinTargetUser = null;
         let allUsers = [];
         let allNews = [];
         let allClasses = [];
         let allAssessments = [];
         let subjectsList = [...DEFAULT_SUBJECTS];
         let schoolLogoUrl = '';
-        let paymentSettings = {
-            id: 'main',
-            card_number: '8600 0000 0000 0000',
-            card_holder: 'Admin',
-            onetime_price: 25000,
-            monthly_price: 40000
-        };
         let selectedClassId = null;
         let currentAssessmentData = { qCount: 5, examMax: 50, scores: {} };
         let deferredInstallPrompt = null;
 
-        function readLocalJson(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch (_) {
-                return fallback;
-            }
-        }
-
-        function writeLocalJson(key, value) {
-            try {
-                localStorage.setItem(key, JSON.stringify(value));
-            } catch (_) {}
-        }
-
-        function isPermissionOrTableError(error) {
-            if (!error) return false;
-            const msg = String(error.message || error.details || '').toLowerCase();
-            return msg.includes('permission denied') ||
-                   msg.includes('does not exist') ||
-                   msg.includes('schema cache') ||
-                   msg.includes('row-level security');
-        }
-
-        function setConnectionBadge(isOnlineSynced) {
-            const badge = document.getElementById('db-connection-badge');
-            if (!badge) return;
-            if (isOnlineSynced) {
-                badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Supabase faol`;
-            } else {
-                badge.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mahalliy saqlash faol`;
-            }
-        }
+        // Bir martalik saqlash + PNG yuklab olish juftligini kuzatish (1 marta kamayishi uchun)
+        let consumedCycleKeys = new Set();
 
         window.addEventListener('DOMContentLoaded', async () => {
             updateClassPreview();
@@ -1160,27 +1030,13 @@
         async function loadPublicLoginData() {
             await loadSchoolLogo();
             await loadSubjects();
-            await loadPaymentSettings();
-            const localUsers = readLocalJson(LOCAL_KEYS.users, []);
-            let mergedNames = new Map();
-            localUsers.forEach(u => mergedNames.set(`${u.full_name}|${u.subject || u.role}`, u));
-
             try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_users').select('id, full_name, subject, role, pin, free_uses_left, subscription_status, plan_type, subscription_expires_at, payment_note').order('created_at', { ascending: true });
-                    if (!error && Array.isArray(data)) {
-                        data.forEach(u => mergedNames.set(`${u.full_name}|${u.subject || u.role}`, u));
-                        writeLocalJson(LOCAL_KEYS.users, Array.from(mergedNames.values()));
-                    }
+                const { data } = await db.from('maktab_users').select('id, full_name, subject, role').order('created_at', { ascending: true });
+                if (Array.isArray(data)) {
+                    const dl = document.getElementById('registered-users-datalist');
+                    dl.innerHTML = data.map(u => `<option value="${u.full_name}">${u.subject || u.role}</option>`).join('');
                 }
             } catch (_) {}
-
-            const dl = document.getElementById('registered-users-datalist');
-            if (dl) {
-                dl.innerHTML = Array.from(mergedNames.values())
-                    .map(u => `<option value="${u.full_name}">${u.subject || u.role}</option>`)
-                    .join('');
-            }
         }
 
         // 2. PWA SERVICE WORKER & INSTALL PROMPT
@@ -1216,7 +1072,6 @@
 
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
-            if (!container) return;
             const toast = document.createElement('div');
             const colors = {
                 success: 'bg-emerald-800 text-white border-emerald-600',
@@ -1230,374 +1085,130 @@
             setTimeout(() => toast.remove(), 3500);
         }
 
-        // 3. TO'LOV KARTASI, NARXLAR VA OBUNA MANTIQI
-        async function loadPaymentSettings() {
-            const localPay = readLocalJson(LOCAL_KEYS.payment, null);
-            if (localPay) {
-                paymentSettings = { ...paymentSettings, ...localPay };
+        // 3. SUPER ADMIN LIMIT & ACCESS HELPERS
+        function getUserQuota(user) {
+            if (!user) return { plan: 'none', remaining: 0, unlimited: false, active: false };
+            if (user.role === 'super_admin' || user.role === 'admin') {
+                return { plan: 'unlimited', remaining: 999999, unlimited: true, active: true };
             }
-            try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_settings').select('*').eq('id', 'main').limit(1);
-                    if (!error && data && data.length > 0) {
-                        paymentSettings = { ...paymentSettings, ...data[0] };
-                        writeLocalJson(LOCAL_KEYS.payment, paymentSettings);
-                        setConnectionBadge(true);
-                    } else if (error && isPermissionOrTableError(error)) {
-                        setConnectionBadge(false);
-                    }
+            // DB ustunlari: usage_limit (int), plan_type ('single' | 'monthly' | 'none'), plan_expires_at (iso)
+            const plan = user.plan_type || 'none';
+            const remaining = typeof user.usage_limit === 'number' ? user.usage_limit : (user.usage_limit !== undefined && user.usage_limit !== null ? Number(user.usage_limit) : 0);
+
+            if (plan === 'monthly') {
+                if (user.plan_expires_at) {
+                    const isExpired = new Date(user.plan_expires_at).getTime() < Date.now();
+                    if (isExpired) return { plan: 'monthly_expired', remaining: 0, unlimited: false, active: false };
                 }
-            } catch (_) {}
-            fillPaymentSettingsInputs();
-        }
+                return { plan: 'monthly', remaining: remaining > 0 ? remaining : 9999, unlimited: true, active: true };
+            }
 
-        function fillPaymentSettingsInputs() {
-            const numEl = document.getElementById('cfg-card-number');
-            const holderEl = document.getElementById('cfg-card-holder');
-            const oneEl = document.getElementById('cfg-onetime-price');
-            const monEl = document.getElementById('cfg-monthly-price');
-            if (numEl) numEl.value = paymentSettings.card_number || '';
-            if (holderEl) holderEl.value = paymentSettings.card_holder || '';
-            if (oneEl) oneEl.value = paymentSettings.onetime_price ?? 25000;
-            if (monEl) monEl.value = paymentSettings.monthly_price ?? 40000;
-        }
-
-        async function savePaymentSettings() {
-            const card_number = document.getElementById('cfg-card-number').value.trim();
-            const card_holder = document.getElementById('cfg-card-holder').value.trim();
-            const onetime_price = parseInt(document.getElementById('cfg-onetime-price').value, 10) || 0;
-            const monthly_price = parseInt(document.getElementById('cfg-monthly-price').value, 10) || 0;
-
-            if (!card_number) return showToast("Karta raqamini kiriting!", "warning");
-
-            const payload = {
-                id: 'main',
-                card_number,
-                card_holder,
-                onetime_price,
-                monthly_price,
-                updated_at: new Date().toISOString()
+            // Bir martalik yoki sonli limit: remaining > 0 bo'lsa ochiq
+            return {
+                plan,
+                remaining: Math.max(0, remaining),
+                unlimited: false,
+                active: remaining > 0
             };
-
-            paymentSettings = { ...paymentSettings, ...payload };
-            writeLocalJson(LOCAL_KEYS.payment, paymentSettings);
-
-            if (!db) {
-                setConnectionBadge(false);
-                return showToast("Karta raqami va narxlar saqlandi!", "success");
-            }
-
-            const { error } = await db.from('maktab_settings').upsert(payload);
-            if (error) {
-                if (isPermissionOrTableError(error)) {
-                    setConnectionBadge(false);
-                    return showToast("Karta va narxlar brauzer bazasida saqlandi (Supabase RLS/GRANT hali yopiq).", "warning");
-                }
-                return showToast("Saqlashda xato: " + error.message, "error");
-            }
-
-            setConnectionBadge(true);
-            showToast("Karta raqami va narxlar Supabase'da saqlandi!", "success");
         }
 
-        function hasActivePaidPlan(user) {
-            if (!user || user.role === 'admin') return true;
-            if (user.subscription_status !== 'active') return false;
-            if (user.plan_type === 'onetime') return true;
-            if (user.plan_type === 'monthly') {
-                if (!user.subscription_expires_at) return false;
-                return new Date(user.subscription_expires_at) > new Date();
-            }
-            return false;
-        }
+        function updateUserLimitIndicators() {
+            const sideBadge = document.getElementById('sidebar-limit-badge');
+            const headerPill = document.getElementById('header-limit-pill');
+            const headerText = document.getElementById('header-limit-text');
+            const lockedBanner = document.getElementById('teacher-locked-banner');
+            const mainViewport = document.getElementById('main-viewport');
 
-        function updateSubscriptionStatusUI() {
-            if (!currentUser) return;
-            const payBtn = document.getElementById('sidebar-pay-btn');
-            const badge = document.getElementById('sidebar-sub-badge');
-
-            if (currentUser.role === 'admin') {
-                payBtn?.classList.add('hidden');
-                if (badge) {
-                    badge.textContent = 'Admin';
-                    badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-semibold shrink-0';
-                }
+            if (!currentUser || currentUser.role === 'admin' || currentUser.role === 'super_admin') {
+                sideBadge.classList.add('hidden');
+                headerPill.classList.add('hidden');
+                lockedBanner.classList.add('hidden');
+                mainViewport.classList.remove('hidden');
                 return;
             }
 
-            payBtn?.classList.remove('hidden');
+            const quota = getUserQuota(currentUser);
+            sideBadge.classList.remove('hidden');
+            headerPill.classList.remove('hidden');
+            headerPill.classList.add('inline-flex');
 
-            if (hasActivePaidPlan(currentUser)) {
-                if (badge) {
-                    badge.textContent = currentUser.plan_type === 'onetime' ? '1-martalik' : 'Oylik faol';
-                    badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-semibold shrink-0';
-                }
-                return;
-            }
-
-            if (currentUser.subscription_status === 'pending') {
-                if (badge) {
-                    badge.textContent = 'Kutilmoqda';
-                    badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-semibold shrink-0';
-                }
-                return;
-            }
-
-            const left = Math.max(0, Number(currentUser.free_uses_left ?? 2));
-            if (badge) {
-                badge.textContent = `Bepul: ${left}/2`;
-                badge.className = left > 0
-                    ? 'px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 font-semibold shrink-0'
-                    : 'px-2 py-0.5 rounded bg-red-500/20 text-red-200 font-semibold shrink-0';
-            }
-        }
-
-        function openPaymentModal(customReason) {
-            document.getElementById('paywall-card-number').textContent = paymentSettings.card_number || '8600 0000 0000 0000';
-            document.getElementById('paywall-card-holder').textContent = `Karta egasi: ${paymentSettings.card_holder || 'Admin'}`;
-            document.getElementById('price-onetime-label').textContent = `${Number(paymentSettings.onetime_price ?? 25000).toLocaleString('uz-UZ')} so'm`;
-            document.getElementById('price-monthly-label').textContent = `${Number(paymentSettings.monthly_price ?? 40000).toLocaleString('uz-UZ')} so'm`;
-
-            if (customReason) {
-                document.getElementById('paywall-reason').textContent = customReason;
+            if (quota.unlimited && quota.active) {
+                sideBadge.textContent = "Oylik (Cheksiz)";
+                headerText.textContent = "Oylik ruxsat faol";
             } else {
-                const left = Math.max(0, Number(currentUser?.free_uses_left ?? 0));
-                document.getElementById('paywall-reason').textContent = left > 0
-                    ? `Sizda ${left} ta bepul urinish mavjud. Istasangiz hozir bir martalik yoki oylik to'lov yuborishingiz mumkin.`
-                    : `2 martalik bepul foydalanish imkoniyatingiz yakunlandi. Davom etish uchun Click yoki Payme ilovasi orqali quyidagi karta raqamiga to'lov qiling.`;
+                sideBadge.textContent = `Limit: ${quota.remaining}`;
+                headerText.textContent = `Qolgan limit: ${quota.remaining} ta`;
             }
 
-            const isPending = currentUser && currentUser.subscription_status === 'pending';
-            document.getElementById('paywall-pending-banner').classList.toggle('hidden', !isPending);
-            document.getElementById('btn-submit-payment').disabled = Boolean(isPending);
-            document.getElementById('payment-modal').classList.remove('hidden');
-        }
-
-        function closePaymentModalOrLogout() {
-            if (!currentUser || currentUser.role === 'admin') {
-                document.getElementById('payment-modal').classList.add('hidden');
-                return;
-            }
-            const left = Number(currentUser.free_uses_left ?? 0);
-            if (hasActivePaidPlan(currentUser) || left > 0) {
-                document.getElementById('payment-modal').classList.add('hidden');
+            if (!quota.active) {
+                lockedBanner.classList.remove('hidden');
+                mainViewport.classList.add('hidden');
             } else {
-                logoutUser();
+                lockedBanner.classList.add('hidden');
+                mainViewport.classList.remove('hidden');
             }
         }
 
-        function copyPaymentCard() {
-            const cleanCard = (paymentSettings.card_number || '').replace(/\s+/g, '');
-            navigator.clipboard?.writeText(cleanCard);
-            showToast("Karta raqami nusxalandi!", "info");
-        }
-
-        async function persistUserRecord(userObj) {
-            allUsers = allUsers.map(u => String(u.id) === String(userObj.id) ? { ...u, ...userObj } : u);
-            if (!allUsers.some(u => String(u.id) === String(userObj.id))) {
-                allUsers.push(userObj);
-            }
-            writeLocalJson(LOCAL_KEYS.users, allUsers);
-
-            if (!db) return { ok: true, localOnly: true };
-            const { error } = await db.from('maktab_users').update(userObj).eq('id', userObj.id);
-            if (error) {
-                if (isPermissionOrTableError(error)) return { ok: true, localOnly: true };
-                return { ok: false, error: error.message };
-            }
-            return { ok: true, localOnly: false };
-        }
-
-        async function submitTeacherPayment() {
+        async function refreshCurrentUserAccess() {
             if (!currentUser) return;
-            const planEl = document.querySelector('input[name="pay-plan"]:checked');
-            const selectedPlan = planEl ? planEl.value : 'monthly';
-            const noteText = document.getElementById('payment-note-input').value.trim();
-            const planLabel = selectedPlan === 'monthly' ? 'Oylik' : 'Bir martalik';
-            const fullNote = `${planLabel}: ${noteText || 'Click/Payme to\'lov yuborildi'}`;
-
-            currentUser.plan_type = selectedPlan;
-            currentUser.subscription_status = 'pending';
-            currentUser.payment_note = fullNote;
-
-            const res = await persistUserRecord({
-                plan_type: selectedPlan,
-                subscription_status: 'pending',
-                payment_note: fullNote,
-                id: currentUser.id
-            });
-
-            if (!res.ok) return showToast("Xato: " + res.error, "error");
-
-            updateSubscriptionStatusUI();
-            document.getElementById('paywall-pending-banner').classList.remove('hidden');
-            document.getElementById('btn-submit-payment').disabled = true;
-            showToast("To'lov haqida ma'lumot adminga yuborildi!", "success");
+            const { data } = await db.from('maktab_users').select('*').eq('id', currentUser.id).limit(1);
+            if (data && data.length > 0) {
+                currentUser = { ...currentUser, ...data[0] };
+                updateUserLimitIndicators();
+                const quota = getUserQuota(currentUser);
+                if (quota.active) {
+                    showToast("Ruxsat faollashtirilgan! Saytdan foydalanishingiz mumkin.", "success");
+                } else {
+                    showToast("Hali ruxsat tasdiqlanmagan. Super Admin tasdiqlashini kuting.", "warning");
+                }
+            }
         }
 
-        async function consumeUsageOrBlock() {
-            if (!currentUser || currentUser.role === 'admin') return true;
-
-            if (hasActivePaidPlan(currentUser)) {
-                return true;
-            }
-
-            if (currentUser.subscription_status === 'active' && currentUser.plan_type === 'monthly') {
-                currentUser.subscription_status = 'expired';
-                await persistUserRecord({ id: currentUser.id, subscription_status: 'expired' });
-                updateSubscriptionStatusUI();
-                openPaymentModal("Oylik obuna muddatingiz tugadi. Davom etish uchun qayta to'lov qiling.");
+        // 1 marta saqlash + 1 marta rasm chiqarish = 1 ta limit kamayishi
+        async function consumeOneCycleLimitIfNeeded(cycleKey) {
+            if (!currentUser || currentUser.role === 'admin' || currentUser.role === 'super_admin') return true;
+            const quota = getUserQuota(currentUser);
+            if (!quota.active) {
+                updateUserLimitIndicators();
                 return false;
             }
+            if (quota.unlimited) return true;
 
-            const left = Number(currentUser.free_uses_left ?? 2);
-            if (left > 0) {
-                const nextLeft = left - 1;
-                currentUser.free_uses_left = nextLeft;
-                await persistUserRecord({ id: currentUser.id, free_uses_left: nextLeft });
-                updateSubscriptionStatusUI();
-                showToast(`Bepul urinish ishlatildi. Qolgan bepul urinishlar: ${nextLeft} ta`, "info");
+            // Agar shu sessiyada ushbu tahlil (class+subject+type+num) uchun limit allaqachon yechilgan bo'lsa, qayta yechmaymiz!
+            if (consumedCycleKeys.has(cycleKey)) {
                 return true;
             }
 
-            updateSubscriptionStatusUI();
-            openPaymentModal("2 martalik bepul foydalanish imkoniyatingiz tugadi. Bir martalik yoki oylik to'lov qiling.");
-            return false;
+            const nextLimit = Math.max(0, quota.remaining - 1);
+            const nextPlan = nextLimit === 0 ? 'none' : (currentUser.plan_type || 'single');
+
+            const { error } = await db
+                .from('maktab_users')
+                .update({ usage_limit: nextLimit, plan_type: nextPlan })
+                .eq('id', currentUser.id);
+
+            if (!error) {
+                consumedCycleKeys.add(cycleKey);
+                currentUser.usage_limit = nextLimit;
+                currentUser.plan_type = nextPlan;
+                // Eslatma: oxirgi (1-dan 0-ga tushgan) rasm yuklab olish tugashi uchun bannerni darhol yopmaymiz, lekin badge yangilanadi
+                document.getElementById('sidebar-limit-badge').textContent = `Limit: ${nextLimit}`;
+                document.getElementById('header-limit-text').textContent = `Qolgan limit: ${nextLimit} ta`;
+            }
+            return true;
         }
 
-        async function approveTeacherSub(userId, mode) {
-            const updates = mode === 'monthly'
-                ? {
-                    subscription_status: 'active',
-                    plan_type: 'monthly',
-                    subscription_expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString()
-                }
-                : {
-                    subscription_status: 'active',
-                    plan_type: 'onetime',
-                    subscription_expires_at: null
-                };
-
-            allUsers = allUsers.map(u => String(u.id) === String(userId) ? { ...u, ...updates } : u);
-            writeLocalJson(LOCAL_KEYS.users, allUsers);
-
-            if (db) {
-                const { error } = await db.from('maktab_users').update(updates).eq('id', userId);
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("Xato: " + error.message, "error");
-                }
-            }
-
-            renderTeachersTable();
-            showToast(mode === 'monthly' ? "1 oylik obuna faollashtirildi!" : "Bir martalik obuna faollashtirildi!", "success");
-        }
-
-        // 4. PIN-KODNI O'ZGARTIRISH (O'ZI YOKI ADMIN BOSHQARUVI)
-        function openChangePinModal(targetUser = null) {
-            const target = targetUser || currentUser;
-            if (!target) return;
-
-            pinTargetUser = target;
-            const isSelf = String(target.id) === String(currentUser.id);
-            const isAdminEditingOther = currentUser.role === 'admin' && !isSelf;
-
-            document.getElementById('change-pin-title').textContent = isAdminEditingOther
-                ? `${target.full_name} uchun yangi PIN-kod`
-                : `PIN-kodni o'zgartirish (${target.full_name})`;
-
-            document.getElementById('change-pin-subtitle').textContent = isAdminEditingOther
-                ? `O'qituvchi keyingi safar shu 4 xonali PIN-kod bilan tizimga kiradi`
-                : `Joriy PIN-kodingizni va yangi 4 xonali PIN-kodni kiriting`;
-
-            const curWrap = document.getElementById('current-pin-wrapper');
-            curWrap.classList.toggle('hidden', isAdminEditingOther);
-
-            document.getElementById('current-pin-input').value = '';
-            document.getElementById('new-pin-input').value = '';
-            document.getElementById('confirm-pin-input').value = '';
-            document.getElementById('change-pin-modal').classList.remove('hidden');
-        }
-
-        function closeChangePinModal() {
-            pinTargetUser = null;
-            document.getElementById('change-pin-modal').classList.add('hidden');
-        }
-
-        async function saveChangedPin() {
-            if (!pinTargetUser || !currentUser) return;
-
-            const isSelf = String(pinTargetUser.id) === String(currentUser.id);
-            const isAdminEditingOther = currentUser.role === 'admin' && !isSelf;
-
-            const currentPinVal = document.getElementById('current-pin-input').value.trim();
-            const newPinVal = document.getElementById('new-pin-input').value.trim();
-            const confirmPinVal = document.getElementById('confirm-pin-input').value.trim();
-
-            if (!isAdminEditingOther) {
-                if (currentPinVal !== String(pinTargetUser.pin)) {
-                    return showToast("Joriy PIN-kod noto'g'ri kiritildi!", "error");
-                }
-            }
-
-            if (!/^\d{4}$/.test(newPinVal)) {
-                return showToast("Yangi PIN-kod roppa-rosa 4 ta raqamdan iborat bo'lishi kerak!", "warning");
-            }
-
-            if (newPinVal !== confirmPinVal) {
-                return showToast("Yangi PIN-kod va tasdiqlash kodi bir xil emas!", "error");
-            }
-
-            const pinTakenByOther = allUsers.some(u =>
-                String(u.id) !== String(pinTargetUser.id) && String(u.pin) === newPinVal
-            );
-            if (pinTakenByOther) {
-                return showToast("Bu PIN-kod boshqa foydalanuvchida band! Boshqa PIN tanlang.", "error");
-            }
-
-            const btn = document.getElementById('btn-save-pin');
-            btn.disabled = true;
-
-            allUsers = allUsers.map(u => String(u.id) === String(pinTargetUser.id) ? { ...u, pin: newPinVal } : u);
-            writeLocalJson(LOCAL_KEYS.users, allUsers);
-
-            if (isSelf) {
-                currentUser.pin = newPinVal;
-            }
-
-            let savedInCloud = false;
-            if (db) {
-                const { error } = await db.from('maktab_users').update({ pin: newPinVal }).eq('id', pinTargetUser.id);
-                if (!error) {
-                    savedInCloud = true;
-                } else if (!isPermissionOrTableError(error)) {
-                    btn.disabled = false;
-                    return showToast("PIN-kodni saqlashda xato: " + error.message, "error");
-                }
-            }
-
-            btn.disabled = false;
-            closeChangePinModal();
-            renderTeachersTable();
-            showToast(
-                savedInCloud
-                    ? `${pinTargetUser.full_name} uchun PIN-kod yangilandi!`
-                    : `${pinTargetUser.full_name} uchun PIN-kod yangilandi (mahalliy saqlandi).`,
-                "success"
-            );
-        }
-
-        // 5. MAKTAB LOGOTIPI
+        // 4. MAKTAB LOGOTIPI (FAQAT SUPER ADMIN O'ZGARTIRADI)
         async function loadSchoolLogo() {
-            schoolLogoUrl = localStorage.getItem(LOCAL_KEYS.logo) || '';
             try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_settings').select('logo_url').eq('id', 'school_23').limit(1);
-                    if (!error && data && data.length > 0 && data[0].logo_url) {
-                        schoolLogoUrl = data[0].logo_url;
-                        localStorage.setItem(LOCAL_KEYS.logo, schoolLogoUrl);
-                    }
+                const { data } = await db.from('maktab_settings').select('logo_url').eq('id', 'school_23').limit(1);
+                if (data && data.length > 0 && data[0].logo_url) {
+                    schoolLogoUrl = data[0].logo_url;
                 }
             } catch (_) {}
+            if (!schoolLogoUrl) {
+                schoolLogoUrl = localStorage.getItem('maktab23_logo_url') || '';
+            }
             applySchoolLogoUI();
         }
 
@@ -1619,6 +1230,9 @@
         }
 
         function handleLogoFileUpload(e) {
+            if (currentUser?.role !== 'super_admin') {
+                return showToast("Sayt logotipini faqat Super Admin o'zgartira oladi!", "error");
+            }
             const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
@@ -1631,39 +1245,39 @@
         }
 
         async function saveSchoolLogo() {
+            if (currentUser?.role !== 'super_admin') {
+                return showToast("Sayt sozlamalarini faqat Super Admin o'zgartira oladi!", "error");
+            }
             const inputVal = document.getElementById('school-logo-url-input').value.trim();
             if (inputVal) schoolLogoUrl = inputVal;
-            localStorage.setItem(LOCAL_KEYS.logo, schoolLogoUrl || '');
+            localStorage.setItem('maktab23_logo_url', schoolLogoUrl || '');
 
-            if (db) {
-                try {
-                    await db.from('maktab_settings').upsert({
-                        id: 'school_23',
-                        logo_url: schoolLogoUrl || '',
-                        updated_at: new Date().toISOString()
-                    });
-                } catch (_) {}
-            }
+            try {
+                await db.from('maktab_settings').upsert({
+                    id: 'school_23',
+                    logo_url: schoolLogoUrl || '',
+                    updated_at: new Date().toISOString()
+                });
+            } catch (_) {}
 
             applySchoolLogoUI();
             showToast("23-Maktab logotipi saqlandi!", "success");
         }
 
-        // 6. FANLAR RO'YXATI (LOGIN VA TAHLILDA)
+        // 5. FANLAR RO'YXATI (LOGIN VA TAHLILDA)
         async function loadSubjects() {
-            const localSubs = readLocalJson(LOCAL_KEYS.subjects, []);
-            subjectsList = Array.from(new Set([...DEFAULT_SUBJECTS, ...(Array.isArray(localSubs) ? localSubs : [])]));
-
             try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_subjects').select('name').order('id', { ascending: true });
-                    if (!error && Array.isArray(data) && data.length > 0) {
-                        subjectsList = Array.from(new Set([...subjectsList, ...data.map(d => d.name)]));
-                        writeLocalJson(LOCAL_KEYS.subjects, subjectsList);
-                    }
+                const { data } = await db.from('maktab_subjects').select('name').order('id', { ascending: true });
+                if (Array.isArray(data) && data.length > 0) {
+                    const merged = new Set([...DEFAULT_SUBJECTS, ...data.map(d => d.name)]);
+                    subjectsList = Array.from(merged);
                 }
             } catch (_) {}
 
+            const localSubs = JSON.parse(localStorage.getItem('maktab23_subjects') || '[]');
+            if (Array.isArray(localSubs) && localSubs.length > 0) {
+                subjectsList = Array.from(new Set([...subjectsList, ...localSubs]));
+            }
             populateSubjectSelects();
         }
 
@@ -1702,10 +1316,10 @@
 
             if (!subjectsList.includes(name)) {
                 subjectsList.push(name);
-                writeLocalJson(LOCAL_KEYS.subjects, subjectsList);
-                if (db) {
-                    try { await db.from('maktab_subjects').insert([{ name }]); } catch (_) {}
-                }
+                localStorage.setItem('maktab23_subjects', JSON.stringify(subjectsList));
+                try {
+                    await db.from('maktab_subjects').insert([{ name }]);
+                } catch (_) {}
             }
 
             populateSubjectSelects();
@@ -1730,10 +1344,10 @@
 
             if (!subjectsList.includes(name)) {
                 subjectsList.push(name);
-                writeLocalJson(LOCAL_KEYS.subjects, subjectsList);
-                if (db) {
-                    try { await db.from('maktab_subjects').insert([{ name }]); } catch (_) {}
-                }
+                localStorage.setItem('maktab23_subjects', JSON.stringify(subjectsList));
+                try {
+                    await db.from('maktab_subjects').insert([{ name }]);
+                } catch (_) {}
             }
 
             populateSubjectSelects();
@@ -1744,7 +1358,7 @@
             showToast(`"${name}" fani qo'shildi!`, "success");
         }
 
-        // 7. KIRISH (ISM-FAMILYA + FAN + PIN)
+        // 6. KIRISH (ISM-FAMILYA + FAN + PIN)
         async function handlePinLogin() {
             const enteredName = document.getElementById('login-fullname-input').value.trim();
             const enteredSubject = document.getElementById('login-subject-select').value.trim();
@@ -1772,39 +1386,28 @@
             btn.disabled = true;
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Tekshirilmoqda...';
 
-            let matchedUsers = [];
-            let dbError = null;
-
-            if (db) {
-                const { data, error } = await db.from('maktab_users').select('*').eq('pin', pin);
-                if (error) {
-                    dbError = error;
-                } else if (Array.isArray(data)) {
-                    matchedUsers = data;
-                }
-            }
-
-            if (matchedUsers.length === 0) {
-                const localUsers = readLocalJson(LOCAL_KEYS.users, []);
-                matchedUsers = localUsers.filter(u => String(u.pin) === pin);
-            }
+            const { data, error } = await db
+                .from('maktab_users')
+                .select('*')
+                .eq('pin', pin)
+                .limit(1);
 
             btn.disabled = false;
             btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Tizimga kirish';
 
-            if (matchedUsers.length === 0 && dbError && !isPermissionOrTableError(dbError)) {
-                errEl.textContent = "Baza bilan ulanish xatosi: " + dbError.message;
+            if (error) {
+                errEl.textContent = "Baza bilan ulanish xatosi: " + error.message;
                 errEl.classList.remove('hidden');
                 return;
             }
 
-            if (matchedUsers.length === 0) {
+            if (!data || data.length === 0) {
                 errEl.textContent = "PIN-kod noto'g'ri! Admin bilan bog'laning.";
                 errEl.classList.remove('hidden');
                 return;
             }
 
-            const dbUser = matchedUsers.find(u => u.full_name.trim().toLowerCase() === enteredName.toLowerCase()) || matchedUsers[0];
+            const dbUser = data[0];
             const nameMatches = dbUser.full_name.trim().toLowerCase() === enteredName.toLowerCase();
             if (!nameMatches) {
                 errEl.textContent = `Ushbu PIN-kod "${dbUser.full_name}" profiliga tegishli. Ism-familiyani to'g'ri kiriting!`;
@@ -1812,7 +1415,8 @@
                 return;
             }
 
-            if (dbUser.role !== 'admin' && dbUser.subject && dbUser.subject.trim().toLowerCase() !== enteredSubject.toLowerCase()) {
+            const isPrivileged = dbUser.role === 'admin' || dbUser.role === 'super_admin';
+            if (!isPrivileged && dbUser.subject && dbUser.subject.trim().toLowerCase() !== enteredSubject.toLowerCase()) {
                 errEl.textContent = `Sizning profilingiz "${dbUser.subject}" fani bo'yicha biriktirilgan. Shu fanni tanlang!`;
                 errEl.classList.remove('hidden');
                 return;
@@ -1820,11 +1424,9 @@
 
             currentUser = {
                 ...dbUser,
-                free_uses_left: dbUser.free_uses_left ?? 2,
-                subscription_status: dbUser.subscription_status || 'active',
-                plan_type: dbUser.plan_type || 'trial',
-                active_subject: dbUser.role === 'admin' ? enteredSubject : (dbUser.subject || enteredSubject)
+                active_subject: isPrivileged ? enteredSubject : (dbUser.subject || enteredSubject)
             };
+            consumedCycleKeys.clear();
 
             await initAppAfterLogin();
             showToast(`Xush kelibsiz, ${currentUser.full_name}!`, 'success');
@@ -1833,8 +1435,7 @@
         function logoutUser() {
             currentUser = null;
             selectedClassId = null;
-            closeChangePinModal();
-            document.getElementById('payment-modal').classList.add('hidden');
+            consumedCycleKeys.clear();
             document.getElementById('pin-input').value = '';
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('auth-screen').classList.remove('hidden');
@@ -1844,37 +1445,42 @@
             document.getElementById('auth-screen').classList.add('hidden');
             document.getElementById('app-shell').classList.remove('hidden');
 
+            const isSuperAdmin = currentUser.role === 'super_admin';
+            const isSchoolAdmin = currentUser.role === 'admin';
+            const isAdminOrSuper = isSuperAdmin || isSchoolAdmin;
+
             const initials = currentUser.full_name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
             document.getElementById('sidebar-avatar').textContent = initials || '23';
             document.getElementById('sidebar-user-name').textContent = currentUser.full_name;
-            document.getElementById('sidebar-user-role').textContent = currentUser.role === 'admin'
-                ? "23-Maktab Admini"
-                : `${currentUser.active_subject} o'qituvchisi`;
+            document.getElementById('sidebar-user-role').textContent = isSuperAdmin
+                ? "Super Admin (Tizim Egasi)"
+                : (isSchoolAdmin ? "23-Maktab Admini" : `${currentUser.active_subject} o'qituvchisi`);
 
-            if (currentUser.role !== 'admin' && currentUser.active_subject && subjectsList.includes(currentUser.active_subject)) {
+            if (!isAdminOrSuper && currentUser.active_subject && subjectsList.includes(currentUser.active_subject)) {
                 document.getElementById('filter-subject').value = currentUser.active_subject;
             }
 
-            const isAdmin = currentUser.role === 'admin';
-            document.getElementById('btn-open-news-modal').classList.toggle('hidden', !isAdmin);
-            document.getElementById('admin-nav-section').classList.toggle('hidden', !isAdmin);
+            // Yangilik va sayt logotipini faqat Super Admin o'zgartira oladi
+            document.getElementById('btn-open-news-modal').classList.toggle('hidden', !isSuperAdmin);
+            document.getElementById('superadmin-logo-editor-card').classList.toggle('hidden', !isSuperAdmin);
+            document.getElementById('superadmin-nav-section').classList.toggle('hidden', !isSuperAdmin);
 
+            // Maktab admini va Super Admin bo'limlari
+            document.getElementById('admin-nav-section').classList.toggle('hidden', !isAdminOrSuper);
+
+            updateUserLimitIndicators();
             applySchoolLogoUI();
-            updateSubscriptionStatusUI();
-            await Promise.all([loadPaymentSettings(), loadNews(), loadClasses(), loadTeachers(), loadAssessments()]);
+            await Promise.all([loadNews(), loadClasses(), loadTeachers(), loadAssessments()]);
             navigateTo('dashboard');
-
-            if (!isAdmin && !hasActivePaidPlan(currentUser) && Number(currentUser.free_uses_left ?? 2) <= 0) {
-                openPaymentModal("2 martalik bepul foydalanish imkoniyatingiz yakunlandi. Davom etish uchun Click yoki Payme orqali to'lov qiling.");
-            }
         }
 
         function navigateTo(viewName) {
-            ['dashboard', 'classes', 'analysis', 'teachers', 'reports'].forEach(v => {
+            ['dashboard', 'classes', 'analysis', 'teachers', 'reports', 'superadmin'].forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 if (el) el.classList.add('hidden');
             });
-            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.remove('hidden');
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.nav === viewName) {
@@ -1888,9 +1494,8 @@
                 onFilterChange();
             } else if (viewName === 'reports') {
                 renderAdminReportsTable();
-            } else if (viewName === 'teachers') {
-                fillPaymentSettingsInputs();
-                renderTeachersTable();
+            } else if (viewName === 'superadmin') {
+                renderSuperAdminTable();
             }
             toggleMobileSidebar(false);
         }
@@ -1902,19 +1507,10 @@
             backdrop.classList.toggle('hidden', !open);
         }
 
-        // 8. YANGILIKLAR
+        // 7. YANGILIKLAR (FAQAT SUPER ADMIN QO'SHADI VA O'CHIRADI)
         async function loadNews() {
-            const localNews = readLocalJson(LOCAL_KEYS.news, []);
-            allNews = Array.isArray(localNews) ? localNews : [];
-            try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_news').select('*').order('created_at', { ascending: false });
-                    if (!error && Array.isArray(data)) {
-                        allNews = data;
-                        writeLocalJson(LOCAL_KEYS.news, allNews);
-                    }
-                }
-            } catch (_) {}
+            const { data } = await db.from('maktab_news').select('*').order('created_at', { ascending: false });
+            allNews = data || [];
             renderNewsFeed();
         }
 
@@ -1922,37 +1518,24 @@
         function closeNewsForm() { document.getElementById('news-editor-card').classList.add('hidden'); }
 
         async function saveNewsPost() {
+            if (currentUser?.role !== 'super_admin') {
+                return showToast("Yangiliklarni faqat Super Admin joylashtira oladi!", "error");
+            }
             const title = document.getElementById('news-title-input').value.trim();
             const content = document.getElementById('news-content-input').value.trim();
             const image = document.getElementById('news-img-input').value.trim();
 
             if (!title || !content) return showToast("Sarlavha va matnni kiriting!", "warning");
 
-            const newPost = {
-                id: 'news_' + Date.now(),
+            const { error } = await db.from('maktab_news').insert([{
                 title,
                 content,
                 image,
                 author: currentUser.full_name,
-                date_str: new Date().toLocaleDateString('ru-RU'),
-                created_at: new Date().toISOString()
-            };
+                date_str: new Date().toLocaleDateString('ru-RU')
+            }]);
 
-            allNews = [newPost, ...allNews];
-            writeLocalJson(LOCAL_KEYS.news, allNews);
-
-            if (db) {
-                const { error } = await db.from('maktab_news').insert([{
-                    title,
-                    content,
-                    image,
-                    author: currentUser.full_name,
-                    date_str: newPost.date_str
-                }]);
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("Xato: " + error.message, "error");
-                }
-            }
+            if (error) return showToast("Xato: " + error.message, "error");
 
             document.getElementById('news-title-input').value = '';
             document.getElementById('news-content-input').value = '';
@@ -1963,24 +1546,20 @@
         }
 
         async function deleteNewsPost(id) {
-            if (!confirm("Ushbu yangilikni o'chirmoqchimisiz?")) return;
-            allNews = allNews.filter(n => String(n.id) !== String(id));
-            writeLocalJson(LOCAL_KEYS.news, allNews);
-
-            if (db) {
-                const { error } = await db.from('maktab_news').delete().eq('id', id);
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("O'chirishda xato: " + error.message, "error");
-                }
+            if (currentUser?.role !== 'super_admin') {
+                return showToast("Yangiliklarni faqat Super Admin o'chira oladi!", "error");
             }
-
-            renderNewsFeed();
+            if (!confirm("Ushbu yangilikni o'chirmoqchimisiz?")) return;
+            const { data, error } = await db.from('maktab_news').delete().eq('id', id).select();
+            if (error) return showToast("O'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("Bazada o'chirishga ruxsat berilmagan (RLS tekshiring).", "warning");
+            await loadNews();
             showToast("Yangilik o'chirildi.", "info");
         }
 
         function renderNewsFeed() {
             const container = document.getElementById('news-feed-container');
-            const isAdmin = currentUser && currentUser.role === 'admin';
+            const isSuperAdmin = currentUser && currentUser.role === 'super_admin';
 
             if (allNews.length === 0) {
                 container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-xl border border-slate-200 text-center text-slate-400 text-sm">Hozircha yangiliklar joylashtirilmagan</div>`;
@@ -2000,7 +1579,7 @@
                             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.content}</p>
                         </div>
                     </div>
-                    ${isAdmin ? `
+                    ${isSuperAdmin ? `
                         <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
                             <button onclick="deleteNewsPost('${item.id}')" class="px-3 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold hover:bg-red-100">
                                 <i class="fa-solid fa-trash mr-1"></i> O'chirish
@@ -2011,7 +1590,7 @@
             `).join('');
         }
 
-        // 9. SINFLAR (RAQAM + HARF TANLASH, SHAXSIY KO'RINISH VA O'CHIRISH)
+        // 8. SINFLAR VA O'QUVCHILAR BOSHQARUVI (O'QUVCHINI O'CHIRISH TO'G'RILANGAN)
         function updateClassPreview() {
             const num = document.getElementById('new-class-number')?.value || '9';
             const letter = document.getElementById('new-class-letter')?.value || 'A';
@@ -2021,7 +1600,7 @@
 
         function getVisibleClassesForCurrentUser() {
             if (!currentUser) return [];
-            if (currentUser.role === 'admin') return allClasses;
+            if (currentUser.role === 'admin' || currentUser.role === 'super_admin') return allClasses;
             return allClasses.filter(c =>
                 c.owner_id === String(currentUser.id) ||
                 (!c.owner_id && c.created_by_name === currentUser.full_name)
@@ -2029,21 +1608,8 @@
         }
 
         async function loadClasses() {
-            const localClasses = readLocalJson(LOCAL_KEYS.classes, []);
-            allClasses = Array.isArray(localClasses) ? localClasses : [];
-
-            try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_classes').select('*').order('created_at', { ascending: true });
-                    if (!error && Array.isArray(data)) {
-                        const cloudIds = new Set(data.map(d => String(d.id)));
-                        const localOnly = allClasses.filter(c => !cloudIds.has(String(c.id)));
-                        allClasses = [...data, ...localOnly];
-                        writeLocalJson(LOCAL_KEYS.classes, allClasses);
-                    }
-                }
-            } catch (_) {}
-
+            const { data } = await db.from('maktab_classes').select('*').order('created_at', { ascending: true });
+            allClasses = data || [];
             const visible = getVisibleClassesForCurrentUser();
             if (!visible.some(c => String(c.id) === String(selectedClassId))) {
                 selectedClassId = visible.length > 0 ? visible[0].id : null;
@@ -2054,7 +1620,7 @@
         }
 
         function updateDashboardStats() {
-            const isAdmin = currentUser?.role === 'admin';
+            const isAdmin = currentUser?.role === 'admin' || currentUser?.role === 'super_admin';
             const visible = getVisibleClassesForCurrentUser();
             document.getElementById('stat-classes-label').textContent = isAdmin ? "Jami Sinflar" : "Mening Sinflarim";
             document.getElementById('stat-classes-sub').textContent = isAdmin ? "Barcha o'qituvchilar sinfi" : "Faqat sizga ko'rinadigan sinflar";
@@ -2064,108 +1630,55 @@
         }
 
         async function addNewClass() {
-            if (!currentUser) {
-                return showToast("Avval tizimga kiring!", "warning");
-            }
-
-            const num = document.getElementById('new-class-number')?.value || '9';
-            const letter = document.getElementById('new-class-letter')?.value || 'A';
+            const num = document.getElementById('new-class-number').value;
+            const letter = document.getElementById('new-class-letter').value;
             const name = `${num}-"${letter}"`;
-            const teacher = (document.getElementById('new-class-teacher')?.value || '').trim() || currentUser.full_name;
-            const year = (document.getElementById('new-class-year')?.value || '').trim() || '2026-2027';
+            const teacher = document.getElementById('new-class-teacher').value.trim() || currentUser.full_name;
+            const year = document.getElementById('new-class-year').value.trim() || '2026-2027';
 
-            const userTag = String(currentUser.id ?? 'u').replace(/[^a-zA-Z0-9_-]/g, '');
-            const classId = `cls_${userTag}_${Date.now()}`;
-
-            const classRecord = {
-                id: classId,
+            const newId = `cls-${currentUser.id}-${Date.now()}`;
+            const payload = {
+                id: newId,
                 name,
                 year,
                 teacher,
-                owner_id: String(currentUser.id ?? ''),
-                created_by_name: currentUser.full_name,
-                created_at: new Date().toISOString(),
+                owner_id: String(currentUser.id),
                 students: []
             };
 
-            allClasses.push(classRecord);
-            writeLocalJson(LOCAL_KEYS.classes, allClasses);
-
-            if (db) {
-                let { error } = await db.from('maktab_classes').insert([{
-                    id: classId,
-                    name,
-                    year,
-                    teacher,
-                    owner_id: String(currentUser.id ?? ''),
-                    students: []
-                }]);
-
-                if (error && /owner_id/i.test(error.message)) {
-                    const res = await db.from('maktab_classes').insert([{
-                        id: classId,
-                        name,
-                        year,
-                        teacher,
-                        students: []
-                    }]);
-                    error = res.error;
-                }
-
-                if (error && /(uuid|integer|bigint|syntax)/i.test(error.message)) {
-                    const res2 = await db.from('maktab_classes').insert([{
-                        name,
-                        year,
-                        teacher,
-                        students: []
-                    }]).select();
-                    error = res2.error;
-                    if (!error && res2.data && res2.data[0]?.id) {
-                        allClasses = allClasses.map(c => c.id === classId ? { ...c, id: res2.data[0].id } : c);
-                        writeLocalJson(LOCAL_KEYS.classes, allClasses);
-                        classRecord.id = res2.data[0].id;
-                    }
-                }
-
-                if (error && !isPermissionOrTableError(error)) {
-                    showToast("Bazaga yozishda xato: " + error.message, "error");
-                }
+            let { error } = await db.from('maktab_classes').insert([payload]);
+            if (error && String(error.message).includes('owner_id')) {
+                delete payload.owner_id;
+                payload.id = `cls__u${currentUser.id}__${Date.now()}`;
+                const retry = await db.from('maktab_classes').insert([payload]);
+                error = retry.error;
             }
 
-            const teacherInput = document.getElementById('new-class-teacher');
-            if (teacherInput) teacherInput.value = '';
-            selectedClassId = classRecord.id;
-            updateDashboardStats();
-            renderClassesView();
-            populateAnalysisFilters();
+            if (error) return showToast("Xato: " + error.message, "error");
+
+            document.getElementById('new-class-teacher').value = '';
+            selectedClassId = payload.id;
+            await loadClasses();
             showToast(`${name} sinfi qo'shildi va saqlandi!`, "success");
         }
 
         async function deleteClass(classId, className) {
-            if (!confirm(`${className} sinfini o'chirmoqchimisiz?`)) return;
+            if (!confirm(`${className} sinfini bazadan o'chirmoqchimisiz?`)) return;
+            const { data, error } = await db
+                .from('maktab_classes')
+                .delete()
+                .eq('id', classId)
+                .select();
 
-            allClasses = allClasses.filter(c => String(c.id) !== String(classId));
-            writeLocalJson(LOCAL_KEYS.classes, allClasses);
-
-            allAssessments = allAssessments.filter(a => String(a.class_id) !== String(classId));
-            writeLocalJson(LOCAL_KEYS.assessments, allAssessments);
-
-            if (db) {
-                try {
-                    await db.from('maktab_assessments').delete().eq('class_id', classId);
-                    const { error } = await db.from('maktab_classes').delete().eq('id', classId);
-                    if (error && !isPermissionOrTableError(error)) {
-                        return showToast("Sinfni o'chirishda xato: " + error.message, "error");
-                    }
-                } catch (_) {}
+            if (error) {
+                return showToast("Sinfni o'chirishda xato: " + error.message, "error");
+            }
+            if (!data || data.length === 0) {
+                return showToast("Sinf o'chirilmadi! Supabase RLS/Policy ruxsatini tekshiring.", "warning");
             }
 
             if (String(selectedClassId) === String(classId)) selectedClassId = null;
-            updateDashboardStats();
-            renderClassesView();
-            populateAnalysisFilters();
-            renderDashboardRecentAssessments();
-            renderAdminReportsTable();
+            await loadClasses();
             showToast(`${className} sinfi o'chirildi.`, "info");
         }
 
@@ -2185,7 +1698,7 @@
                 const isSel = String(cls.id) === String(selectedClassId);
                 const stCount = Array.isArray(cls.students) ? cls.students.length : 0;
                 return `
-                    <div onclick="selectedClassId='${cls.id}'; renderClassesView();" class="cursor-pointer p-3.5 rounded-xl border transition flex items-center justify-between ${isSel ? 'border-navy-900 bg-blue-50/70' : 'border-slate-200 hover:border-slate-300'}">
+                    <div onclick="selectClassItem('${cls.id}')" class="cursor-pointer p-3.5 rounded-xl border transition flex items-center justify-between ${isSel ? 'border-navy-900 bg-blue-50/70' : 'border-slate-200 hover:border-slate-300'}">
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="font-extrabold text-slate-900">${cls.name} sinf</span>
@@ -2201,6 +1714,11 @@
             }).join('');
 
             renderSelectedClassStudents();
+        }
+
+        function selectClassItem(id) {
+            selectedClassId = id;
+            renderClassesView();
         }
 
         function renderSelectedClassStudents() {
@@ -2227,9 +1745,9 @@
                 <tr class="hover:bg-slate-50">
                     <td class="py-2.5 px-4 font-semibold text-slate-500">${idx + 1}</td>
                     <td class="py-2.5 px-4 font-medium text-slate-900">${st.name}</td>
-                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">${st.id}</td>
+                    <td class="py-2.5 px-4 font-mono text-xs text-slate-600">${st.id || '-'}</td>
                     <td class="py-2.5 px-4 text-right">
-                        <button onclick="removeStudentFromClass('${st.id}')" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg">
+                        <button type="button" onclick="removeStudentFromClass(${idx}, '${String(st.id || '').replace(/'/g, "\'")}')" title="O'quvchini o'chirish" class="text-red-600 hover:bg-red-50 p-1.5 rounded-lg">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     </td>
@@ -2245,51 +1763,58 @@
             const nameEl = document.getElementById('new-student-name');
             const idEl = document.getElementById('new-student-id');
             const name = nameEl.value.trim();
-            const stId = idEl.value.trim() || `ST-${Math.floor(100 + Math.random() * 900)}`;
+            const stId = idEl.value.trim() || `ST-${Date.now().toString().slice(-4)}-${Math.floor(10 + Math.random() * 90)}`;
 
             if (!name) return showToast("O'quvchi F.I.SH. ni kiriting!", "warning");
 
-            const updatedStudents = [...(cls.students || []), { id: stId, name }];
-            cls.students = updatedStudents;
-            allClasses = allClasses.map(c => String(c.id) === String(cls.id) ? { ...c, students: updatedStudents } : c);
-            writeLocalJson(LOCAL_KEYS.classes, allClasses);
+            const updatedStudents = [...(Array.isArray(cls.students) ? cls.students : []), { id: stId, name }];
+            const { data, error } = await db
+                .from('maktab_classes')
+                .update({ students: updatedStudents })
+                .eq('id', cls.id)
+                .select();
 
-            if (db) {
-                const { error } = await db.from('maktab_classes').update({ students: updatedStudents }).eq('id', cls.id);
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("Xato: " + error.message, "error");
-                }
-            }
+            if (error) return showToast("Xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("O'quvchi qo'shilmadi (Supabase UPDATE RLS ruxsatini tekshiring).", "warning");
 
             nameEl.value = '';
             idEl.value = '';
-            updateDashboardStats();
-            renderClassesView();
-            populateAnalysisFilters();
+            await loadClasses();
             showToast(`${name} qo'shildi!`, "success");
         }
 
-        async function removeStudentFromClass(studentId) {
+        // O'quvchini indeks va ID bo'yicha ishonchli o'chirish (bir xil ID bo'lsa ham faqat tanlangan o'quvchi o'chadi)
+        async function removeStudentFromClass(studentIndex, studentId) {
             const visible = getVisibleClassesForCurrentUser();
             const cls = visible.find(c => String(c.id) === String(selectedClassId));
-            if (!cls) return;
+            if (!cls) return showToast("Sinf topilmadi!", "warning");
 
-            const updatedStudents = (cls.students || []).filter(s => String(s.id) !== String(studentId));
-            cls.students = updatedStudents;
-            allClasses = allClasses.map(c => String(c.id) === String(cls.id) ? { ...c, students: updatedStudents } : c);
-            writeLocalJson(LOCAL_KEYS.classes, allClasses);
+            const currentList = Array.isArray(cls.students) ? [...cls.students] : [];
+            if (studentIndex < 0 || studentIndex >= currentList.length) return;
 
-            if (db) {
-                try { await db.from('maktab_classes').update({ students: updatedStudents }).eq('id', cls.id); } catch (_) {}
+            const targetStudent = currentList[studentIndex];
+            if (!confirm(`"${targetStudent?.name || "O'quvchi"}" ni ro'yxatdan o'chirmoqchimisiz?`)) return;
+
+            currentList.splice(studentIndex, 1);
+
+            const { data, error } = await db
+                .from('maktab_classes')
+                .update({ students: currentList })
+                .eq('id', cls.id)
+                .select();
+
+            if (error) {
+                return showToast("O'quvchini o'chirishda xato: " + error.message, "error");
+            }
+            if (!data || data.length === 0) {
+                return showToast("O'quvchi o'chirilmadi! Supabase maktab_classes UPDATE RLS ruxsatini tekshiring.", "warning");
             }
 
-            updateDashboardStats();
-            renderClassesView();
-            populateAnalysisFilters();
-            showToast("O'quvchi o'chirildi.", "info");
+            await loadClasses();
+            showToast(`${targetStudent?.name || "O'quvchi"} o'chirildi.`, "info");
         }
 
-        // 10. BSB VA CHSB TAHLILI
+        // 9. BSB VA CHSB TAHLILI (1 MARTA SAQLASH + 1 MARTA RASM = 1 LIMIT)
         function populateAnalysisFilters() {
             const select = document.getElementById('filter-class');
             const visible = getVisibleClassesForCurrentUser();
@@ -2315,28 +1840,19 @@
         }
 
         async function loadAssessments() {
-            const localAssess = readLocalJson(LOCAL_KEYS.assessments, []);
-            allAssessments = Array.isArray(localAssess) ? localAssess : [];
-
             try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_assessments').select('*').order('updated_at', { ascending: false });
-                    if (!error && Array.isArray(data)) {
-                        const cloudKeys = new Set(data.map(d => String(d.key)));
-                        const localOnly = allAssessments.filter(a => !cloudKeys.has(String(a.key)));
-                        allAssessments = [...data, ...localOnly];
-                        writeLocalJson(LOCAL_KEYS.assessments, allAssessments);
-                    }
-                }
-            } catch (_) {}
-
+                const { data } = await db.from('maktab_assessments').select('*').order('updated_at', { ascending: false });
+                allAssessments = data || [];
+            } catch (_) {
+                allAssessments = [];
+            }
             renderDashboardRecentAssessments();
             renderAdminReportsTable();
         }
 
         function renderDashboardRecentAssessments() {
             const container = document.getElementById('dashboard-recent-assessments');
-            const isAdmin = currentUser?.role === 'admin';
+            const isAdmin = currentUser?.role === 'admin' || currentUser?.role === 'super_admin';
             const list = isAdmin
                 ? allAssessments
                 : allAssessments.filter(a => a.updated_by === currentUser?.full_name);
@@ -2376,23 +1892,21 @@
 
         async function deleteAssessmentReport(key) {
             if (!confirm("Ushbu saqlangan tahlil hisobotini o'chirmoqchimisiz?")) return;
-            allAssessments = allAssessments.filter(a => String(a.key) !== String(key));
-            writeLocalJson(LOCAL_KEYS.assessments, allAssessments);
+            const { data, error } = await db
+                .from('maktab_assessments')
+                .delete()
+                .eq('key', key)
+                .select();
 
-            if (db) {
-                const { error } = await db.from('maktab_assessments').delete().eq('key', key);
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("O'chirishda xato: " + error.message, "error");
-                }
-            }
+            if (error) return showToast("O'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("Hisobot o'chirilmadi (RLS tekshiring).", "warning");
 
-            renderDashboardRecentAssessments();
-            renderAdminReportsTable();
+            await loadAssessments();
             showToast("Saqlangan tahlil o'chirildi.", "info");
         }
 
         async function openAssessmentFromReport(key) {
-            const item = allAssessments.find(a => String(a.key) === String(key));
+            const item = allAssessments.find(a => a.key === key);
             if (!item) return;
             navigateTo('analysis');
             if (item.exam_type) document.getElementById('filter-exam-type').value = item.exam_type;
@@ -2411,18 +1925,10 @@
             document.getElementById('exam-max-score-label').textContent = `${examType} maksimal bali *`;
 
             const key = getAssessmentKey();
-            let row = allAssessments.find(a => String(a.key) === String(key)) || null;
+            const { data } = await db.from('maktab_assessments').select('*').eq('key', key).limit(1);
 
-            try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_assessments').select('*').eq('key', key).limit(1);
-                    if (!error && data && data.length > 0) {
-                        row = data[0];
-                    }
-                }
-            } catch (_) {}
-
-            if (row) {
+            if (data && data.length > 0) {
+                const row = data[0];
                 const qCount = row.q_count || 5;
                 const examMax = Number(row.exam_max || (qCount * (row.q_max || 10)) || 50);
                 currentAssessmentData = {
@@ -2703,13 +2209,16 @@
             const classId = document.getElementById('filter-class').value;
             if (!classId) return showToast("Avval sinfni tanlang!", "warning");
 
-            const allowed = await consumeUsageOrBlock();
-            if (!allowed) return;
+            const key = getAssessmentKey();
+            const quota = getUserQuota(currentUser);
+            if (!quota.active && !consumedCycleKeys.has(key)) {
+                updateUserLimitIndicators();
+                return showToast("Limitingiz tugagan! Super Admin tasdiqlashini kuting.", "error");
+            }
 
             const subject = document.getElementById('filter-subject').value;
             const examType = document.getElementById('filter-exam-type').value;
             const examNum = document.getElementById('filter-exam-num').value;
-            const key = getAssessmentKey();
 
             const payload = {
                 key,
@@ -2725,29 +2234,24 @@
                 updated_at: new Date().toISOString()
             };
 
-            allAssessments = [payload, ...allAssessments.filter(a => String(a.key) !== String(key))];
-            writeLocalJson(LOCAL_KEYS.assessments, allAssessments);
-
-            if (db) {
-                let { error } = await db.from('maktab_assessments').upsert(payload);
-                if (error && String(error.message).includes('exam_max')) {
-                    const fallbackPayload = { ...payload };
-                    delete fallbackPayload.exam_max;
-                    const retry = await db.from('maktab_assessments').upsert(fallbackPayload);
-                    error = retry.error;
-                }
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("Saqlashda xato: " + error.message, "error");
-                }
+            let { error } = await db.from('maktab_assessments').upsert(payload);
+            if (error && String(error.message).includes('exam_max')) {
+                delete payload.exam_max;
+                const retry = await db.from('maktab_assessments').upsert(payload);
+                error = retry.error;
             }
 
+            if (error) return showToast("Saqlashda xato: " + error.message, "error");
+
+            // Saqlash va rasm chiqarish birgalikda 1 ta limit sarflaydi
+            await consumeOneCycleLimitIfNeeded(key);
+
             document.getElementById('assessment-saved-status').innerHTML = `<i class="fa-solid fa-cloud-check"></i> Saqlandi (Adminga yuborildi)`;
-            renderDashboardRecentAssessments();
-            renderAdminReportsTable();
-            showToast(`${subject} fanidan ${examNum}-${examType} natijalari saqlandi!`, "success");
+            await loadAssessments();
+            showToast(`${subject} fanidan ${examNum}-${examType} natijalari saqlandi! Endi rasmini (.PNG) yuklab olishingiz mumkin.`, "success");
         }
 
-        // 11. RASM SHAKLDA (.PNG) YUKLAB OLISH
+        // 10. RASM SHAKLDA (.PNG) YUKLAB OLISH
         async function exportAssessmentToImage() {
             const classId = document.getElementById('filter-class').value;
             const cls = allClasses.find(c => String(c.id) === String(classId));
@@ -2755,8 +2259,12 @@
                 return showToast("Rasmga olish uchun o'quvchilar mavjud emas!", "warning");
             }
 
-            const allowed = await consumeUsageOrBlock();
-            if (!allowed) return;
+            const key = getAssessmentKey();
+            const quota = getUserQuota(currentUser);
+            if (!quota.active && !consumedCycleKeys.has(key)) {
+                updateUserLimitIndicators();
+                return showToast("Limitingiz tugagan! Super Admin tasdiqlashini kuting.", "error");
+            }
 
             const btn = document.getElementById('btn-download-png');
             const originalHtml = btn.innerHTML;
@@ -2782,6 +2290,9 @@
                 link.href = canvas.toDataURL('image/png');
                 link.click();
 
+                // Agar hali saqlanmasdan oldin rasm chiqarilgan bo'lsa ham 1 ta limit yechiladi, keyin saqlaganda qayta yechilmaydi
+                await consumeOneCycleLimitIfNeeded(key);
+
                 showToast(`"${fileName}" rasm formatda yuklab olindi!`, "success");
             } catch (err) {
                 showToast("Rasmga olishda xato: " + err.message, "error");
@@ -2791,79 +2302,44 @@
             }
         }
 
-        // 12. ADMIN — O'QITUVCHILAR VA OBUNA BOSHQARUVI
+        // 11. MAKTAB ADMINI — O'QITUVCHILAR BOSHQARUVI (TO'LOVSIZ)
         async function loadTeachers() {
-            const localUsers = readLocalJson(LOCAL_KEYS.users, []);
-            allUsers = Array.isArray(localUsers) ? localUsers : [];
-
-            try {
-                if (db) {
-                    const { data, error } = await db.from('maktab_users').select('*').order('created_at', { ascending: true });
-                    if (!error && Array.isArray(data)) {
-                        const cloudIds = new Set(data.map(d => String(d.id)));
-                        const localOnly = allUsers.filter(u => !cloudIds.has(String(u.id)));
-                        allUsers = [...data, ...localOnly];
-                        writeLocalJson(LOCAL_KEYS.users, allUsers);
-                    }
-                }
-            } catch (_) {}
-
+            const { data } = await db.from('maktab_users').select('*').order('created_at', { ascending: true });
+            allUsers = data || [];
             renderTeachersTable();
-        }
-
-        function formatUserSubscriptionBadge(u) {
-            if (u.role === 'admin') {
-                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Admin</span>`;
-            }
-            if (u.subscription_status === 'active' && u.plan_type === 'onetime') {
-                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">1-martalik faol</span>`;
-            }
-            if (u.subscription_status === 'active' && u.plan_type === 'monthly') {
-                const expDate = u.subscription_expires_at ? new Date(u.subscription_expires_at).toLocaleDateString('ru-RU') : '-';
-                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Oylik (${expDate} gacha)</span>`;
-            }
-            if (u.subscription_status === 'pending') {
-                return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">To'lov kutilmoqda</span>`;
-            }
-            const left = Math.max(0, Number(u.free_uses_left ?? 2));
-            return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${left > 0 ? 'bg-blue-100 text-navy-900' : 'bg-red-100 text-red-700'}">Bepul: ${left}/2</span>`;
+            renderSuperAdminTable();
         }
 
         function renderTeachersTable() {
             const tbody = document.getElementById('teachers-table-body');
             if (!tbody) return;
 
-            tbody.innerHTML = allUsers.map((u, idx) => `
-                <tr class="hover:bg-slate-50">
-                    <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
-                    <td class="py-3 px-4 font-bold text-slate-900">${u.full_name}</td>
-                    <td class="py-3 px-4 text-slate-600">${u.subject || '-'}</td>
-                    <td class="py-3 px-4 font-mono font-extrabold text-navy-900">${u.pin}</td>
-                    <td class="py-3 px-4">${formatUserSubscriptionBadge(u)}</td>
-                    <td class="py-3 px-4 text-xs text-slate-600 max-w-[180px] truncate">${u.payment_note || '-'}</td>
-                    <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                        <button onclick="openChangePinModalById('${u.id}')" title="PIN-kodni o'zgartirish" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-navy-900 text-xs font-bold">
-                            <i class="fa-solid fa-key"></i> PIN
-                        </button>
-                        ${u.role !== 'admin' ? `
-                            <button onclick="approveTeacherSub('${u.id}', 'monthly')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-                                1 oy
-                            </button>
-                            <button onclick="approveTeacherSub('${u.id}', 'onetime')" class="px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold">
-                                1 martalik
-                            </button>
-                            <button onclick="deleteTeacher('${u.id}', '${u.full_name}')" class="text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg text-xs font-bold">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        ` : '<span class="text-xs text-slate-400">Asosiy Admin</span>'}
-                    </td>
-                </tr>
-            `).join('');
-        }
+            tbody.innerHTML = allUsers.map((u, idx) => {
+                const isProtected = u.role === 'admin' || u.role === 'super_admin';
+                const roleLabel = u.role === 'super_admin' ? 'Super Admin' : (u.role === 'admin' ? 'Maktab Admini' : "O'qituvchi");
+                const roleBadge = u.role === 'super_admin'
+                    ? 'bg-purple-100 text-purple-800'
+                    : (u.role === 'admin' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-navy-900');
 
-        function openChangePinModalById(userId) {
-            const target = allUsers.find(u => String(u.id) === String(userId));
-            if (target) openChangePinModal(target);
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">${u.full_name}</td>
+                        <td class="py-3 px-4 text-slate-600">${u.subject || '-'}</td>
+                        <td class="py-3 px-4 font-mono font-extrabold text-navy-900">${u.pin}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${roleBadge}">${roleLabel}</span>
+                        </td>
+                        <td class="py-3 px-4 text-right">
+                            ${!isProtected ? `
+                                <button onclick="deleteTeacher('${u.id}', '${u.full_name}')" class="text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg text-xs font-bold">
+                                    <i class="fa-solid fa-trash"></i> O'chirish
+                                </button>
+                            ` : `<span class="text-xs text-slate-400">${roleLabel}</span>`}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         async function addNewTeacher() {
@@ -2871,65 +2347,153 @@
             const subject = document.getElementById('new-teacher-subject').value.trim();
             const pin = document.getElementById('new-teacher-pin').value.trim();
 
-            if (!full_name || !subject || !/^\d{4}$/.test(pin)) {
-                return showToast("O'qituvchi ismi, fani va 4 xonali raqamli PIN-kodni kiriting!", "warning");
+            if (!full_name || !subject || pin.length !== 4) {
+                return showToast("O'qituvchi ismi, fani va 4 xonali PIN-kodni kiriting!", "warning");
             }
 
-            if (allUsers.some(u => String(u.pin) === pin)) {
+            if (allUsers.some(u => u.pin === pin)) {
                 return showToast("Bu PIN-kod allaqachon band! Boshqa PIN tanlang.", "error");
             }
 
-            const newTeacher = {
-                id: 'usr_' + Date.now(),
+            // Yangi o'qituvchi ochilganda boshlang'ich limit 0 bo'ladi — Super Admin "To'landi" bosgach ochiladi
+            const payload = {
                 full_name,
                 subject,
                 pin,
                 role: 'teacher',
-                free_uses_left: 2,
-                plan_type: 'trial',
-                subscription_status: 'active',
-                created_at: new Date().toISOString()
+                usage_limit: 0,
+                plan_type: 'none'
             };
 
-            allUsers.push(newTeacher);
-            writeLocalJson(LOCAL_KEYS.users, allUsers);
-
-            if (db) {
-                const { error } = await db.from('maktab_users').insert([{
-                    full_name,
-                    subject,
-                    pin,
-                    role: 'teacher',
-                    free_uses_left: 2,
-                    plan_type: 'trial',
-                    subscription_status: 'active'
-                }]);
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("Xato: " + error.message, "error");
-                }
+            let { error } = await db.from('maktab_users').insert([payload]);
+            if (error && (String(error.message).includes('usage_limit') || String(error.message).includes('plan_type'))) {
+                delete payload.usage_limit;
+                delete payload.plan_type;
+                const retry = await db.from('maktab_users').insert([payload]);
+                error = retry.error;
             }
+
+            if (error) return showToast("Xato: " + error.message, "error");
 
             document.getElementById('new-teacher-name').value = '';
             document.getElementById('new-teacher-subject').value = '';
             document.getElementById('new-teacher-pin').value = '';
             await loadTeachers();
-            showToast(`${full_name} uchun akkaunt ochildi (PIN: ${pin}, 2 ta bepul urinish)!`, "success");
+            showToast(`${full_name} uchun akkaunt ochildi (PIN: ${pin})! Super Admin tasdiqlashidan so'ng faollashadi.`, "success");
         }
 
         async function deleteTeacher(id, name) {
             if (!confirm(`${name} ni tizimdan o'chirmoqchimisiz?`)) return;
-            allUsers = allUsers.filter(u => String(u.id) !== String(id));
-            writeLocalJson(LOCAL_KEYS.users, allUsers);
+            const { data, error } = await db.from('maktab_users').delete().eq('id', id).select();
+            if (error) return showToast("O'chirishda xato: " + error.message, "error");
+            if (!data || data.length === 0) return showToast("O'chirilmadi (RLS tekshiring).", "warning");
+            await loadTeachers();
+            showToast("O'qituvchi o'chirildi.", "info");
+        }
 
-            if (db) {
-                const { error } = await db.from('maktab_users').delete().eq('id', id);
-                if (error && !isPermissionOrTableError(error)) {
-                    return showToast("O'chirishda xato: " + error.message, "error");
-                }
+        // 12. SUPER ADMIN — O'QITUVCHI LIMITINI TASDIQLASH ("TO'LANDI")
+        function renderSuperAdminTable() {
+            const tbody = document.getElementById('superadmin-teachers-tbody');
+            if (!tbody) return;
+
+            const teachers = allUsers.filter(u => u.role === 'teacher');
+            let activeCount = 0;
+            let lockedCount = 0;
+
+            teachers.forEach(t => {
+                const q = getUserQuota(t);
+                if (q.active) activeCount++;
+                else lockedCount++;
+            });
+
+            const totalEl = document.getElementById('sa-total-teachers');
+            const activeEl = document.getElementById('sa-active-teachers');
+            const lockedEl = document.getElementById('sa-locked-teachers');
+            if (totalEl) totalEl.textContent = `${teachers.length} nafar`;
+            if (activeEl) activeEl.textContent = `${activeCount} nafar`;
+            if (lockedEl) lockedEl.textContent = `${lockedCount} nafar`;
+
+            if (teachers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Hozircha o'qituvchilar ro'yxatga olinmagan</td></tr>`;
+                return;
             }
 
-            renderTeachersTable();
-            showToast("O'qituvchi o'chirildi.", "info");
+            tbody.innerHTML = teachers.map((t, idx) => {
+                const q = getUserQuota(t);
+                const statusBadge = q.active
+                    ? (q.unlimited
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Oylik obuna faol</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-navy-900">1 martalik ruxsat</span>`)
+                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">Yopiq / Limit tugagan</span>`;
+
+                const limitLabel = q.active
+                    ? (q.unlimited ? "Cheksiz (30 kun)" : `${q.remaining} ta tahlil`)
+                    : "0 ta";
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900">${t.full_name}</td>
+                        <td class="py-3 px-4 text-slate-600">${t.subject || '-'}</td>
+                        <td class="py-3 px-4">${statusBadge}</td>
+                        <td class="py-3 px-4 font-extrabold text-slate-800">${limitLabel}</td>
+                        <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            <button onclick="approveTeacherPayment('${t.id}', '${t.full_name}', 'single')" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">
+                                <i class="fa-solid fa-check mr-1"></i> To'landi (1 martalik)
+                            </button>
+                            <button onclick="approveTeacherPayment('${t.id}', '${t.full_name}', 'monthly')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shadow-xs">
+                                <i class="fa-solid fa-calendar-check mr-1"></i> To'landi (Oylik)
+                            </button>
+                            ${q.active ? `
+                                <button onclick="revokeTeacherAccess('${t.id}', '${t.full_name}')" title="Ruxsatni to'xtatish" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold">
+                                    Yopish
+                                </button>
+                            ` : ''}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function approveTeacherPayment(teacherId, teacherName, planType) {
+            if (currentUser?.role !== 'super_admin') {
+                return showToast("Bu amalni faqat Super Admin bajara oladi!", "error");
+            }
+
+            const existing = allUsers.find(u => String(u.id) === String(teacherId));
+            const currentLimit = Number(existing?.usage_limit || 0);
+            const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+            const updateData = planType === 'monthly'
+                ? { plan_type: 'monthly', usage_limit: 9999, plan_expires_at: expiresAt }
+                : { plan_type: 'single', usage_limit: currentLimit + 1, plan_expires_at: null };
+
+            const { error } = await db
+                .from('maktab_users')
+                .update(updateData)
+                .eq('id', teacherId);
+
+            if (error) {
+                return showToast("Tasdiqlashda xato: " + error.message, "error");
+            }
+
+            await loadTeachers();
+            const label = planType === 'monthly' ? "1 oylik ruxsat" : "+1 martalik limit";
+            showToast(`${teacherName} uchun to'lov tasdiqlandi (${label})! O'qituvchi oynasi faollashdi.`, "success");
+        }
+
+        async function revokeTeacherAccess(teacherId, teacherName) {
+            if (currentUser?.role !== 'super_admin') return;
+            if (!confirm(`${teacherName} ning ruxsatini yopmoqchimisiz?`)) return;
+
+            const { error } = await db
+                .from('maktab_users')
+                .update({ plan_type: 'none', usage_limit: 0, plan_expires_at: null })
+                .eq('id', teacherId);
+
+            if (error) return showToast("Xato: " + error.message, "error");
+            await loadTeachers();
+            showToast(`${teacherName} ning ruxsati yopildi.`, "info");
         }
 
         // 13. ADMIN — SAQLANGAN HISOBOTLAR JADVALI (KO'RISH VA O'CHIRISH)
